@@ -1,0 +1,220 @@
+
+html
+{
+ background-color: #dfd;
+ background-image: url(img/header2.png);
+ background-repeat: repeat-x;
+ background-position: top;
+ background-size: 5em;
+}
+
+body
+{
+ width: 50em;
+ max-width: 90%;
+ margin: 0 auto;
+ padding: 0 1em;
+ font-size: 100%; /* not necessary, but a statement of principle */
+ font-family: Helvetica,"Helvetica Neue",DejaVuSans,FreeSans,"Nimbus Sans L",sans-serif;
+ color: #005500;
+ line-height: 1.4;
+ }
+
+.body
+{
+ background-color: #fafffa;
+ padding: 1em;
+ border-radius: .75em;
+ border: 1px solid #005500;
+}
+
+/*
+    Link properties
+*/
+.body a {
+ text-decoration: none;
+ font-weight: bold;
+ color: #007700;
+}
+
+.body a:visited {
+/* color: #009922; */
+  opacity: .25;
+}
+
+.body a:hover {
+ text-decoration: underline;
+ color: #070;
+}
+
+nav.nav1
+{
+ float: right;
+ margin-right: -13em;
+ line-height: 1.4;
+ color: #1d6d1d;
+}
+
+nav.nav2
+{
+ float: left;
+ margin-left: -28.5em;
+ line-height: 1.4;
+ color: #1d6d1d;
+}
+
+nav a
+{
+ margin: .25em 0;
+ display: block;
+ text-decoration: none;
+ color: #1d6d1d;
+ border: 1px solid #050;
+ border-radius: .25em;
+ padding: .125em .5em;
+ background-color: #fafffa;
+}
+
+nav a:hover
+{
+ text-decoration: underline;
+ color: #1ddd1d;
+}
+
+/*
+    Header and footer
+*/
+header
+{
+ font-size: 1.2em;
+/* font-family: "Courier New", Courier, 'Roboto Mono', monospace; */
+ text-align: left;
+}
+
+header h1
+{
+ color: #f5f5f5;			/* whitesmoke */
+ margin: 0;
+ padding: 0;
+ text-align: center;
+ background-color: rgb(0,0,0,0);
+}
+
+.body p
+{
+ clear: left;
+}
+
+#sub img, img#sub
+{
+ display: block;
+ float: left;
+ width: 6em;
+ height: auto;
+ margin: -2em 1em 0 0;
+ border: 2px solid transparent;
+}
+
+a:hover img
+{
+ padding: 0;
+ border-radius: 50%;
+ background-color: rgba(200, 255, 200, .5);
+}
+
+#lt img
+{
+ display: block;
+ float: left;
+ margin: -4.5em 1em 0 0;
+ float: left;
+ width: 12em;
+ height: auto;
+}
+
+.tagline span
+{
+
+ float: right;
+}
+
+p, li
+{
+ width: 40em;
+ max-width: 90%;
+ margin: .5em auto;
+}
+
+.tagline
+{
+ margin-top: 2em;
+}
+
+h2
+{
+ clear: left;
+ margin-left: 1.5em;
+}
+
+h3
+{
+ margin-left: 2.5em;
+}
+
+
+/*******************************************************************/
+
+footer {
+    font-style: italic;
+    font-size: 95%;
+}
+
+/*
+    List
+*/
+ul, ol {
+ line-height: 1.4;
+ clear: left;
+}
+
+/*
+    Table
+*/
+table {
+ border: 0;
+ margin-left: auto;
+ margin-right: auto;
+ margin-bottom: 10px;
+}
+
+th,td {
+    padding: 2px;
+}
+
+th {
+    background-color: #f5f59e;
+}
+
+/*
+    Code and cite
+*/
+blockquote { 
+    font-size: 1.19em;
+    line-height: 1.4;
+}
+
+code
+{
+ font-family:monospace;
+ font-weight: bold;
+ padding-left: .25em;
+}
+
+.body a[href^="http://"]:after, .body a[href^="https://"]:after
+{
+ content: url(img/ext-link.gif);
+ opacity: .45;
+ padding-left: -.15em;
+
+}
+

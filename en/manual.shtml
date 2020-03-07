@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../dragora.css">
+    <title>Documentation for Dragora</title>
+    <link rel="icon" type="image/gif" href="../favicon.ico">
+    <meta name="keywords" content="dragora, GNU, Linux, distribution, free software, simple, reliable">
+    <meta name="description" content="Dragora is an independent GNU/Linux-Libre distribution based on concepts of simplicity.">
+  </head>
+  <body>
+
+    <header>
+      <h1>Documentation for Dragora</h1>
+    </header>
+
+    <div class="body" id="body">
+      <p>
+        <a href="./">&lt; Back to home</a>
+      </p>
+      <p>
+        Documentation for dragora is available in the following formats:
+      </p>
+
+      <ul>
+        <li><a href="../manual/en/html_node/index.shtml">HTML</a> - with one web page per node.
+        <li>PDF file (coming soon).
+      </ul>
+
+    </div>
+    <footer>
+      <p>
+        25 April 2019, 19:53
+        <!-- <a href="manual.t2t">See sources</a> ~ -->
+        <a href="http://validator.w3.org/check?uri=referer">Validate HTML</a> |
+        <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>
+      </p>
+    </footer>

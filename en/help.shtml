@@ -1,0 +1,105 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../dragora.css">
+    <title>How to help Dragora</title>
+    <link rel="icon" type="image/gif" href="../favicon.ico">
+    <meta name="keywords" content="dragora, GNU, Linux, distribution, free software, simple, reliable">
+    <meta name="description" content="Dragora is an independent GNU/Linux-Libre distribution based on concepts of simplicity.">
+  </head>
+  <body id=help>
+
+    <header id=sub>
+      <h1>How to help Dragora</h1>
+      <a href="./"><img src="../img/dragora.png" alt="" title="Home page"></a>
+      <p>
+        These are general tips on how you can help Dragora.
+      </p>
+    </header>
+
+    <div class=body id=help>
+      <h2>Test releases</h2>
+
+      <ul>
+        <li>Using the distribution in general terms or trying the
+          latest test release (when available) is always appreciated.
+      </ul>
+
+      <h2>Development</h2>
+
+      <ul>
+        <li>When the next version of Dragora is in development, you
+          can check if the TODO file is available (git repository) to
+          see what is missing or what needs to be done.
+        <li>You can browse the source code and check if something can
+          be improved, if you do not understand anything about
+          programming, you can contribute by detecting spelling
+          mistakes in miscellaneous messages.
+        <li>You can help with ideas or by introducing something that
+          is really necessary.
+      </ul>
+
+      <h2>Documentation</h2>
+
+      <ul>
+        <li>The improvement of the FAQ (Frequently Asked Questions)
+          and the documentation in general about Dragora is always
+          welcome.
+      </ul>
+
+      <h2>Translations</h2>
+
+      <ul>
+        <li>You can translate the website in your language.
+          Latest sources can be found on the git repository under the
+          "website" directory.]
+
+        <li>You can help with the official manual and also help
+          translate it to other languages. This is not just for you,
+          it can benefit to anyone in the world who is interested in
+          the project.
+      </ul>
+
+      <h2>Help others</h2>
+
+      <p>
+        If you are already a Dragora user and want to make your
+        knowledge available by helping other people, please use the
+        available means of communication.
+      </p>
+
+      <h2>Donations</h2>
+
+      <p>
+        This is one of the most important aspects to guarantee the
+        continuity of the project. Please see
+        the <a href="donate.shtml">donation</a> section.
+      </p>
+
+    <h2>Diffusion</h2>
+
+    <p>
+      Help spread the word and let <em>Dragora</em> be known
+      everywhere. The community benefits from it!
+    </p>
+
+    <hr>
+
+    <p>
+      Send general questions or suggestions to the mailing list:
+      &lt;dragora-users (a) nongnu org&gt;.
+    </p>
+    <p>
+      <a href="#">^ Go up</a><br>
+      <a href="./">&lt; Back to home</a>
+    </p>
+  </div>
+  <footer>
+    <hr>
+    <p>
+      23 April 2019, 19:02
+      <a href="http://validator.w3.org/check?uri=referer">Validate HTML</a> |
+      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>
+    </p>
+</div>
