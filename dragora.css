@@ -218,3 +218,7 @@ code
 
 }
 
+.body a[href^="dragora.com"]:after
+{
+ content: none;
+}
