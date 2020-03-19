@@ -26,6 +26,19 @@
           latest test release (when available) is always appreciated.
       </ul>
 
+    <h3>Bug Reports</h3>
+
+    <p>
+      For general discussion of bugs in Dragora the mailing list
+      &lt;dragora-users (a) nongnu org&gt; is the most appropriate
+      forum. Please send messages as plain text, do not send messages
+      encoded as HTML nor encoded as base64 MIME nor included as
+      multiple formats. Please include a descriptive subject line. If
+      all of the subject are "bug in dragora" it is impossible to
+      differentiate them.
+    </p>
+
+
       <h2>Development</h2>
 
       <ul>
