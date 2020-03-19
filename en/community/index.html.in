@@ -1,6 +1,17 @@
     <h2>Community</h2>
 
-<!-- Add info on mailning list. -->
+    <h3>Mailing lists</h3>
+
+    <p>
+      <em>Dragora</em> has the following mailing lists:
+    </p>
+
+    <ul>
+      <li><a href="http://lists.nongnu.org/mailman/listinfo/dragora-users">dragora-users</a>
+        is used for general user help and to discuss most aspects of Dragora,
+        including development and enhancement requests, as well as bug reports.
+    </ul>
+
 
     <h3>IRC</h3>
 
@@ -16,3 +27,4 @@
       The official social group for Dragora can be found at
       <a href="http://gnusocial.no/group/dragora">GNUSocial.no</a>.
     </p>
+

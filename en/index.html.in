@@ -23,13 +23,14 @@
     </div>
   </header>
   <nav class=nav1>
-      <a href="news.html">News</a>
-      <a href="mirrors.html">Mirrors</a>
-      <a href="../manual/">Documentation</a>
-      <a href="help.html">How to help Dragora</a>
-      <a href="donate.html">Make a donation (today)</a>
-      <a href="http://lists.nongnu.org/mailman/listinfo/dragora-users">
-        Dragora-users mailing list</a>
+      <a href="en/index.html">Home</a>
+      <a href="news/">News</a>
+      <a href="about/">About</a>
+      <a href="get_dragora/">Get Dragora</a>
+      <a href="doc/">Documentation</a>
+      <a href="contribute/">Contribute</a>
+      <a href="community/">Community</a>
+      <a href="source_repos/">Source repositories</a>
   </nav>
   <div class="body">
 
@@ -62,18 +63,6 @@
     <p>
       <a href="news.html">See all news...</a>
     </p>
-
-    <h2>Mailing lists</h2>
-
-    <p>
-      <em>Dragora</em> has the following mailing lists:
-    </p>
-
-    <ul>
-      <li><a href="http://lists.nongnu.org/mailman/listinfo/dragora-users">dragora-users</a>
-        is used for general user help and to discuss most aspects of Dragora,
-        including development and enhancement requests, as well as bug reports.
-    </ul>
 
     <h2>Getting involved</h2>
 
