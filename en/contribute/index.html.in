@@ -18,6 +18,13 @@
       </p>
     </header>
 
+    <p>
+      Development of Dragora in general is a volunteer effort, and you can
+      contribute.  If you'd like to get involved, it's a good idea to join the
+      discussion mailing list (see above).
+    </p>
+
+
     <div class=body id=help>
       <h2>Test releases</h2>
 
@@ -124,3 +131,4 @@
       <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>
     </p>
 </div>
+
