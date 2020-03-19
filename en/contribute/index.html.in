@@ -50,6 +50,14 @@
 
       <h2>Translations</h2>
 
+      <h3>Translating Dragora</h3>
+
+      <p>
+        Translations of the website and documentation of Dragora are
+        welcome. Note: we are trying to improve the information in both,
+        website and documentation before accepting translations.
+      </p>
+
       <ul>
         <li>You can translate the website in your language.
           Latest sources can be found on the git repository under the
