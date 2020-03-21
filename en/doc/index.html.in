@@ -7,6 +7,16 @@
       running <code>dragora-help</code>.
     </p>
 
+<p>
+        Documentation for dragora is available in the following formats:
+      </p>
+
+      <ul>
+        <li><a href="../manual/html_node/index.html">HTML</a> - with one web page per node.
+        <li>PDF file (coming soon).
+      </ul>
+
+
 <p>About Dragora</p>
 
 <p>Quick Overview/Dragora at a glance</p>
@@ -17,3 +27,4 @@
       Dragora is currently being maintained by Matías Fonzo.  Please use the
       mailing lists for contact.
     </p>
+
