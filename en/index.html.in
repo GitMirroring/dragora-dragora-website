@@ -1,38 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel="stylesheet" type="text/css" href="../dragora.css">
-<title>Dragora</title>
-<link rel="icon" type="image/gif" href="https://dragora.cfaj.ca/dragora.ico">
-<meta name="keywords" content="dragora, GNU, Linux, distribution, free software, simple, reliable">
-<meta name="description" content="Dragora is an independent GNU/Linux-Libre distribution based on concepts of simplicity.">
-</head>
-<body>
-  <header>
-    <h1>
-      Dragora
-    </h1>
-    <div id=lt>
-      <img src="../img/dragora.png" alt=""
-           title="This logo leads back here">
-      <p class=tagline>
-        An independent GNU/Linux-Libre distribution based on concepts of
-        simplicity.
-      </p>
-    </div>
-  </header>
-  <nav class=nav1>
-      <a href="en/index.html">Home</a>
-      <a href="news/">News</a>
-      <a href="get/">Get Dragora</a>
-      <a href="doc/">Documentation</a>
-      <a href="contribute/">Contribute</a>
-      <a href="community/">Community</a>
-      <a href="devel/">Development</a>
-  </nav>
-  <div class="body">
-
     <h2>Introduction</h2>
 
     <p>
