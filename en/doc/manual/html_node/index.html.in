@@ -8,20 +8,27 @@
   </head>
   <body id=manual>
     <header id=sub>
-      <h1>Dragora Documentation</h1>
+      <h1>The Dragora GNU/Linux-Libre 3.x Manual</h1>
       <a href="../../../">
         <img src="../../../img/dragora.png" alt="" title="Home page"></a>
-      <h2>The Dragora 3.x Manual</h2>
-      <p>Revision [REVNO]</p>
-      <p>Copyright and License notice</p>
+      <p>Intitial Release/Revision [REVNO], [PUBDATE: YYYY-MM-DD]</p>
+      <p>Copyright © [YEAR(S)] [NAME(S)]</p>
+      <p>License notice</p>
     </header>
+    <hr>
     <div class="body">
-      <ul style="list-style-type:none">
+      <ul style="list-style-type:none; padding-left:0">
         <li><a href="preface.html">Preface</a></li>
-        <li><a href="intro.html">I Introducing Dragora</a></li>
-        <li><a href="installation.html">II Installation</a></li>
-        <li><a href="configuration.html">III Configuration</a></li>
-        <li><a href="pkgmanagement.html#4">IV Package management</a></li>
+        <li><a href="intro.html">I Introduction</a></li>
+        <ul>
+          <li>What is Dragora?</li>
+          <li>Why Dragora?</li>
+          <li>Technical Overview</li>
+        </ul>
+        <li><a href="">II Getting Dragora</a></li>
+        <li><a href="installation.html">III Installation</a></li>
+        <li><a href="configuration.html">IV Configuration</a></li>
+        <li><a href="pkgmanagement.html#4">V Package management</a></li>
         <ul>
           <li><a href="pkgmanagement.html#5">Qi user guide</a></li>
           <ul>
