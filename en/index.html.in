@@ -30,16 +30,3 @@
     <p style="text-align:center">
       <a href="donate.html">Make a donation (today)</a>
     </p>
-
-    <p>
-      <a href="#">^ Go up</a>
-    </p>
-  </div>
-
-  <footer>
-    <p>
-      17 October 2019, 00:04
-      <a href="https://validator.w3.org/check?uri=referer">Validate HTML</a> |
-      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>
-    </p>
-  </footer>

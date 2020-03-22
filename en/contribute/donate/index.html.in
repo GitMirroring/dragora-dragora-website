@@ -244,17 +244,3 @@
 
           <b>Thank you so much!</b>
       </ul>
-
-      <p>
-        <a href="#">^ Go up</a><br>
-        <a href="./">&lt; Back to home</a>
-      </p>
-    </div>
-    <footer>
-
-      <p>
-        12 September 2019, 00:20
-        <a href="http://validator.w3.org/check?uri=referer">Validate HTML</a> |
-        <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>
-      </p>
-</div>
