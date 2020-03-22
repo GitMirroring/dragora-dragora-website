@@ -35,49 +35,15 @@ body {
   line-height:1.4;
 
   background-color:#dfd;
-  background-image:url(img/header2.png);
+/*  background-image:url(img/header2.png);
   background-repeat:repeat-x;
   background-position:top;
-  background-size:5em;
+  background-size:6em;*/
   color:#005500;
 }
 
-h1 {
-  margin:0;
-  padding:0;
-
-  text-align:center;
-
-  color:#f5f5f5;  /* whitesmoke */
-}
-
-h2 {
-  clear: left;
-  margin-left: 1.5em;
-}
-
-h3 {
-  margin-left: 2.5em;
-}
-
-.wrapper {
-  display:flex;
-  felx-direction:row-reverse;
-}
-
-#main {
-  max-width:50em;
-  
-  margin: 0 auto;
-  border-radius: .75em;
-  border: 1px solid #005500;
-  padding: 1em;
-
-  background-color: #fafffa;
-}
-
 /*
-    Link properties
+    Global link properties
 */
 
 a:link {
@@ -92,30 +58,135 @@ a:visited {
   color:#777777;
 }
 
-#main a:link {
-  text-decoration:none;
-  font-weight:bold;
+
+h1 {
+  margin:0;
+  padding:0;
+
+  text-align:center;
+
+  background-image:url(img/header2.png);
+  background-repeat:repeat-x;
+  background-position:top;
+  background-size:100%;
+  background-size:6rem;
+
+  color:#f5f5f5;  /* whitesmoke */
+  border:1px solid lime;
 }
 
-/*#main a:visited {
-  color: #009922;
-  color:#777777;*/
- /*opacity: .25;
-}*/
-
-#main a:hover {
-  text-decoration:underline;
-/* color: #070;*/
+h2 {
+  margin-left: 1.5em;
 }
 
-#main a[href^="http://"]:after, #main a[href^="https://"]:after {
-  content:url(img/ext-link.gif);
-  opacity:.45;
-  padding-left:-.15em;
+h3 {
+  margin-left: 2.5em;
 }
 
-#main a[href^="dragora.com"]:after {
-  content:none;
+
+/* Lists */
+
+ul, ol {
+  line-height: 1.4;
+  clear: left;
+}
+
+
+/* Tables */
+
+table {
+  border: 0;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 10px;
+}
+
+th,td {
+    padding: 2px;
+}
+
+th {
+    background-color: #f5f59e;
+}
+
+/*
+    Code and cite
+*/
+blockquote { 
+    font-size: 1.19em;
+    line-height: 1.4;
+}
+
+code
+{
+ font-family:monospace;
+ font-weight: bold;
+ padding-left: .25em;
+}
+
+
+.wrapper {
+  display:flex;
+  felx-direction:row-reverse;
+}
+
+/*
+    Header and footer
+*/
+.header {
+  /*max-width:43em;*/
+  width:100%;
+  margin: 0 auto;
+
+  font-size: 1.2em;
+  text-align: left;
+  border:1px solid red;
+}
+
+#sub, #lt {
+  margin:0 auto;
+  max-width:43em;
+/*  max-width:33%;*/
+  border:1px solid cyan;
+}
+
+#sub img, img#sub
+{
+ display: block;
+ float: left;
+ width: 6em;
+ height: auto;
+ margin: -2em 1em 0 0;
+ border: 2px solid transparent;
+}
+
+a:hover img
+{
+ padding: 0;
+ border-radius: 50%;
+ background-color: rgba(200, 255, 200, .5);
+}
+
+#lt img
+{
+ display: block;
+ float: left;
+ margin: -4.5em 1em 0 0;
+ width: 12em;
+ height: auto;
+}
+
+.tagline {
+  margin-top: 2em;
+}
+
+  .tagline span {
+    float: right;
+  }
+
+p, li {
+  width: 40em;
+  margin: .5em auto;
 }
 
 
@@ -154,107 +225,47 @@ nav.nav2 {
   color: #1ddd1d;
 }
 
-/*
-    Header and footer
-*/
-.header {
-  max-width:43em;
+#main {
+  max-width:50em;
+  
   margin: 0 auto;
+  border-radius: .75em;
+  border: 1px solid #005500;
+  padding: 1em;
 
-  font-size: 1.2em;
-  text-align: left;
+  background-color: #fafffa;
 }
 
-
-
-#sub img, img#sub
-{
- display: block;
- float: left;
- width: 6em;
- height: auto;
- margin: -2em 1em 0 0;
- border: 2px solid transparent;
+#main a:link {
+  text-decoration:none;
+  font-weight:bold;
 }
 
-a:hover img
-{
- padding: 0;
- border-radius: 50%;
- background-color: rgba(200, 255, 200, .5);
+/*#main a:visited {
+  color: #009922;
+  color:#777777;*/
+ /*opacity: .25;
+}*/
+
+#main a:hover {
+  text-decoration:underline;
+/* color: #070;*/
 }
 
-#lt img
-{
- display: block;
- float: left;
- margin: -4.5em 1em 0 0;
- float: left;
- width: 12em;
- height: auto;
+#main a[href^="http://"]:after, #main a[href^="https://"]:after {
+  content:url(img/ext-link.gif);
+  opacity:.45;
+  padding-left:-.15em;
 }
 
-.tagline {
-  margin-top: 2em;
+#main a[href^="dragora.com"]:after {
+  content:none;
 }
 
-  .tagline span {
-    float: right;
-  }
-
-p, li {
-  width: 40em;
-  margin: .5em auto;
-}
-
-
-/*******************************************************************/
 
 #footer {
   clear:both;
   margin:0 auto;
-/*  font-style:italic;*/
   font-size:95%;
-}
-
-/*
-    List
-*/
-ul, ol {
- line-height: 1.4;
- clear: left;
-}
-
-/*
-    Table
-*/
-table {
- border: 0;
- margin-left: auto;
- margin-right: auto;
- margin-bottom: 10px;
-}
-
-th,td {
-    padding: 2px;
-}
-
-th {
-    background-color: #f5f59e;
-}
-
-/*
-    Code and cite
-*/
-blockquote { 
-    font-size: 1.19em;
-    line-height: 1.4;
-}
-
-code
-{
- font-family:monospace;
- font-weight: bold;
- padding-left: .25em;
 }
 
