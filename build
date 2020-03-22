@@ -44,21 +44,21 @@ esac
 # Compile header
 
 printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
-printf '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
-printf '<link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
+printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
+printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
 # How do we know the sub-title?
-printf '<title>Dragora %s %s</title>' "$separator" "$subtitle"
-printf '<link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
-printf '<meta name="keywords" content="%s">\n' "$keywords"
-printf '<meta name="description" content="%s">\n' "$description"
+printf '  <title>Dragora %s %s</title>' "$separator" "$subtitle"
+printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
+printf '  <meta name="keywords" content="%s">\n' "$keywords"
+printf '  <meta name="description" content="%s">\n' "$description"
 printf '</head>\n<body>\n'
-printf '  <header>\n'
+printf '  <div class="header">\n'
 printf '    <h1>Dragora</h1>\n'
 printf '    <div %s>\n' "$logo_params"
 printf '      <img src="%s" alt="" title="This logo leads back here">\n' "$logo_path"
 printf '      <p class=tagline>%s</p>\n' "$tagline"
 printf '    </div>\n'
-printf '  </header>\n'
+printf '  </div>\n'
 printf '  <ul class="nav1" role="navigation">\n'
 printf '    <li><a href="%sindex.html">%s</a></li>\n' "${backpath%../}" "$home"
 printf '    <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$news"
@@ -68,7 +68,7 @@ printf '    <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$contr
 printf '    <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$community"
 printf '    <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$development"
 printf '  </ul>\n'
-printf '  <div class="body">\n'
+printf '  <div id="main" role="main">\n'
 }
 
 _get_lang_dirs() {
