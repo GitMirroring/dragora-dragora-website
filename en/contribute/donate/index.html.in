@@ -1,22 +1,5 @@
-<!DOCTYPE html>
-<html lang=en>
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link rel="stylesheet" type="text/css" href="../dragora.css">
-    <title>Donate</title>
-    <link rel="icon" type="image/gif" href="../favicon.ico">
-    <meta name="keywords" content="dragora, GNU, Linux, distribution, free software, simple, reliable">
-    <meta name="description" content="Dragora is an independent GNU/Linux-Libre distribution based on concepts of simplicity.">
-  </head>
-  <body>
+      <h2>Donate</h2>
 
-    <header id=sub>
-      <h1>Donate</h1>
-      <a href="./"><img src="../img/dragora.png" alt="" title="Home page"></a>
-      <p>
-    </header>
-
-    <div class="body" id="donate">
       <p>
         While Dragora is free software (free as in freedom) and it is
         freely available to the public, making it is not free:

@@ -1,22 +1,7 @@
-<!DOCTYPE HTML>
-<html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link rel="stylesheet" type="text/css" href="../dragora.css">
-    <title>How to help Dragora</title>
-    <link rel="icon" type="image/gif" href="../favicon.ico">
-    <meta name="keywords" content="dragora, GNU, Linux, distribution, free software, simple, reliable">
-    <meta name="description" content="Dragora is an independent GNU/Linux-Libre distribution based on concepts of simplicity.">
-  </head>
-  <body id=help>
-
-    <header id=sub>
-      <h1>How to help Dragora</h1>
-      <a href="./"><img src="../img/dragora.png" alt="" title="Home page"></a>
+      <h2>How to help Dragora</h2>
       <p>
         These are general tips on how you can help Dragora.
       </p>
-    </header>
 
     <p>
       Development of Dragora in general is a volunteer effort, and you can

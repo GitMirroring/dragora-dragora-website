@@ -28,7 +28,7 @@
 
 body {
   margin:0;
-  padding: 0 1em;
+  padding:0;
 
   font-size: 100%; /* not necessary, but a statement of principle */
   font-family: Helvetica,"Helvetica Neue",DejaVuSans,FreeSans,"Nimbus Sans L",sans-serif;
