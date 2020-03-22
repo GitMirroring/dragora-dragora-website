@@ -1,21 +1,4 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link rel="stylesheet" type="text/css" href="../dragora.css">
-    <title>Dragora News</title>
-    <link rel="icon" type="image/gif" href="../favicon.ico">
-    <meta name="keywords" content="dragora, GNU, Linux, distribution, free software, simple, reliable">
-    <meta name="description" content="Dragora is an independent GNU/Linux-Libre distribution based on concepts of simplicity.">
-  </head>
-  <body>
-
-    <header>
-      <h1>Dragora News</h1>
-      <a href="./"  id=sub><img src="../img/dragora.png" alt="" title="Home page"></a>
-    </header>
-
-    <div class="body" id="body">
+      <h2>Dragora News</h2>
 
       <ul>
         <li><a href="http://lists.nongnu.org/archive/html/dragora-users/2019-10/msg00000.html">2019-10-16</a>
