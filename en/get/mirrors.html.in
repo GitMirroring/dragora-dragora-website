@@ -1,26 +1,5 @@
-<!DOCTYPE HTML>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel="stylesheet" type="text/css" href="../dragora.css">
-<title>Dragora Mirrors</title>
-<link rel="icon" type="image/gif" href="../favicon.ico">
-<meta name="keywords" content="dragora, GNU, Linux, distribution, free software, simple, reliable">
-<meta name="description" content="Dragora is an independent GNU/Linux-Libre distribution based on concepts of simplicity.">
-</head>
-<body>
+    <h2>Dragora Mirrors</h2>
 
-<!-- Make this the Downlaod page. Add basic download instructions and link to
-manual for more. -->
-
-  <header>
-    <h1>Dragora Mirrors</h1>
-  </header>
-
-  <div class="body" id="body">
-    <p>
-      <a href="index.html">&lt; Back to home</a>
-    </p>
     <p>
       Dragora mirrors usually contain ISO images, binary packages and
       the sources used to build them, as well as what is published by
