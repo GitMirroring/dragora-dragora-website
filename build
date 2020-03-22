@@ -85,13 +85,16 @@ _mk_footer() {
 
   back_to_top="Back to top"
   mod_date="$(date -u '+%F %H:%M UTC')"  # just for demo purposes…
+  mod_date_label="Modified"
 
-  printf '<p><a href="#">^ %s</a></p>\n</div>\n' "$back_to_top"
-  printf '<div class="footer">\n'
-  printf '<p>%s</p>\n' "$mod_date"
-  printf '<a href="https://validator.w3.org/check?uri=referer">Validate HTML</a> |'
-  printf '<a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>'
-  printf '</p>\n</div>\n'
+  printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$back_to_top"
+  printf '  <div id="footer">\n'  # Add ARIA role.
+  printf '  <p>%s: %s</p>\n' "$mod_date_label" "$mod_date"
+  printf '  <p>\n'
+  printf '    <a href="https://validator.w3.org/check?uri=referer">Validate HTML</a> |\n'
+  printf '    <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>'
+  printf '</p>\n  </div>\n'
+  printf '</body>\n</html>\n'
 }
 
 _get_lang_dirs() {
