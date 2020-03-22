@@ -1,0 +1,128 @@
+#!/bin/sh
+#
+# build
+#
+# Build script for Dragora's website
+
+
+_mk_header() {
+
+lang="$1"
+mode="$2"
+sublevel="$3"
+
+separator='|'  # Used in page titles.
+dir_up='../'
+backpath=
+
+# Set Paths
+
+while [ "$sublevel" -gt 0 ]
+do
+  backpath="${backpath}$dir_up"
+  sublevel="$((sublevel-1))"
+done
+
+css_path="${backpath}dragora.css"
+img_path="${backpath}img"
+favicon_path="$img_path/dragora.ico"
+logo_path="$img_path/dragora.png"
+
+# Get values for language-specific parameters
+
+. "$lang"/header_params  # Would need to happen in the respective language dir.
+
+case "$mode" in
+  front_page)
+    logo_params='id="lt"'  
+  ;;
+  regular)
+    logo_params='href="./"  id="sub"'
+  ;;
+esac
+
+# Compile header
+
+printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
+printf '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
+printf '<link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
+# How do we know the sub-title?
+printf '<title>Dragora %s %s</title>' "$separator" "$subtitle"
+printf '<link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
+printf '<meta name="keywords" content="%s">\n' "$keywords"
+printf '<meta name="description" content="%s">\n' "$description"
+printf '</head>\n<body>\n'
+printf '  <header>\n'
+printf '    <h1>Dragora</h1>\n'
+printf '    <div %s>\n' "$logo_params"
+printf '      <img src="%s" alt="" title="This logo leads back here">\n' "$logo_path"
+printf '      <p class=tagline>%s</p>\n' "$tagline"
+printf '    </div>\n'
+printf '  </header>\n'
+printf '  <ul class="nav1" role="navigation">\n'
+printf '    <li><a href="%sindex.html">%s</a></li>\n' "${backpath%../}" "$home"
+printf '    <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$news"
+printf '    <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$get_dragora"
+printf '    <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$documentation"
+printf '    <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$contribute"
+printf '    <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$community"
+printf '    <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$development"
+printf '  </ul>\n'
+printf '  <div class="body">\n'
+}
+
+_get_lang_dirs() {
+
+  # Print all non-hidden directories having names that are two characters long
+  # and omit the './' prefix from find's output.
+
+  find . -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^\.\///'
+
+  # Sort 'em out right here?
+}
+
+_get_regular_pages() {
+
+  find \
+    "$lang" -path "$lang"/doc/manual -prune -o -type f -name '*.html.in' -print
+}
+
+#### MAIN ####
+
+[ ! -e stage ] && mkdir stage
+[ ! -e tmp ] && mkdir tmp
+
+rsync -a dragora.css stage/
+rsync -a img stage/
+
+for lang in $(_get_lang_dirs)
+do
+  case "$lang" in
+    en) # ridiculous because it's just $lang all the way down
+      mkdir -p stage/"$lang"  # just for now...
+
+      for f in $(_get_regular_pages)
+      do
+        f_path="${f%/*}"
+        f_basename="${f##*/}"
+        sublevel="$(printf '%s' "$f" | sed 's/[^\/]//g' | wc -c)"
+
+        mkdir -p stage/"$f_path"
+        
+        if [ "$f" = "$lang"/index.html.in ]
+        then
+          mode=front_page
+        else
+          mode=regular
+        fi
+        
+        _mk_header "$lang" "$mode" "$sublevel" > tmp/header.html.in
+        cat tmp/header.html.in "$f" > stage/"$f_path"/"${f_basename%.in}"
+      done
+    ;;
+    *)
+      continue
+    ;;
+  esac
+done
+rm -rf tmp/*

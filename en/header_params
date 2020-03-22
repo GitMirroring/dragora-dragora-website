@@ -1,0 +1,35 @@
+# en/header_params
+#
+# Language-specific values for header parameters in English
+#
+# Entries must conform to POSIX shell syntax.
+
+
+# Site keywords
+  
+keywords="Dragora, GNU, Linux, distribution, free software, simple, reliable"
+
+
+# Site description
+
+description="Dragora is an independent GNU/Linux-Libre distribution based \
+on concepts of simplicity."
+
+
+# Tagline
+
+tagline="An independent GNU/Linux-Libre distribution based on concepts of \
+simplicity."
+
+
+# Page names/sub-titles
+
+home=Home
+news=News
+get_dragora="Get Dragora"
+documentation=Documentation
+contribute=Contribute
+community=Community
+development="Development"
+
+# logo_title=
