@@ -117,6 +117,7 @@ _get_regular_pages() {
 [ ! -e stage ] && mkdir stage
 [ ! -e tmp ] && mkdir tmp
 
+cp -a index.html.in stage/index.html  # Temporary dirty hack
 rsync -a dragora.css stage/
 rsync -a img stage/
 
@@ -148,8 +149,6 @@ do
     _mk_header "$lang" "$mode" "$sublevel" > tmp/header.html.in
     _mk_footer "$lang" > tmp/footer.html.in
     cat tmp/header.html.in "$f" tmp/footer.html.in > stage/"$f_path_out"/"$f_basename_out"
-
-    [ -L stage/index.html ] || ln -s en/index.html stage/index.html
   done
 done
 rm -rf tmp/*
