@@ -1,0 +1,15 @@
+# en/footer_params
+#
+# Language-specific values for footer parameters in English
+#
+# Entries must conform to POSIX shell syntax.
+
+
+# Back-to-top link label
+
+back_to_top="Back to top"
+  
+
+# Label for modification date
+
+mod_date_label="Modified"

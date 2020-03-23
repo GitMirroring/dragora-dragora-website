@@ -81,11 +81,9 @@ _mk_footer() {
 
   # Get values for language-specific parameters
 
-#  . "$lang"/footer_params
+  . "$lang"/footer_params
 
-  back_to_top="Back to top"
   mod_date="$(date -u '+%F %H:%M UTC')"  # just for demo purposes…
-  mod_date_label="Modified"
 
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$back_to_top"
   printf '  <div id="footer">\n'  # Add ARIA role.
