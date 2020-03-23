@@ -23,7 +23,7 @@ _mk_header() {
     sublevel="$((sublevel-1))"
   done
 
-  css_path="${backpath}dragora.css"
+#  css_path="${backpath}dragora.css"
   img_path="${backpath}img"
   favicon_path="$img_path/dragora.ico"
   logo_path="$img_path/dragora.png"
