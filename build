@@ -114,11 +114,6 @@ _mk_footer() {
 
 _get_lang_dirs() {
 
-  # Print all non-hidden directories having names that are two characters long
-  # and omit the './' prefix from find's output.
-
-#  find . -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^\.\///'
-
   find "$page_path" -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^.*\///'
 }
 
