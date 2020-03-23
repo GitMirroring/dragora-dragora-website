@@ -149,7 +149,7 @@ do
     _mk_footer "$lang" > tmp/footer.html.in
     cat tmp/header.html.in "$f" tmp/footer.html.in > stage/"$f_path_out"/"$f_basename_out"
 
-    [ -L stage/index.html ] || ln -s stage/en/index.html stage/index.html
+    [ -L stage/index.html ] || ln -s en/index.html stage/index.html
   done
 done
 rm -rf tmp/*
