@@ -139,15 +139,17 @@ do
       mode=regular
     fi
 
-echo "f_path_in: $f_path_in"
-echo "f_basename_in: $f_basename_in"
-echo "f_path_out: $f_path_out"
-echo "f_basename_out: $f_basename_out"
-echo stage/"$f_path_out"/"$f_basename_out"
+#echo "f_path_in: $f_path_in"
+#echo "f_basename_in: $f_basename_in"
+#echo "f_path_out: $f_path_out"
+#echo "f_basename_out: $f_basename_out"
+#echo stage/"$f_path_out"/"$f_basename_out"
    
     _mk_header "$lang" "$mode" "$sublevel" > tmp/header.html.in
     _mk_footer "$lang" > tmp/footer.html.in
     cat tmp/header.html.in "$f" tmp/footer.html.in > stage/"$f_path_out"/"$f_basename_out"
+
+    [ -L stage/index.html ] || ln -s stage/en/index.html stage/index.html
   done
 done
 rm -rf tmp/*
