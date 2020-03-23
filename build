@@ -89,11 +89,10 @@ _mk_footer() {
 
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$back_to_top"
   printf '  <div id="footer">\n'  # Add ARIA role.
-  printf '  <p>%s: %s</p>\n' "$mod_date_label" "$mod_date"
-  printf '  <p>\n'
-  printf '    <a href="https://validator.w3.org/check?uri=referer">Validate HTML</a> |\n'
-  printf '    <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>'
-  printf '</p>\n  </div>\n'
+  printf '    <p>%s: %s</p>\n' "$mod_date_label" "$mod_date"
+  printf '    <p>\n'
+  printf '      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>\n'
+  printf '    </p>\n  </div>\n'
   printf '</body>\n</html>\n'
 }
 
