@@ -117,7 +117,7 @@ _get_regular_pages() {
 [ ! -e stage ] && mkdir stage
 [ ! -e tmp ] && mkdir tmp
 
-cp -a index.html.in stage/index.html  # Temporary dirty hack
+cp -a "$page_path"/index.html stage/index.html  # Temporary dirty hack
 rsync -a dragora.css stage/
 rsync -a img stage/
 
