@@ -5,6 +5,8 @@
 # Build script for Dragora's website
 
 
+page_path=pages
+
 _mk_header() {
 
   lang="$1"
@@ -30,7 +32,7 @@ _mk_header() {
 
   # Get values for language-specific parameters
 
-  . "$lang"/header_params
+  . "$page_path"/"$lang"/header_params
 
   case "$mode" in
     front_page)
@@ -81,7 +83,7 @@ _mk_footer() {
 
   # Get values for language-specific parameters
 
-  . "$lang"/footer_params
+  . "$page_path"/"$lang"/footer_params
 
   mod_date="$(date -u '+%F %H:%M UTC')"  # just for demo purposes…
 
@@ -99,15 +101,15 @@ _get_lang_dirs() {
   # Print all non-hidden directories having names that are two characters long
   # and omit the './' prefix from find's output.
 
-  find . -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^\.\///'
+#  find . -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^\.\///'
 
-  # Sort 'em out right here?
+  find "$page_path" -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^.*\///'
 }
 
 _get_regular_pages() {
 
   find \
-    "$lang" -path "$lang"/doc/manual -prune -o -type f -name '*.html.in' -print
+    "$page_path"/"$lang" -path "$page_path"/"$lang"/doc/manual -prune -o -type f -name '*.html.in' -print
 }
 
 #### MAIN ####
@@ -120,33 +122,32 @@ rsync -a img stage/
 
 for lang in $(_get_lang_dirs)
 do
-  case "$lang" in
-    en) # ridiculous because it's just $lang all the way down
-      mkdir -p stage/"$lang"  # just for now...
+  for f in $(_get_regular_pages)
+  do
+    f_path_in="${f%/*}"
+    f_path_out="$(printf '%s' "$f_path_in" | sed "s/$page_path\///")"
+    f_basename_in="${f##*/}"
+    f_basename_out="${f_basename_in%.in}"
+    sublevel="$(printf '%s' "$f_path_out"/ | sed 's/[^\/]//g' | wc -c)"
 
-      for f in $(_get_regular_pages)
-      do
-        f_path="${f%/*}"
-        f_basename="${f##*/}"
-        sublevel="$(printf '%s' "$f" | sed 's/[^\/]//g' | wc -c)"
+    mkdir -p stage/"$f_path_out"
+      
+    if [ "$f" = "$page_path"/"$lang"/index.html.in ]
+    then
+      mode=front_page
+    else
+      mode=regular
+    fi
 
-        mkdir -p stage/"$f_path"
-        
-        if [ "$f" = "$lang"/index.html.in ]
-        then
-          mode=front_page
-        else
-          mode=regular
-        fi
-        
-        _mk_header "$lang" "$mode" "$sublevel" > tmp/header.html.in
-        _mk_footer "$lang" > tmp/footer.html.in
-        cat tmp/header.html.in "$f" tmp/footer.html.in > stage/"$f_path"/"${f_basename%.in}"
-      done
-    ;;
-    *)
-      continue
-    ;;
-  esac
+echo "f_path_in: $f_path_in"
+echo "f_basename_in: $f_basename_in"
+echo "f_path_out: $f_path_out"
+echo "f_basename_out: $f_basename_out"
+echo stage/"$f_path_out"/"$f_basename_out"
+   
+    _mk_header "$lang" "$mode" "$sublevel" > tmp/header.html.in
+    _mk_footer "$lang" > tmp/footer.html.in
+    cat tmp/header.html.in "$f" tmp/footer.html.in > stage/"$f_path_out"/"$f_basename_out"
+  done
 done
 rm -rf tmp/*
