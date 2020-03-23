@@ -86,7 +86,7 @@ _mk_footer() {
   mod_date="$(date -u '+%F %H:%M UTC')"  # just for demo purposes…
 
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$back_to_top"
-  printf '  <div id="footer">\n'  # Add ARIA role.
+  printf '  <div id="footer" role="contentinfo">\n'
   printf '    <p>%s: %s</p>\n' "$mod_date_label" "$mod_date"
   printf '    <p>\n'
   printf '      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>\n'
