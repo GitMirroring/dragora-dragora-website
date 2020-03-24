@@ -21,7 +21,7 @@
 # limitations under the License. 
 
 
-page_path=pages
+page_dir=pages
 
 _mk_header() {
 
@@ -48,7 +48,7 @@ _mk_header() {
 
   # Get values for language-specific parameters
 
-  . "$page_path"/"$lang"/header_params
+  . "$page_dir"/"$lang"/header_params
 
   case "$mode" in
     front_page)
@@ -99,9 +99,10 @@ _mk_footer() {
 
   # Get values for language-specific parameters
 
-  . "$page_path"/"$lang"/footer_params
+  . "$page_dir"/"$lang"/footer_params
 
-  mod_date="$(date -u '+%F %H:%M UTC')"  # just for demo purposes…
+  mod_date="$(date -u '+%F %H:%M UTC')"  # Use timestamp of resp. .html.in file
+                                         # instead.
 
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
@@ -114,13 +115,13 @@ _mk_footer() {
 
 _get_lang_dirs() {
 
-  find "$page_path" -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^.*\///'
+  find "$page_dir" -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^.*\///'
 }
 
 _get_regular_pages() {
 
   find \
-    "$page_path"/"$lang" -path "$page_path"/"$lang"/doc/manual -prune -o -type f -name '*.html.in' -print
+    "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o -type f -name '*.html.in' -print
 }
 
 #### MAIN ####
@@ -128,7 +129,7 @@ _get_regular_pages() {
 [ ! -e stage ] && mkdir stage
 [ ! -e tmp ] && mkdir tmp
 
-cp -a "$page_path"/index.html stage/index.html  # Temporary dirty hack
+cp -a "$page_dir"/index.html stage/index.html  # Temporary dirty hack
 rsync -a dragora.css stage/
 rsync -a img stage/
 
@@ -137,14 +138,14 @@ do
   for f in $(_get_regular_pages)
   do
     f_path_in="${f%/*}"
-    f_path_out="$(printf '%s' "$f_path_in" | sed "s/$page_path\///")"
+    f_path_out="$(printf '%s' "$f_path_in" | sed "s/$page_dir\///")"
     f_basename_in="${f##*/}"
     f_basename_out="${f_basename_in%.in}"
     sublevel="$(printf '%s' "$f_path_out"/ | sed 's/[^\/]//g' | wc -c)"
 
     mkdir -p stage/"$f_path_out"
       
-    if [ "$f" = "$page_path"/"$lang"/index.html.in ]
+    if [ "$f" = "$page_dir"/"$lang"/index.html.in ]
     then
       mode=front_page
     else
