@@ -21,14 +21,26 @@
 # limitations under the License. 
 
 
+#### "CONSTANTS" ####
+
 page_dir=pages
+img_dir=img
+stylesheet=dragora.css
+favicon="$img_dir"/dragora.ico
+logo="$img_dir"/logo.png
+dir_up='../'
+separator='|'  # Used in page titles.
+
+
+## --- 
+
 lang=
 sublevel=
 backpath=
-separator='|'  # Used in page titles.
-dir_up='../'
 header_mode=
 
+
+#### FUNCTIONS ####
 
 _mk_header() {
   # Generate HTML page header
@@ -42,10 +54,9 @@ _mk_header() {
     sublevel="$((sublevel-1))"
   done
 
-  #css_path="${backpath}dragora.css"
-  img_path="${backpath}img"
-  favicon_path="$img_path/dragora.ico"
-  logo_path="$img_path/dragora.png"
+  #css_path="${backpath}$stylesheet"
+  favicon_path="${backpath}$favicon"
+  logo_path="${backpath}$logo"
 
 
   # Get values for language-specific parameters
@@ -106,6 +117,8 @@ _mk_footer() {
   mod_date="$(date -u '+%F %H:%M UTC')"  # Use timestamp of resp. .html.in file
                                          # instead.
 
+  # Compile footer
+
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
   printf '    <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
@@ -121,19 +134,26 @@ _get_lang_dirs() {
 }
 
 _get_regular_pages() {
+  # Find all HTML pages in "$page_dir"/"$lang", except those that belong to the Dragora
+  # Manual
 
-  find \
-    "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o -type f -name '*.html.in' -print
+  find "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o -type f \
+    -name '*.html.in' -print
 }
+
 
 #### MAIN ####
 
 [ ! -e stage ] && mkdir stage
 [ ! -e tmp ] && mkdir tmp
 
+# Sync static files
+
 cp -a "$page_dir"/index.html stage/index.html  # Temporary dirty hack
 rsync -a dragora.css stage/
 rsync -a img stage/
+
+# Compile pages
 
 for lang in $(_get_lang_dirs)
 do
@@ -155,12 +175,6 @@ do
       header_mode=regular
     fi
 
-#echo "pg_path_in: $pg_path_in"
-#echo "pg_basename_in: $pg_basename_in"
-#echo "pg_path_out: $pg_path_out"
-#echo "pg_basename_out: $pg_basename_out"
-#echo stage/"$pg_path_out"/"$pg_basename_out"
-   
     _mk_header > tmp/header.html.in
     _mk_footer > tmp/footer.html.in
     cat tmp/header.html.in "$pg" tmp/footer.html.in > stage/"$pg_path_out"/"$pg_basename_out"
