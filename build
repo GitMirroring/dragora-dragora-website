@@ -31,8 +31,10 @@ header_mode=
 
 
 _mk_header() {
+  # Generate HTML page header
 
-  # Set Paths
+
+  # Set paths
 
   while [ "$sublevel" -gt 0 ]
   do
@@ -58,6 +60,7 @@ _mk_header() {
       logo_params='href="./"  id="sub"'
     ;;
   esac
+
 
   # Compile header
   
@@ -93,6 +96,7 @@ _mk_header() {
 }
 
 _mk_footer() {
+  # Generate HTML page footer
 
 
   # Get values for language-specific parameters
@@ -133,34 +137,33 @@ rsync -a img stage/
 
 for lang in $(_get_lang_dirs)
 do
-  for f in $(_get_regular_pages)
+  for pg in $(_get_regular_pages)
   do
-    f_path_in="${f%/*}"
-    f_path_out="$(printf '%s' "$f_path_in" | sed "s/$page_dir\///")"
-    f_basename_in="${f##*/}"
-    f_basename_out="${f_basename_in%.in}"
+    pg_path_in="${pg%/*}"
+    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s/$page_dir\///")"
+    pg_basename_in="${pg##*/}"
+    pg_basename_out="${pg_basename_in%.in}"
 
-    sublevel="$(printf '%s' "$f_path_out"/ | sed 's/[^\/]//g' | wc -c)"
+    sublevel="$(printf '%s' "$pg_path_out"/ | sed 's/[^\/]//g' | wc -c)"
 
-    mkdir -p stage/"$f_path_out"
+    mkdir -p stage/"$pg_path_out"
       
-    if [ "$f" = "$page_dir"/"$lang"/index.html.in ]
+    if [ "$pg" = "$page_dir"/"$lang"/index.html.in ]
     then
       header_mode=front_page
     else
       header_mode=regular
     fi
 
-#echo "f_path_in: $f_path_in"
-#echo "f_basename_in: $f_basename_in"
-#echo "f_path_out: $f_path_out"
-#echo "f_basename_out: $f_basename_out"
-#echo stage/"$f_path_out"/"$f_basename_out"
+#echo "pg_path_in: $pg_path_in"
+#echo "pg_basename_in: $pg_basename_in"
+#echo "pg_path_out: $pg_path_out"
+#echo "pg_basename_out: $pg_basename_out"
+#echo stage/"$pg_path_out"/"$pg_basename_out"
    
     _mk_header > tmp/header.html.in
     _mk_footer > tmp/footer.html.in
-    cat tmp/header.html.in "$f" tmp/footer.html.in > stage/"$f_path_out"/"$f_basename_out"
+    cat tmp/header.html.in "$pg" tmp/footer.html.in > stage/"$pg_path_out"/"$pg_basename_out"
   done
 done
 rm -rf tmp/*
-
