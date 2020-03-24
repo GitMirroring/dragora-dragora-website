@@ -42,6 +42,21 @@ header_mode=
 
 #### FUNCTIONS ####
 
+
+_get_lang_dirs() {
+
+  find "$page_dir" -maxdepth 1 -type d -not -name '.*' -name '??' | \
+    sed 's/^.*\///'
+}
+
+_get_regular_pages() {
+  # Find all HTML pages in "$page_dir"/"$lang", except those that belong to the
+  # Dragora Manual
+
+  find "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o \
+    -type f -name '*.html.in' -print
+}
+
 _mk_header() {
   # Generate HTML page header
 
@@ -126,19 +141,6 @@ _mk_footer() {
   printf '      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>\n'
   printf '    </p>\n  </div>\n'
   printf '</body>\n</html>\n'
-}
-
-_get_lang_dirs() {
-
-  find "$page_dir" -maxdepth 1 -type d -not -name '.*' -name '??' | sed 's/^.*\///'
-}
-
-_get_regular_pages() {
-  # Find all HTML pages in "$page_dir"/"$lang", except those that belong to the Dragora
-  # Manual
-
-  find "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o -type f \
-    -name '*.html.in' -print
 }
 
 
