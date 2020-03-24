@@ -22,16 +22,15 @@
 
 
 page_dir=pages
+lang=
+sublevel=
+backpath=
+separator='|'  # Used in page titles.
+dir_up='../'
+header_mode=
+
 
 _mk_header() {
-
-  lang="$1"
-  mode="$2"
-  sublevel="$3"
-
-  separator='|'  # Used in page titles.
-  dir_up='../'
-  backpath=
 
   # Set Paths
 
@@ -41,16 +40,17 @@ _mk_header() {
     sublevel="$((sublevel-1))"
   done
 
-#  css_path="${backpath}dragora.css"
+  #css_path="${backpath}dragora.css"
   img_path="${backpath}img"
   favicon_path="$img_path/dragora.ico"
   logo_path="$img_path/dragora.png"
+
 
   # Get values for language-specific parameters
 
   . "$page_dir"/"$lang"/header_params
 
-  case "$mode" in
+  case "$header_mode" in
     front_page)
       logo_params='id="lt"'  
     ;;
@@ -94,8 +94,6 @@ _mk_header() {
 
 _mk_footer() {
 
-  lang="$1"
-#  sublevel="$3"
 
   # Get values for language-specific parameters
 
@@ -141,15 +139,16 @@ do
     f_path_out="$(printf '%s' "$f_path_in" | sed "s/$page_dir\///")"
     f_basename_in="${f##*/}"
     f_basename_out="${f_basename_in%.in}"
+
     sublevel="$(printf '%s' "$f_path_out"/ | sed 's/[^\/]//g' | wc -c)"
 
     mkdir -p stage/"$f_path_out"
       
     if [ "$f" = "$page_dir"/"$lang"/index.html.in ]
     then
-      mode=front_page
+      header_mode=front_page
     else
-      mode=regular
+      header_mode=regular
     fi
 
 #echo "f_path_in: $f_path_in"
@@ -158,8 +157,8 @@ do
 #echo "f_basename_out: $f_basename_out"
 #echo stage/"$f_path_out"/"$f_basename_out"
    
-    _mk_header "$lang" "$mode" "$sublevel" > tmp/header.html.in
-    _mk_footer "$lang" > tmp/footer.html.in
+    _mk_header > tmp/header.html.in
+    _mk_footer > tmp/footer.html.in
     cat tmp/header.html.in "$f" tmp/footer.html.in > stage/"$f_path_out"/"$f_basename_out"
   done
 done
