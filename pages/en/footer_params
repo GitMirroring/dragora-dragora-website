@@ -7,9 +7,9 @@
 
 # Back-to-top link label
 
-back_to_top="Back to top"
+lang_back_to_top="Back to top"
   
 
 # Label for modification date
 
-mod_date_label="Modified"
+lang_mod_label="Modified"

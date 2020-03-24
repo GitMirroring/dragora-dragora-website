@@ -70,27 +70,27 @@ _mk_header() {
   # How do we know the sub-title?
   printf '  <title>Dragora %s %s</title>' "$separator" "$subtitle"
   printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
-  printf '  <meta name="keywords" content="%s">\n' "$keywords"
-  printf '  <meta name="description" content="%s">\n' "$description"
+  printf '  <meta name="keywords" content="%s">\n' "$lang_keywords"
+  printf '  <meta name="description" content="%s">\n' "$lang_description"
   printf '</head>\n<body>\n'
   printf '  <div class="header">\n'
   printf '    <h1>Dragora</h1>\n'
   printf '    <div %s>\n' "$logo_params"
   printf '      <img src="%s" alt="" title="This logo leads back here">\n' "$logo_path"
-  printf '      <p class=tagline>%s</p>\n' "$tagline"
+  printf '      <p class=tagline>%s</p>\n' "$lang_tagline"
   printf '    </div>\n'
   printf '  </div>\n'
   
   #printf '<div class="wrapper">'
   
   printf '  <ul class="nav1" role="navigation">\n'
-  printf '    <li><a href="%sindex.html">%s</a></li>\n' "${backpath%../}" "$home"
-  printf '    <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$news"
-  printf '    <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$get_dragora"
-  printf '    <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$documentation"
-  printf '    <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$contribute"
-  printf '    <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$community"
-  printf '    <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$development"
+  printf '    <li><a href="%sindex.html">%s</a></li>\n' "${backpath%../}" "$lang_home"
+  printf '    <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
+  printf '    <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
+  printf '    <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
+  printf '    <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
+  printf '    <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
+  printf '    <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
   printf '  </ul>\n'
   printf '  <div id="main" role="main">\n'
 }
@@ -106,9 +106,9 @@ _mk_footer() {
   mod_date="$(date -u '+%F %H:%M UTC')"  # Use timestamp of resp. .html.in file
                                          # instead.
 
-  printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$back_to_top"
+  printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
-  printf '    <p>%s: %s</p>\n' "$mod_date_label" "$mod_date"
+  printf '    <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
   printf '    <p>\n'
   printf '      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>\n'
   printf '    </p>\n  </div>\n'
