@@ -25,23 +25,35 @@
 
 page_dir=pages
 img_dir=img
+stage_dir=stage
+tmp_dir=tmp
 stylesheet=dragora.css
 favicon="$img_dir"/dragora.ico
-logo="$img_dir"/logo.png
+logo="$img_dir"/dragora.png
 dir_up='../'
 separator='|'  # Used in page titles.
 
 
-## --- 
+#### VARIABLES ####  
 
-lang=
-sublevel=
 backpath=
-header_mode=
+css_path=
+favicon_path=
+header_type=
+lang=
+logo_path=
+logo_params=
+mod_date=
+pg=
+pg_basename_in=
+pg_basename_out=
+pg_path_in=
+pg_path_out=
+sublevel=
+subtitle=
 
 
 #### FUNCTIONS ####
-
 
 _get_lang_dirs() {
 
@@ -50,50 +62,33 @@ _get_lang_dirs() {
 }
 
 _get_regular_pages() {
-  # Find all HTML pages in "$page_dir"/"$lang", except those that belong to the
-  # Dragora Manual
+  ## Find all HTML pages in "$page_dir"/"$lang", except those that belong to
+  ## the Dragora Handbook
 
   find "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o \
     -type f -name '*.html.in' -print
 }
 
-_mk_header() {
-  # Generate HTML page header
+_set_backpath() {
 
-
-  # Set paths
+  backpath=  # If you don't, the string will grow with every loop.
 
   while [ "$sublevel" -gt 0 ]
   do
     backpath="${backpath}$dir_up"
     sublevel="$((sublevel-1))"
   done
+}
 
-  #css_path="${backpath}$stylesheet"
-  favicon_path="${backpath}$favicon"
-  logo_path="${backpath}$logo"
+_mk_header() {
+  ## Compile HTML page header
 
+  [ "$header_type" = front_page ] && logo_params='id="lt"'  
+  [ "$header_type" = regular ] && logo_params='href="./"  id="sub"'
 
-  # Get values for language-specific parameters
-
-  . "$page_dir"/"$lang"/header_params
-
-  case "$header_mode" in
-    front_page)
-      logo_params='id="lt"'  
-    ;;
-    regular)
-      logo_params='href="./"  id="sub"'
-    ;;
-  esac
-
-
-  # Compile header
-  
   printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
   printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
   printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
-  # How do we know the sub-title?
   printf '  <title>Dragora %s %s</title>' "$separator" "$subtitle"
   printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
   printf '  <meta name="keywords" content="%s">\n' "$lang_keywords"
@@ -122,21 +117,11 @@ _mk_header() {
 }
 
 _mk_footer() {
-  # Generate HTML page footer
-
-
-  # Get values for language-specific parameters
-
-  . "$page_dir"/"$lang"/footer_params
-
-  mod_date="$(date -u '+%F %H:%M UTC')"  # Use timestamp of resp. .html.in file
-                                         # instead.
-
-  # Compile footer
+  ## Compile HTML page footer
 
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
-  printf '    <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
+  printf '    <p>%s: %s UTC</p>\n' "$lang_mod_label" "$mod_date"
   printf '    <p>\n'
   printf '      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>\n'
   printf '    </p>\n  </div>\n'
@@ -146,40 +131,104 @@ _mk_footer() {
 
 #### MAIN ####
 
-[ ! -e stage ] && mkdir stage
-[ ! -e tmp ] && mkdir tmp
+# TODO: add sanity checks
+
+mkdir -p "$stage_dir" "$tmp_dir"  # TODO: add error handling
+
 
 # Sync static files
 
-cp -a "$page_dir"/index.html stage/index.html  # Temporary dirty hack
-rsync -a dragora.css stage/
-rsync -a img stage/
+rsync -av "$page_dir"/index.html "$stylesheet" "$img_dir" "$stage_dir"  # TODO: add error handling
+
 
 # Compile pages
 
 for lang in $(_get_lang_dirs)
 do
+  # Get values for language-specific parameters in header and footer
+
+  . "$page_dir"/"$lang"/header_params
+  . "$page_dir"/"$lang"/footer_params
+
+
+  # Compile pages
+
   for pg in $(_get_regular_pages)
   do
+    # Set path and file names
+
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s/$page_dir\///")"
     pg_basename_in="${pg##*/}"
-    pg_basename_out="${pg_basename_in%.in}"
+    pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
     sublevel="$(printf '%s' "$pg_path_out"/ | sed 's/[^\/]//g' | wc -c)"
+    _set_backpath
 
-    mkdir -p stage/"$pg_path_out"
+    #css_path="${backpath}$stylesheet"
+    favicon_path="${backpath}$favicon"
+    logo_path="${backpath}$logo"
+
+
+    # Determine header type
       
     if [ "$pg" = "$page_dir"/"$lang"/index.html.in ]
     then
-      header_mode=front_page
+      header_type=front_page
     else
-      header_mode=regular
+      header_type=regular
     fi
 
-    _mk_header > tmp/header.html.in
-    _mk_footer > tmp/footer.html.in
-    cat tmp/header.html.in "$pg" tmp/footer.html.in > stage/"$pg_path_out"/"$pg_basename_out"
+
+    # Determine subtitle
+    
+    case "${pg_path_in##*/}" in
+      "$lang")
+        subtitle="$lang_home"
+      ;;
+      community)
+        subtitle="$lang_community"
+      ;;
+      contribute)
+        subtitle="$lang_contribute"
+      ;;
+      devel)
+        subtitle="$lang_development"
+      ;;
+      doc)
+        subtitle="$lang_documentation"
+      ;;
+      donate)
+        subtitle=Donate  # use lang_ variable
+      ;;
+      get)
+        subtitle="$lang_get_dragora"
+      ;;
+      mirrors)
+        subtitle=Mirrors  # use lang_ variable
+      ;;
+      news)
+        subtitle="$lang_news"
+      ;;
+      *)
+        subtitle=
+      ;;
+    esac
+
+
+    # Determine modification date
+
+    mod_date="$(stat -c '%y' "$pg" | cut -d '.' -f 1)"  # This is neither UTC
+                                                        # nor portable.
+
+    # Action
+    
+    mkdir -p "$stage_dir"/"$pg_path_out"
+
+    _mk_header > "$tmp_dir"/header.html.in
+    _mk_footer > "$tmp_dir"/footer.html.in
+    cat "$tmp_dir"/header.html.in "$pg" "$tmp_dir"/footer.html.in \
+      > "$stage_dir"/"$pg_path_out"/"$pg_basename_out"
   done
 done
-rm -rf tmp/*
+rm -rf "${tmp_dir:?}"/*
