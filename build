@@ -220,10 +220,9 @@ do
     esac
 
 
-    # Determine modification date
+    # Determine modification date (requires GNU version of `stat')
 
-    mod_date="$(stat -c '%y' "$pg" | cut -d '.' -f 1)"  # This is neither UTC
-                                                        # nor portable.
+    mod_date="$(TZ=UTC stat -c '%y' "$pg" | cut -d '.' -f 1)"
 
     # Action
     
