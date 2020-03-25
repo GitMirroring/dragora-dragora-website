@@ -122,8 +122,11 @@ _mk_footer() {
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
   printf '    <p>%s: %s UTC</p>\n' "$lang_mod_label" "$mod_date"
-  printf '    <p>\n'
-  printf '      <a href="http://www.gnu.org/licenses/fdl.txt">GNU Free Documentation License</a>\n'
+  printf '    <p>Copyright © [YYYY]… [NAME]…</p>\n'
+  printf '    <p>\n  This work is licensed under a\n'
+  printf '      <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
+  printf '      Creative Commons Attribution-ShareAlike 4.0 International\n'
+  printf '      License</a>.\n'
   printf '    </p>\n  </div>\n'
   printf '</body>\n</html>\n'
 }
