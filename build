@@ -25,7 +25,7 @@
 
 page_dir=pages
 img_dir=img
-stage_dir=stage
+out_dir=output
 tmp_dir=tmp
 stylesheet=dragora.css
 favicon="$img_dir"/dragora.ico
@@ -142,12 +142,12 @@ _cleanup() {
 # TODO: add sanity checks
 # TODO: implement traps
 
-mkdir -p "$stage_dir" "$tmp_dir" || exit 1
+mkdir -p "$out_dir" "$tmp_dir" || exit 1
 
 
 # Sync static files
 
-rsync -av "$page_dir"/index.html "$stylesheet" "$img_dir" "$stage_dir" || \
+rsync -av "$page_dir"/index.html "$stylesheet" "$img_dir" "$out_dir" || \
   exit 1
 
 
@@ -232,12 +232,12 @@ do
 
     # Action
     
-    mkdir -p "$stage_dir"/"$pg_path_out" || exit 1
+    mkdir -p "$out_dir"/"$pg_path_out" || exit 1
 
     _mk_header > "$tmp_dir"/header.html.in || exit 1
     _mk_footer > "$tmp_dir"/footer.html.in || exit 1
     cat "$tmp_dir"/header.html.in "$pg" "$tmp_dir"/footer.html.in \
-      > "$stage_dir"/"$pg_path_out"/"$pg_basename_out" || exit 1
+      > "$out_dir"/"$pg_path_out"/"$pg_basename_out" || exit 1
   done
 done
 _cleanup
