@@ -160,13 +160,6 @@ code
  border: 2px solid transparent;
 }
 
-a:hover img
-{
- padding: 0;
- border-radius: 50%;
- background-color: rgba(200, 255, 200, .5);
-}
-
 #lt img
 {
  display: block;
@@ -268,4 +261,3 @@ nav.nav2 {
   margin:0 auto;
   font-size:95%;
 }
-
