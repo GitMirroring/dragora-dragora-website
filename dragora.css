@@ -77,6 +77,7 @@ h1 {
 
 h2 {
   margin-left: 1.5em;
+  border:1px dashed blue;
 }
 
 h3 {
@@ -177,12 +178,6 @@ code
     float: right;
   }
 
-p, li {
-  width: 40em;
-  margin: .5em auto;
-}
-
-
 ul.nav1 {
 /*  position:fixed;*/
   max-width:10em;
@@ -229,35 +224,47 @@ nav.nav2 {
   background-color: #fafffa;
 }
 
-#main a:link {
-  text-decoration:none;
-  font-weight:bold;
-}
+  #main a:link {
+    text-decoration:none;
+    font-weight:bold;
+  }
 
-/*#main a:visited {
-  color: #009922;
-  color:#777777;*/
- /*opacity: .25;
-}*/
-
-#main a:hover {
-  text-decoration:underline;
-/* color: #070;*/
-}
-
-#main a[href^="http://"]:after, #main a[href^="https://"]:after {
-  content:url(img/ext-link.gif);
-  opacity:.45;
-  padding-left:-.15em;
-}
-
-#main a[href^="dragora.com"]:after {
-  content:none;
-}
+  /*#main a:visited {
+    color: #009922;
+    color:#777777;*/
+   /*opacity: .25;
+  }*/
+  
+  #main a:hover {
+    text-decoration:underline;
+  /* color: #070;*/
+  }
+  
+  #main a[href^="http://"]:after, #main a[href^="https://"]:after {
+    content:url(img/ext-link.gif);
+    opacity:.45;
+    padding-left:-.15em;
+  }
+  
+  #main a[href^="dragora.com"]:after {
+    content:none;
+  }
+  
+  #main p, #main li {
+    width: 40em;
+    margin: .5em auto;
+    border:1px dashed red;
+  }
 
 
 #footer {
   clear:both;
+
+  max-width:50em;
+
   margin:0 auto;
-  font-size:95%;
+  border:1px violet solid;
+
+  text-align:center;
+  font-size:80%;
 }

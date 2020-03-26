@@ -176,7 +176,7 @@ do
     sublevel="$(printf '%s' "$pg_path_out"/ | sed 's/[^\/]//g' | wc -c)"
     _set_backpath
 
-    #css_path="${backpath}$stylesheet"
+    css_path="${backpath}$stylesheet"
     favicon_path="${backpath}$favicon"
     logo_path="${backpath}$logo"
 
