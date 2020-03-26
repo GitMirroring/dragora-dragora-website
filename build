@@ -84,7 +84,7 @@ _mk_header() {
   ## Compile HTML page header
 
   [ "$header_type" = frontpage ] && logo_params='id="lt"'  
-  [ "$header_type" = regular ] && logo_params='href="./"  id="sub"'
+  [ "$header_type" = regular ] && logo_params='id="sub"'
 
   printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
   printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
@@ -97,7 +97,7 @@ _mk_header() {
   printf '  <div class="header">\n'
   printf '    <h1>Dragora</h1>\n'
   printf '    <div %s>\n' "$logo_params"
-  printf '      <img src="%s" alt="" title="This logo leads back here">\n' "$logo_path"
+  printf '      <img src="%s" alt="">\n' "$logo_path"
   printf '      <p class=tagline>%s</p>\n' "$lang_tagline"
   printf '    </div>\n'
   printf '  </div>\n'
