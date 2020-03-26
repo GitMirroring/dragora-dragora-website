@@ -184,7 +184,7 @@ do
     fi
 
 
-    # Determine subtitle
+    # Determine subtitle (Maintainability questionable…)
     
     case "${pg_path_in##*/}" in
       "$lang")
@@ -235,3 +235,4 @@ do
   done
 done
 rm -rf "${tmp_dir:?}"/*
+
