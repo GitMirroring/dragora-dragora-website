@@ -97,7 +97,7 @@ _mk_header() {
   printf '  <div class="header">\n'
   printf '    <h1>Dragora</h1>\n'
   printf '    <div %s>\n' "$logo_params"
-  printf '      <img src="%s" alt="">\n' "$logo_path"
+  printf '      <img src="%s" alt="Dragora logo">\n' "$logo_path"
   printf '      <p class=tagline>%s</p>\n' "$lang_tagline"
   printf '    </div>\n'
   printf '  </div>\n'
