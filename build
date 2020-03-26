@@ -132,17 +132,24 @@ _mk_footer() {
   printf '</body>\n</html>\n'
 }
 
+_cleanup() {
+
+  rm -rf "${tmp_dir:?}"/*
+}
+
 
 #### MAIN ####
 
 # TODO: add sanity checks
+# TODO: implement traps
 
-mkdir -p "$stage_dir" "$tmp_dir"  # TODO: add error handling
+mkdir -p "$stage_dir" "$tmp_dir" || exit 1
 
 
 # Sync static files
 
-rsync -av "$page_dir"/index.html "$stylesheet" "$img_dir" "$stage_dir"  # TODO: add error handling
+rsync -av "$page_dir"/index.html "$stylesheet" "$img_dir" "$stage_dir" || \
+  exit 1
 
 
 # Compile pages
@@ -151,8 +158,8 @@ for lang in $(_get_lang_dirs)
 do
   # Get values for language-specific parameters in header and footer
 
-  . "$page_dir"/"$lang"/header_params
-  . "$page_dir"/"$lang"/footer_params
+  . "$page_dir"/"$lang"/header_params || exit 1
+  . "$page_dir"/"$lang"/footer_params || exit 1
 
 
   # Compile pages
@@ -226,13 +233,12 @@ do
 
     # Action
     
-    mkdir -p "$stage_dir"/"$pg_path_out"
+    mkdir -p "$stage_dir"/"$pg_path_out" || exit 1
 
-    _mk_header > "$tmp_dir"/header.html.in
-    _mk_footer > "$tmp_dir"/footer.html.in
+    _mk_header > "$tmp_dir"/header.html.in || exit 1
+    _mk_footer > "$tmp_dir"/footer.html.in || exit 1
     cat "$tmp_dir"/header.html.in "$pg" "$tmp_dir"/footer.html.in \
-      > "$stage_dir"/"$pg_path_out"/"$pg_basename_out"
+      > "$stage_dir"/"$pg_path_out"/"$pg_basename_out" || exit 1
   done
 done
-rm -rf "${tmp_dir:?}"/*
-
+_cleanup
