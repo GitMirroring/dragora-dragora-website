@@ -83,7 +83,7 @@ _set_backpath() {
 _mk_header() {
   ## Compile HTML page header
 
-  [ "$header_type" = front_page ] && logo_params='id="lt"'  
+  [ "$header_type" = frontpage ] && logo_params='id="lt"'  
   [ "$header_type" = regular ] && logo_params='href="./"  id="sub"'
 
   printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
@@ -178,7 +178,7 @@ do
       
     if [ "$pg" = "$page_dir"/"$lang"/index.html.in ]
     then
-      header_type=front_page
+      header_type=frontpage
     else
       header_type=regular
     fi
