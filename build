@@ -23,18 +23,22 @@
 
 #### "CONSTANTS" ####
 
-## Directories and files
-
+## Source directories and files
 src_dir=source
-page_dir=pages  # RENAME TO STH REASONABLE
-page_path="$src_dir"/"page_dir"  # SEE ABOVE
-tmp_dir=tmp
-tmp_path="$src_dir"/tmp
+common_dir="$src_dir"/common
+page_dir="$src_dir"/pages
+tmp_dir="$src_dir"/tmp
+
+## Common directories and files
+css_dir=css
+stylesheet="$css_dir"/main.css
 img_dir=img
-out_dir=output
 favicon="$img_dir"/dragora.ico
 logo="$img_dir"/dragora.png
-stylesheet=dragora.css
+
+## Output directory
+out_dir=output
+
 
 ## Misc
 dir_up='../'
@@ -64,15 +68,15 @@ subtitle=
 
 _get_lang_dirs() {
 
-  find "$page_path" -maxdepth 1 -type d -not -name '.*' -name '??' | \
+  find "$page_dir" -maxdepth 1 -type d -not -name '.*' -name '??' | \
     sed 's/^.*\///'
 }
 
 _get_regular_pages() {
-  ## Find all HTML pages in "$page_path"/"$lang", except those that belong to
+  ## Find all HTML pages in "$page_dir"/"$lang", except those that belong to
   ## the Dragora Handbook
 
-  find "$page_path"/"$lang" -path "$page_path"/"$lang"/doc/manual -prune -o \
+  find "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o \
     -type f -name '*.html.in' -print
 }
 
@@ -140,7 +144,7 @@ _mk_footer() {
 
 _cleanup() {
 
-  rm -rf "${tmp_path:?}"/*
+  rm -rf "${tmp_dir:?}"/*
 }
 
 
@@ -149,15 +153,12 @@ _cleanup() {
 # TODO: add sanity checks
 # TODO: implement traps
 
-mkdir -p "$out_dir" "$tmp_path" || exit 1
+mkdir -p "$tmp_dir" "$out_dir" || exit 1
 
 
-# Sync static files
+# Sync static common files
 
-#rsync -av "$page_dir"/index.html "$stylesheet" "$img_dir" "$out_dir" || \
-#  exit 1
-
-rsync -av --exclude "$page_dir" --exclude "$tmp_dir" "$src_dir"/* "$out_dir" || \
+rsync -av --exclude "$page_dir" --exclude "$tmp_dir" "$common_dir"/* "$out_dir" || \
   exit 1 
 
 
@@ -167,8 +168,8 @@ for lang in $(_get_lang_dirs)
 do
   # Get values for language-specific parameters in header and footer
 
-  . "$page_path"/"$lang"/header_params || exit 1
-  . "$page_path"/"$lang"/footer_params || exit 1
+  . "$page_dir"/"$lang"/header_params || exit 1
+  . "$page_dir"/"$lang"/footer_params || exit 1
 
 
   # Compile pages
@@ -178,13 +179,14 @@ do
     # Set path and file names
 
     pg_path_in="${pg%/*}"
-    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$page_path/,,")"
+    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$page_dir/,,")"
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
     sublevel="$(printf '%s' "$pg_path_out"/ | sed 's/[^\/]//g' | wc -c)"
     _set_backpath
 
+    # these should, maybe, be 'local' to _mk_header
     css_path="${backpath}$stylesheet"
     favicon_path="${backpath}$favicon"
     logo_path="${backpath}$logo"
@@ -192,7 +194,7 @@ do
 
     # Determine header type
       
-    if [ "$pg" = "$page_path"/"$lang"/index.html.in ]
+    if [ "$pg" = "$page_dir"/"$lang"/index.html.in ]
     then
       header_type=frontpage
     else
@@ -244,9 +246,9 @@ do
     
     mkdir -p "$out_dir"/"$pg_path_out" || exit 1
 
-    _mk_header > "$tmp_path"/header.html.in || exit 1
-    _mk_footer > "$tmp_path"/footer.html.in || exit 1
-    cat "$tmp_path"/header.html.in "$pg" "$tmp_path"/footer.html.in \
+    _mk_header > "$tmp_dir"/header.html.in || exit 1
+    _mk_footer > "$tmp_dir"/footer.html.in || exit 1
+    cat "$tmp_dir"/header.html.in "$pg" "$tmp_dir"/footer.html.in \
       > "$out_dir"/"$pg_path_out"/"$pg_basename_out" || exit 1
   done
 done
