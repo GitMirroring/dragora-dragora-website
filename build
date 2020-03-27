@@ -41,6 +41,7 @@ out_dir=output
 
 
 ## Misc
+tz=UTC
 dir_up='../'
 separator='|'  # Used in page titles.
 
@@ -132,7 +133,7 @@ _mk_footer() {
 
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
-  printf '    <p>%s: %s UTC</p>\n' "$lang_mod_label" "$mod_date"
+  printf '    <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
   printf '    <p>Copyright © [YYYY]… [NAME]…<br>\n'
   printf '    This work is licensed under a\n'
   printf '    <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
@@ -239,7 +240,7 @@ do
 
     # Determine modification date (requires GNU version of `stat')
 
-    mod_date="$(TZ=UTC stat -c '%y' "$pg" | cut -d '.' -f 1)"
+    mod_date="$(TZ="$tz" stat -c '%y' "$pg" | cut -d '.' -f 1) $tz"
 
     # Action
     
