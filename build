@@ -158,9 +158,10 @@ mkdir -p "$tmp_dir" "$out_dir" || exit 1
 
 # Sync static common files
 
-rsync -av --exclude "$page_dir" --exclude "$tmp_dir" "$common_dir"/* "$out_dir" || \
-  exit 1 
-
+rsync -av "$common_dir"/* "$out_dir" || exit 1 
+  # TODO: Also delete files that have been removed from the source directory.
+  # Probably need to ryn rsync in a loop to make that happen because --delete doesn't work
+  # with wildcards.
 
 # Compile pages
 
