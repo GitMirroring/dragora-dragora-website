@@ -39,7 +39,10 @@ body {
   background-repeat:repeat-x;
   background-position:top;
   background-size:6em;*/
-  color:#005500;
+  color:#003300;
+  color:#004400; /* seemingly better */
+  color:#005500; /* orig */
+
 }
 
 /*
