@@ -39,11 +39,11 @@ logo="$img_dir"/dragora.png
 ## Output directory
 out_dir=output
 
-
 ## Misc
-tz=UTC
 dir_up='../'
-separator='|'  # Used in page titles.
+separator='|'  # Used in <title></title>.
+site_title=Dragora
+tz=UTC
 
 
 #### VARIABLES ####  
@@ -56,14 +56,15 @@ lang=
 logo_path=
 logo_params=
 mod_date=
+page_title=
 pg=
 pg_basename_in=
 pg_basename_out=
 pg_path_in=
 pg_path_out=
+site_title=
 sublevel=
-subtitle=
-
+title=
 
 #### FUNCTIONS ####
 
@@ -101,7 +102,7 @@ _mk_header() {
   printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
   printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
   printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
-  printf '  <title>Dragora %s %s</title>' "$separator" "$subtitle"
+  printf '  <title>%s</title>' "$title"
   printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
   printf '  <meta name="description" content="%s">\n' "$lang_description"
   printf '</head>\n<body>\n'
@@ -201,41 +202,42 @@ do
     fi
 
 
-    # Determine subtitle (Maintainability questionable…)
+    # Determine page_title (Maintainability questionable…)
     
     case "${pg_path_in##*/}" in
       "$lang")
-        subtitle="$lang_home"
+        page_title="$lang_home"
       ;;
       community)
-        subtitle="$lang_community"
+        page_title="$lang_community"
       ;;
       contribute)
-        subtitle="$lang_contribute"
+        page_title="$lang_contribute"
       ;;
       devel)
-        subtitle="$lang_development"
+        page_title="$lang_development"
       ;;
       doc)
-        subtitle="$lang_documentation"
+        page_title="$lang_documentation"
       ;;
       donate)
-        subtitle=Donate  # use lang_ variable
+        page_title=Donate  # use lang_ variable
       ;;
       get)
-        subtitle="$lang_get_dragora"
+        page_title="$lang_get_dragora"
       ;;
       mirrors)
-        subtitle=Mirrors  # use lang_ variable
+        page_title=Mirrors  # use lang_ variable
       ;;
       news)
-        subtitle="$lang_news"
+        page_title="$lang_news"
       ;;
       *)
-        subtitle=
+        page_title=
       ;;
     esac
 
+    title="$site_title $separator $page_title"
 
     # Determine modification date (requires GNU version of `stat')
 
