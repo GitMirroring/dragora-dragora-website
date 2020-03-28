@@ -188,12 +188,6 @@ ul.nav1 {
   border: 1px solid red;
 }
 
-nav.nav2 {
-  margin-left: -28.5em;
-  line-height: 1.4;
-  color: #1d6d1d;
-}
-
 .nav1 a {
   margin: .25em 0;
   display: block;
@@ -209,6 +203,14 @@ nav.nav2 {
   text-decoration: underline;
   color: #1ddd1d;
 }
+
+/* nav.nav2 {
+  margin-left: -28.5em;
+  line-height: 1.4;
+  color: #1d6d1d;
+}*/
+
+
 
 #main {
   max-width:50em;
