@@ -212,8 +212,8 @@ do
 
     # Determine page_title
     
-    page_title="$(grep '^<!--PAGETITLE:.*-->$' "$pg" | cut -d ':' -f 2 | rev | \
-      cut -c 4- | rev)"
+    page_title="$(grep '^<!--PAGETITLE:.*-->$' "$pg" | cut -d ':' -f 2 | \
+      sed 's/-->$//')"
     
     title="$site_title $separator $page_title"
 
