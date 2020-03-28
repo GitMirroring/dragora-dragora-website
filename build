@@ -62,10 +62,11 @@ pg_basename_in=
 pg_basename_out=
 pg_path_in=
 pg_path_out=
-site_title=
 sublevel=
 title=
 
+
+echo "site_title: $site_title"
 
 #### FUNCTIONS ####
 
@@ -141,7 +142,7 @@ _mk_footer() {
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
   printf '    <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
-  printf '    <p>Copyright © [YYYY]… [NAME]…<br>\n'
+  printf '    <p>Copyright © [YYYY]… [NAME]…<br>\n'  # Use global vars!
   printf '    This work is licensed under a\n'
   printf '    <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
   printf '    Creative Commons Attribution-ShareAlike 4.0 International\n'
