@@ -212,41 +212,11 @@ do
     fi
 
 
-    # Determine page_title (Maintainability questionable…)
+    # Determine page_title
     
-    case "${pg_path_in##*/}" in
-      "$lang")
-        page_title="$lang_home"
-      ;;
-      community)
-        page_title="$lang_community"
-      ;;
-      contribute)
-        page_title="$lang_contribute"
-      ;;
-      devel)
-        page_title="$lang_development"
-      ;;
-      doc)
-        page_title="$lang_documentation"
-      ;;
-      donate)
-        page_title=Donate  # use lang_ variable
-      ;;
-      get)
-        page_title="$lang_get_dragora"
-      ;;
-      mirrors)
-        page_title=Mirrors  # use lang_ variable
-      ;;
-      news)
-        page_title="$lang_news"
-      ;;
-      *)
-        page_title=
-      ;;
-    esac
-
+    page_title="$(grep '^<!--PAGETITLE:.*-->$' "$pg" | cut -d ':' -f 2 | rev | \
+      cut -c 4- | rev)"
+    
     title="$site_title $separator $page_title"
 
     # Determine modification date (requires GNU version of `stat')
