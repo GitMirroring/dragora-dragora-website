@@ -54,7 +54,7 @@ favicon_path=
 header_type=
 lang=
 logo_path=
-logo_params=
+logo_params=   # make "local" to _mk_header?
 mod_date=
 page_title=
 pg=
@@ -84,7 +84,7 @@ _get_regular_pages() {
 
 _set_backpath() {
 
-  backpath=  # If you don't, the string will grow with every loop.
+  backpath=  # If you don't, the string will grow with every invocation.
 
   while [ "$sublevel" -gt 0 ]
   do
@@ -96,8 +96,14 @@ _set_backpath() {
 _mk_header() {
   ## Compile HTML page header
 
-  [ "$header_type" = frontpage ] && logo_params='id="lt"'  
-  [ "$header_type" = regular ] && logo_params='id="sub"'
+  case "$header_type" in
+    frontpage)
+      logo_params='id="lt"'
+    ;;
+    regular)
+      logo_params='id="sub"'
+    ;;
+  esac
 
   printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
   printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
