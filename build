@@ -40,6 +40,8 @@ logo="$img_dir"/dragora.png
 out_dir=output
 
 ## Misc
+copyright_holders='The Dragora Team'
+copyright_years='20??, …, 2019, 2020'
 dir_up='../'
 separator='|'  # Used in <title></title>.
 site_title=Dragora
@@ -142,7 +144,7 @@ _mk_footer() {
   printf '    <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '  <div id="footer" role="contentinfo">\n'
   printf '    <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
-  printf '    <p>Copyright © [YYYY]… [NAME]…<br>\n'  # Use global vars!
+  printf '    <p>Copyright © %s %s<br>\n' "$copyright_years" "$copyright_holders"
   printf '    This work is licensed under a\n'
   printf '    <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
   printf '    Creative Commons Attribution-ShareAlike 4.0 International\n'
