@@ -103,7 +103,6 @@ _mk_header() {
   printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
   printf '  <title>Dragora %s %s</title>' "$separator" "$subtitle"
   printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
-  printf '  <meta name="keywords" content="%s">\n' "$lang_keywords"
   printf '  <meta name="description" content="%s">\n' "$lang_description"
   printf '</head>\n<body>\n'
   printf '  <div class="header">\n'

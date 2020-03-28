@@ -5,12 +5,6 @@
 # Entries must conform to POSIX shell syntax.
 
 
-# Site keywords
-  
-lang_keywords="Dragora, GNU, Linux, distribution, free software, simple, \
-reliable"
-
-
 # Site description
 
 lang_description="Dragora is an independent GNU/Linux-Libre distribution based \
