@@ -46,7 +46,7 @@ site_title=Dragora
 tz=UTC
 
 
-#### VARIABLES ####  
+#### GLOBAL VARIABLES ####  
 
 backpath=
 css_path=
@@ -65,6 +65,7 @@ pg_path_out=
 site_title=
 sublevel=
 title=
+
 
 #### FUNCTIONS ####
 
