@@ -68,8 +68,6 @@ sublevel=
 title=
 
 
-echo "site_title: $site_title"
-
 #### FUNCTIONS ####
 
 _get_lang_dirs() {
