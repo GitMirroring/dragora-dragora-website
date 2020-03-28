@@ -92,7 +92,6 @@ h3 {
 
 ul, ol {
   line-height: 1.4;
-  clear: left;
 }
 
 
@@ -157,7 +156,6 @@ code
 #sub img, img#sub
 {
  display: block;
- float: left;
  width: 6em;
  height: auto;
  margin: -2em 1em 0 0;
@@ -167,7 +165,6 @@ code
 #lt img
 {
  display: block;
- float: left;
  margin: -4.5em 1em 0 0;
  width: 12em;
  height: auto;
@@ -177,16 +174,14 @@ code
   margin-top: 2em;
 }
 
-  .tagline span {
-    float: right;
-  }
+/*  .tagline span {
+  }*/
 
 ul.nav1 {
 /*  position:fixed;*/
   max-width:10em;
   list-style-type:none;
   padding:0;
-  float: right;
   margin-left: 5em;
   line-height: 1.4;
   color: #1d6d1d;
@@ -194,7 +189,6 @@ ul.nav1 {
 }
 
 nav.nav2 {
-  float: left;
   margin-left: -28.5em;
   line-height: 1.4;
   color: #1d6d1d;
@@ -261,8 +255,6 @@ nav.nav2 {
 
 
 #footer {
-  clear:both;
-
   max-width:50em;
 
   margin:0 auto;
