@@ -35,10 +35,10 @@ body {
   line-height:1.4;
 
   background-color:#dfd;
-/*  background-image:url(../img/header2.png);
+  background-image:url(../img/header2.png);
   background-repeat:repeat-x;
   background-position:top;
-  background-size:6em;*/
+  background-size:6em; /* Find correct value. */
   color:#003300;
   color:#004400; /* seemingly better */
   color:#005500; /* orig */
@@ -69,6 +69,8 @@ h1 {
 
   text-align:center;
 
+  /* Needs to be part of the body style because we're using a page
+     wrapper now. */
   background-image:url(../img/header2.png);
   background-repeat:repeat-x;
   background-position:top;
@@ -99,90 +101,105 @@ ul, ol {
 /* Tables */
 
 table {
-  border: 0;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 10px;
+  margin-left:auto;
+  margin-right:auto;
+  margin-bottom:10px;
+  border:0;
 }
 
 th, td {
-  padding: 2px;
+  padding:2px;
 }
 
 th {
-  background-color: #f5f59e;
+  background-color:#f5f59e;
 }
 
 
 /* Code and cite */
 
 blockquote { 
-    font-size: 1.19em;
-    line-height: 1.4;
+  font-size:1.19em;
+  line-height:1.4;
 }
 
-code
-{
- font-family:monospace;
- font-weight: bold;
- padding-left: .25em;
+code {
+  padding-left:.25em;
+
+  font-family:monospace;
+  font-weight:bold;
 }
 
+
+/* Page wrapper */ 
 
 .wrapper {
+  max-width:69em; /* 69 != 67… Investigate. */
+  /* main-width=50em; nav-width=8em; gap=0.5em; */
+  /* main-width + (nav-width * 2) + (gap * 2) = 67em;*/
+
+  margin:0 auto;
+/*  border:1px dashed #555;*/
 }
 
 
-/* Header and footer */
+/* Header */
 
 .header {
-  /*max-width:43em;*/
-  width:100%;
   margin: 0 auto;
 
+/*  border:1px solid red;*/
+
   font-size: 1.2em;
-  text-align: left;
-  border:1px solid red;
 }
 
 #sub, #lt {
-  margin:0 auto;
   max-width:43em;
-/*  max-width:33%;*/
+
+  margin:0 auto;
   border:1px solid cyan;
 }
 
 #sub img, img#sub
 {
- display: block;
- width: 6em;
- height: auto;
- margin: -2em 1em 0 0;
- border: 2px solid transparent;
+ display:block;
+
+ width:6em;
+ height:auto;
+
+ margin:-2em 1em 0 0;
+ border:2px solid transparent;
 }
 
 #lt img
 {
- display: block;
- margin: -4.5em 1em 0 0;
- width: 12em;
- height: auto;
+ display:block;
+
+ width:12em;
+ height:auto;
+
+ margin:-4.5em 1em 0 0;
 }
 
 .tagline {
-  margin-top: 2em;
+  margin-top:2em;
 }
 
 /*  .tagline span {
   }*/
 
-ul.nav1 {
-/*  position:fixed;*/
-  max-width:10em;
 
-  margin-left: 1em;
-  border: 1px solid red;
+
+/* Navigation menu */
+
+ul.nav1 { /* Make it a div or format <li> instead of <a>. */
+  width:8em;
+
+  margin:0;
+/*  border:1px solid red;*/
   padding:0;
+
+  float:right;
 
   list-style-type:none;
   line-height: 1.4;
@@ -193,15 +210,16 @@ ul.nav1 {
 .nav1 a {
   display: block;
 
-  margin: .25em 0;
-  border: 1px solid #050;
+  margin:0;
+  margin-bottom:.25em;
+  border:1px solid #050;
   border-radius: .25em;
-  padding: .125em .5em;
+  padding:.125em .5em;
 
   text-decoration: none;
 
-  color: #1d6d1d;
   background-color: #fafffa;
+  color: #1d6d1d;
 }
 
 .nav1 a:hover {
@@ -220,17 +238,17 @@ ul.nav1 {
 #main {
   max-width:50em;
   
-  margin: 0 auto;
+  margin:0 auto;
   border-radius: .75em;
-  border: 1px solid #005500;
-  padding: 1em;
+  border:1px solid #005500;
+  padding:1em;
 
   background-color: #fafffa;
 }
 
   #main a:link {
-    text-decoration:none;
     font-weight:bold;
+    text-decoration:none;
   }
 
   /*#main a:visited {
@@ -256,9 +274,10 @@ ul.nav1 {
   }
   
   #main p, #main li {
-    width: 40em;
-    margin: .5em auto;
-/*    border:1px dashed red;*/
+    width:40em;
+
+    margin:.5em auto;
+/*    border:1px dashed red; */
   }
 
 
@@ -266,7 +285,8 @@ ul.nav1 {
   max-width:50em;
 
   margin:0 auto;
-  border:1px violet solid;
+  margin-top:2em;
+/*  border:1px solid violet; */
 
   text-align:center;
   font-size:80%;
