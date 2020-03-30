@@ -123,7 +123,7 @@ _mk_header() {
   printf '      </div>\n'
   printf '    </div>\n'
   printf '    <ul class="nav1" role="navigation">\n'
-  printf '      <li><a href="%sindex.html">%s</a></li>\n' "${backpath%../}" "$lang_home"
+  printf '      <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
   printf '      <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
   printf '      <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
   printf '      <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
