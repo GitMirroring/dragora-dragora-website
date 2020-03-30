@@ -127,9 +127,9 @@ code {
 /* Page wrapper */ 
 
 .wrapper {
-  max-width:69em; /* 69 != 67… Investigate. */
-  /* main-width=50em; nav-width=8em; gap=0.5em; */
-  /* main-width + (nav-width * 2) + (gap * 2) = 67em;*/
+  max-width:73em; /* 73 != 71… Investigate. */
+  /* main-width=50em; nav-width=10em; gap=0.5em; */
+  /* main-width + (nav-width * 2) + (gap * 2) = 71em;*/
 
   margin:0 auto;
 /*  border:1px dashed #555;*/
@@ -195,7 +195,7 @@ code {
 /* Navigation menu */
 
 ul.nav1 { /* Make it a div or format <li> instead of <a>. */
-  width:8em;
+  width:10em;
 
   margin:0;
 /*  border:1px solid red;*/
