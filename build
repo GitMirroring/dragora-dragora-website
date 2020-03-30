@@ -114,9 +114,7 @@ _mk_header() {
   printf '  <title>%s</title>\n' "$title"
   printf '  <meta name="description" content="%s">\n' "$lang_description"
   printf '</head>\n<body>\n'
-
-  printf '<div class="wrapper">'
-
+  printf '<div class="wrapper">\n'
   printf '  <div class="header">\n'
   printf '    <h1>Dragora</h1>\n'
   printf '    <div %s>\n' "$logo_params"
@@ -124,8 +122,6 @@ _mk_header() {
   printf '      <p class=tagline>%s</p>\n' "$lang_tagline"
   printf '    </div>\n'
   printf '  </div>\n'
-  
-  
   printf '  <ul class="nav1" role="navigation">\n'
   printf '    <li><a href="%sindex.html">%s</a></li>\n' "${backpath%../}" "$lang_home"
   printf '    <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
