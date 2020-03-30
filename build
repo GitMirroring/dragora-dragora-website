@@ -56,7 +56,7 @@ favicon_path=
 header_type=
 lang=
 logo_path=
-logo_params=   # make "local" to _mk_header?
+logo_variant=   # make "local" to _mk_header?
 mod_date=
 page_title=
 pg=
@@ -100,10 +100,10 @@ _mk_header() {
 
   case "$header_type" in
     frontpage)
-      logo_params='id="lt"'
+      logo_variant='logo_large'
     ;;
     regular)
-      logo_params='id="sub"'
+      logo_variant='logo_small'
     ;;
   esac
 
@@ -117,9 +117,9 @@ _mk_header() {
   printf '  <div class="wrapper">\n'
   printf '    <div class="header">\n'
   printf '      <h1>Dragora</h1>\n'
-  printf '      <div %s>\n' "$logo_params"
-  printf '        <img src="%s" alt="Dragora logo">\n' "$logo_path"
-  printf '        <p class=tagline>%s</p>\n' "$lang_tagline"
+  printf '      <div class="subheader">\n'
+  printf '        <img src="%s" alt="Dragora logo" class="%s">\n' "$logo_path" "$logo_variant"
+  printf '        <p class="tagline">%s</p>\n' "$lang_tagline"
   printf '      </div>\n'
   printf '    </div>\n'
   printf '    <ul class="nav1" role="navigation">\n'

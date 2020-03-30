@@ -146,36 +146,45 @@ code {
   font-size: 1.2em;
 }
 
-#sub, #lt {
+.subheader {
   max-width:43em;
-
   margin:0 auto;
-/*  border:1px solid cyan;*/
+  border:0px solid cyan;
 }
 
-#sub img, img#sub
-{
- display:block;
+.subheader img.logo_large {
+/*  display:block;*/
 
- width:6em;
- height:auto;
+  width:12em;
+  height:auto;
 
- margin:-2em 1em 0 0;
- border:2px solid transparent;
+  /*margin:-4.5em 1em 0 0;*/
+  margin:-2.5em 1em 0 0;
+  margin:-1.67em 1em 0 0;
+  /*border:1px solid goldenrod;*/
+
+  float:left;
 }
 
-#lt img
-{
- display:block;
+.subheader img.logo_small {
+/*  display:block;*/
 
- width:12em;
- height:auto;
+  width:6em;
+  height:auto;
 
- margin:-4.5em 1em 0 0;
+  margin:-2em 1em 0 0;
+/*  border:1px solid goldenrod;*/
+
+  float:left;
 }
 
 .tagline {
   margin-top:2em;
+  /* border:1px solid blue;*/
+
+  max-width:35em;
+  margin-right:0;
+  margin-left:15em;
 }
 
 /*  .tagline span {
@@ -235,6 +244,7 @@ ul.nav1 { /* Make it a div or format <li> instead of <a>. */
   border-radius: .75em;
   border:1px solid #005500;
   padding:1em;
+  padding-top:2.37em; /* but only for the front page! */
 
   background-color: #fafffa;
 }
