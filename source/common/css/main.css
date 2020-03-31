@@ -35,7 +35,7 @@ body {
   line-height:1.4;
 
   background-color:#dfd;
-  background-image:url(../img/header2.png);
+/*  background-image:url(../img/header2.png);*/
   background-repeat:repeat-x;
   background-position:top;
 /*  background-size:6em;*/ /* orig */
@@ -65,9 +65,8 @@ a:visited {
 /* Headings */
 
 h1 {
-  margin:0;
-/*  border:1px solid lime;*/
   padding:0;
+  margin:0;
 
   text-align:center;
 
@@ -76,7 +75,6 @@ h1 {
 
 h2 {
   margin-left: 1.5em;
-  border:1px dashed blue;
 }
 
 h3 {
@@ -94,10 +92,10 @@ ul, ol {
 /* Tables */
 
 table {
+  border:0;
+  margin-bottom:10px;
   margin-left:auto;
   margin-right:auto;
-  margin-bottom:10px;
-  border:0;
 }
 
 th, td {
@@ -127,12 +125,15 @@ code {
 /* Page wrapper */ 
 
 .wrapper {
-  max-width:73em; /* 73 != 71… Investigate. */
-  /* main-width=50em; nav-width=10em; gap=0.5em; */
-  /* main-width + (nav-width * 2) + (gap * 2) = 71em;*/
+  max-width:73em;
+  /*
+   * How we got there:
+   * main-width = 50em, main-padding = 1em, nav-width = 10em, gap = 0.5em
+   * main-width + (main-padding * 2) + (nav-width * 2) + (gap * 2) = 73em
+   * Ignoring 1px border.
+   */
 
   margin:0 auto;
-/*  border:1px dashed #555;*/
 }
 
 
@@ -141,16 +142,16 @@ code {
 .header {
   margin: 0 auto;
 
-/*  border:1px solid red;*/
-
-  font-size: 1.2em;
+  font-size: 1.2em; /* Make that specific to tagline? */
 }
 
-.subheader {
+.subheader { 
   max-width:43em;
   margin:0 auto;
   border:0px solid cyan;
 }
+
+/* Landing page needs an extra subheader definition with larger height. */
 
 .subheader img.logo_large {
 /*  display:block;*/
@@ -179,10 +180,9 @@ code {
 }
 
 .tagline {
-  margin-top:2em;
-  /* border:1px solid blue;*/
-
   max-width:35em;
+
+  margin-top:2em;
   margin-right:0;
   margin-left:15em;
 }
@@ -194,12 +194,11 @@ code {
 
 /* Navigation menu */
 
-ul.nav1 { /* Make it a div or format <li> instead of <a>. */
+.nav1 {  /* Applied to an unordered list. */
   width:10em;
 
-  margin:0;
-/*  border:1px solid red;*/
   padding:0;
+  margin:0;
 
   float:right;
 
@@ -209,26 +208,121 @@ ul.nav1 { /* Make it a div or format <li> instead of <a>. */
   color: #1d6d1d;
 }
 
-.nav1 a {
-  display: block;
+  .nav1 li {
+    padding:.125em .5em;
+    border:1px solid #050;
+    border-radius: .25em;
+    margin:0;
+    margin-bottom:.25em;
+  
+    background-color: #fafffa;
+  }
 
-  margin:0;
-  margin-bottom:.25em;
-  border:1px solid #050;
-  border-radius: .25em;
-  padding:.125em .5em;
+  .nav1 a {
+    text-decoration: none;
+  
+    color: #1d6d1d;
+  }
+  
+  .nav1 a:hover {
+    text-decoration: underline;
+  
+    color: #1ddd1d;
+  }
 
-  text-decoration: none;
 
+.main {
+/*  max-width:50em;*/
+  width:68.5%;  /* …of 73em = 50 em; */
+  
+  padding:1em;
+  border:1px solid #005500;
+  border-radius:.75em;
+  margin:0 auto;
+  
   background-color: #fafffa;
-  color: #1d6d1d;
 }
 
-.nav1 a:hover {
-  text-decoration: underline;
+  .main a:link {
+    font-weight:bold;
+    text-decoration:none;
+  }
 
-  color: #1ddd1d;
+  .main a:visited {
+    color:#009922;
+    color:#777777;
+/*    opacity: .25;*/
+  }
+  
+  .main a:hover {
+    text-decoration:underline;
+    
+  /* color: #070;*/
+  }
+  
+  .main a[href^="http://"]:after, .main a[href^="https://"]:after {
+    content:url(img/ext-link.gif);
+    opacity:.45;
+    padding-left:-.15em;
+  }
+  
+  .main a[href^="dragora.org"]:after {
+    content:none;
+  }
+  
+  .main p, .main li {
+    width:40em;  /* Consider using max-width instead. */
+
+    margin:.5em auto;
+  }
+
+
+.footer {
+  max-width:50em;
+
+  margin:0 auto;
+  margin-top:2em;
+
+  text-align:center;
+  font-size:80%;
 }
+
+
+/* DEBUG */
+
+h2 {
+  background-color:greenyellow;
+}
+
+.header {
+  background-color:red;
+}
+
+.tagline {
+  background-color:dodgerblue;
+}
+
+.wrapper {
+  background-color:indigo;
+}
+
+.nav {
+  background-color:firebrick;
+}
+
+.main p, .main li {
+  background-color:#999999;
+}
+
+.footer {
+  background-color:darkseagreen;
+}
+
+
+/******************************************************************************/
+
+
+/* Random left-overs */
 
 /* nav.nav2 {
   margin-left: -28.5em;
@@ -237,60 +331,4 @@ ul.nav1 { /* Make it a div or format <li> instead of <a>. */
 }*/
 
 
-#main {
-  max-width:50em;
-  
-  margin:0 auto;
-  border-radius: .75em;
-  border:1px solid #005500;
-  padding:1em;
-  padding-top:2.37em; /* but only for the front page! */
 
-  background-color: #fafffa;
-}
-
-  #main a:link {
-    font-weight:bold;
-    text-decoration:none;
-  }
-
-  /*#main a:visited {
-    color: #009922;
-    color:#777777;*/
-   /*opacity: .25;
-  }*/
-  
-  #main a:hover {
-    text-decoration:underline;
-    
-  /* color: #070;*/
-  }
-  
-  #main a[href^="http://"]:after, #main a[href^="https://"]:after {
-    content:url(img/ext-link.gif);
-    opacity:.45;
-    padding-left:-.15em;
-  }
-  
-  #main a[href^="dragora.org"]:after {
-    content:none;
-  }
-  
-  #main p, #main li {
-    width:40em;
-
-    margin:.5em auto;
-/*    border:1px dashed red; */
-  }
-
-
-#footer {
-  max-width:50em;
-
-  margin:0 auto;
-  margin-top:2em;
-/*  border:1px solid violet; */
-
-  text-align:center;
-  font-size:80%;
-}
