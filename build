@@ -131,14 +131,14 @@ _mk_header() {
   printf '      <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
   printf '      <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
   printf '    </ul>\n'
-  printf '    <div id="main" role="main">\n'
+  printf '    <div class="main" role="main">\n'
 }
 
 _mk_footer() {
   ## Compile HTML page footer
 
   printf '      <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
-  printf '    <div id="footer" role="contentinfo">\n'
+  printf '    <div class="footer" role="contentinfo">\n'
   printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
   printf '      <p>Copyright © %s %s<br>\n' "$copyright_years" "$copyright_holders"
   printf '      This work is licensed under a\n'
