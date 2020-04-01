@@ -31,11 +31,12 @@ body {
   padding:0;
 
   font-size:100%;  /* not necessary, but a statement of principle */
+  font-size:16px;
   font-family:Helvetica,"Helvetica Neue",DejaVuSans,FreeSans,"Nimbus Sans L",sans-serif;
   line-height:1.4;
 
   background-color:#dfd;
-/*  background-image:url(../img/header2.png);*/
+  background-image:url(../img/header2.png);
   background-repeat:repeat-x;
   background-position:top;
 /*  background-size:6em;*/ /* orig */
@@ -67,8 +68,11 @@ a:visited {
 h1 {
   padding:0;
   margin:0;
+  margin-top:.17em; /* 1/6 */
 
   text-align:center;
+
+  font-size:2.33em;
 
   color:#f5f5f5;  /* whitesmoke */
 }
@@ -140,56 +144,60 @@ code {
 /* Header */
 
 .header {
-  margin: 0 auto;
+  margin:0 auto;
 
-  font-size: 1.2em; /* Make that specific to tagline? */
+/*  font-size: 1.2em; */ /* define h1 and tagline separately */
 }
 
-.subheader { 
+.subheader_frontpage { 
+  max-width:43.3em;
+  margin:0 auto;
+/*  margin-top:2.17em;*/
+  margin-top:4.33em;
+
+}
+
+  .subheader_frontpage img {
+  /*  display:block;*/
+  
+    /*width:12em;*/
+    /*height:auto;*/
+  
+    margin-top:-4.33em; /* 2.17*/
+    /*margin:-4.5em 1em 0 0;*/
+    /*margin:-2.5em 1em 0 0;*/
+    /*margin:-1.67em 1em 0 0;*/
+  
+    float:left;
+  }
+  
+
+.subheader_regular { 
   max-width:43em;
   margin:0 auto;
-  border:0px solid cyan;
 }
 
-/* Landing page needs an extra subheader definition with larger height. */
+  .subheader_regular img {
+  /*  display:block;*/
+  
+    width:6em;
+    height:auto;
+  
+    margin:-2em 1em 0 0;
+  
+    float:left;
+  }
 
-.subheader img.logo_large {
-/*  display:block;*/
-
-  width:12em;
-  height:auto;
-
-  /*margin:-4.5em 1em 0 0;*/
-  margin:-2.5em 1em 0 0;
-  margin:-1.67em 1em 0 0;
-  /*border:1px solid goldenrod;*/
-
-  float:left;
-}
-
-.subheader img.logo_small {
-/*  display:block;*/
-
-  width:6em;
-  height:auto;
-
-  margin:-2em 1em 0 0;
-/*  border:1px solid goldenrod;*/
-
-  float:left;
-}
 
 .tagline {
-  max-width:35em;
+/*  max-width:35em;*/
 
-  margin-top:2em;
-  margin-right:0;
-  margin-left:15em;
+  margin:0 0 auto 0;
+/*  margin-right:0;*/
+/*  margin-left:15em;*/
+  
+  font-size:1.17em;
 }
-
-/*  .tagline span {
-  }*/
-
 
 
 /* Navigation menu */
@@ -289,7 +297,11 @@ code {
 
 
 /* DEBUG */
-/*
+
+h1 {
+  background-color:khaki;
+}
+
 h2 {
   background-color:greenyellow;
 }
@@ -298,8 +310,16 @@ h2 {
   background-color:red;
 }
 
+.subheader_frontpage, .subheader_regular {
+  background-color: darkcyan;
+}
+
+.subheader_frontpage img, .subheader_regular img {
+  border:1px solid lime;
+}
+
 .tagline {
-  background-color:dodgerblue;
+  background-color:lightsalmon;
 }
 
 .wrapper {
@@ -317,7 +337,7 @@ h2 {
 .footer {
   background-color:darkseagreen;
 }
-*/
+
 
 /******************************************************************************/
 
