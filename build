@@ -34,7 +34,7 @@ css_dir=css
 stylesheet="$css_dir"/main.css
 img_dir=img
 favicon="$img_dir"/dragora.ico
-logo="$img_dir"/dragora.png
+logo="$img_dir"/dragora_logo.png
 
 ## Output directory
 out_dir=output
