@@ -1,6 +1,6 @@
 <!--PAGETITLE:Home-->
 
-    <h2>Introduction</h2>
+    <h2 class="intro">Introduction</h2>
 
     <p>
       <em>Dragora</em> is a complete and reliable distribution of the
