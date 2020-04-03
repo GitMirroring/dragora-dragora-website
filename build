@@ -99,9 +99,11 @@ _is_in_path() (
   command="$1"
   IFS=:
   
+  set -f
+  
   for dir in $PATH
   do
-    test -x "$dir/$command" && return 0
+    [ -f "${dir:-.}/$command" ] && [ -x "${dir:-.}/$command" ] && return 0
   done
 
   return 1
