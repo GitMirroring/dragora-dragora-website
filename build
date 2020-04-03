@@ -73,6 +73,12 @@ title=
 
 #### FUNCTIONS ####
 
+_perr() {
+  # Print a message to stderr
+
+  printf '%s\n' "$PROGNAME: $1" >&2
+}
+
 _get_lang_dirs() {
 
   find "$PAGE_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
@@ -193,8 +199,7 @@ _cleanup() {
 for command in $COMMANDS
 do
   [ "$(_is_in_path "$command")" = "yes" ] || \
-    { printf '%s\n' "command not available -- '$command'" >&2; exit 1; }
-
+    { _perr "command not available -- '$command'"; exit 1; }
 done
 unset command
 
@@ -211,7 +216,7 @@ do
     ;;
   esac
   [ -n "$is_gnu" ] || \
-    { printf '%s\n' "GNU version of '$command' required" >&2; exit 1; }
+    { _perr "GNU version of '$command' required"; exit 1; }
 done
 unset command is_gnu
 
