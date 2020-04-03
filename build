@@ -93,29 +93,19 @@ _get_regular_pages() {
     -type f -name '*.html.in' -print
 }
 
-_is_in_path() {
+_is_in_path() (
   # Tell if a command exists in $PATH
-
-  command=
-  dir=
-  found=no
-  ifs="$IFS"
+  
+  command="$1"
   IFS=:
   
   for dir in $PATH
   do
-    if test -x "$dir/$command"
-    then
-      found=yes
-      break
-    fi
+    test -x "$dir/$command" && return 0
   done
-  IFS="$ifs"
 
-  printf '%s' "$found"
-  
-  unset command dir found ifs 
-}
+  return 1
+)
 
 _set_backpath() {
 
@@ -198,7 +188,7 @@ _cleanup() {
 
 for command in $COMMANDS
 do
-  [ "$(_is_in_path "$command")" = "yes" ] || \
+  _is_in_path "$command" || \
     { _perr "command not available -- '$command'"; exit 1; }
 done
 unset command
