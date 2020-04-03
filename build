@@ -24,28 +24,28 @@
 #### "CONSTANTS" ####
 
 ## Source directories and files
-src_dir=source
-common_dir="$src_dir"/common
-page_dir="$src_dir"/pages
-tmp_dir="$src_dir"/tmp
+SRC_DIR=source
+COMMON_DIR="$SRC_DIR"/common
+PAGE_DIR="$SRC_DIR"/pages
+TMP_DIR="$SRC_DIR"/tmp
 
 ## Common directories and files
-css_dir=css
-stylesheet="$css_dir"/main.css
-img_dir=img
-favicon="$img_dir"/dragora.ico
-logo="$img_dir"/dragora_logo.png
+CSS_DIR=css
+STYLESHEET="$CSS_DIR"/main.css
+IMG_DIR=img
+FAVICON="$IMG_DIR"/dragora.ico
+LOGO="$IMG_DIR"/dragora_logo.png
 
 ## Output directory
-out_dir=output
+OUT_DIR=output
 
 ## Misc
-copyright_holders='The Dragora Team'
-copyright_years='20??, …, 2019, 2020'
-dir_up='../'
-separator='|'  # Used in <title></title>.
-site_title=Dragora
-tz=UTC
+COPYRIGHT_HOLDERS='The Dragora Team'
+COPYRIGHT_YEARS='20??, …, 2019, 2020'
+DIR_UP='../'
+SEPARATOR='|'  # Used in <title></title>.
+SITE_TITLE=Dragora
+TZ=UTC
 
 
 #### GLOBAL VARIABLES ####  
@@ -72,15 +72,15 @@ title=
 
 _get_lang_dirs() {
 
-  find "$page_dir" -maxdepth 1 -type d -not -name '.*' -name '??' | \
+  find "$PAGE_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
     sed 's/^.*\///'
 }
 
 _get_regular_pages() {
-  ## Find all HTML pages in "$page_dir"/"$lang", except those that belong to
+  ## Find all HTML pages in "$PAGE_DIR"/"$lang", except those that belong to
   ## the Dragora Handbook
 
-  find "$page_dir"/"$lang" -path "$page_dir"/"$lang"/doc/manual -prune -o \
+  find "$PAGE_DIR"/"$lang" -path "$PAGE_DIR"/"$lang"/doc/manual -prune -o \
     -type f -name '*.html.in' -print
 }
 
@@ -90,7 +90,7 @@ _set_backpath() {
 
   while [ "$sublevel" -gt 0 ]
   do
-    backpath="${backpath}$dir_up"
+    backpath="${backpath}$DIR_UP"
     sublevel="$((sublevel-1))"
   done
 }
@@ -140,7 +140,7 @@ _mk_footer() {
   printf '      <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '    <div class="footer" role="contentinfo">\n'
   printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
-  printf '      <p>Copyright © %s %s<br>\n' "$copyright_years" "$copyright_holders"
+  printf '      <p>Copyright © %s %s<br>\n' "$COPYRIGHT_YEARS" "$COPYRIGHT_HOLDERS"
   printf '      This work is licensed under a\n'
   printf '      <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
   printf '      Creative Commons Attribution-ShareAlike 4.0 International\n'
@@ -152,7 +152,7 @@ _mk_footer() {
 
 _cleanup() {
 
-  rm -rf "${tmp_dir:?}"/*
+  rm -rf "${TMP_DIR:?}"/*
 }
 
 
@@ -161,12 +161,12 @@ _cleanup() {
 # TODO: add sanity checks
 # TODO: implement traps
 
-mkdir -p "$tmp_dir" "$out_dir" || exit 1
+mkdir -p "$TMP_DIR" "$OUT_DIR" || exit 1
 
 
 # Sync static common files
 
-rsync -av "$common_dir"/ "$out_dir" || exit 1 
+rsync -av "$COMMON_DIR"/ "$OUT_DIR" || exit 1 
 
 
 # Compile pages
@@ -175,8 +175,8 @@ for lang in $(_get_lang_dirs)
 do
   # Get values for language-specific parameters in header and footer
 
-  . "$page_dir"/"$lang"/header_params || exit 1
-  . "$page_dir"/"$lang"/footer_params || exit 1
+  . "$PAGE_DIR"/"$lang"/header_params || exit 1
+  . "$PAGE_DIR"/"$lang"/footer_params || exit 1
 
 
   # Compile pages
@@ -186,7 +186,7 @@ do
     # Set path and file names
 
     pg_path_in="${pg%/*}"
-    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$page_dir/,,")"
+    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGE_DIR/,,")"
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
@@ -194,14 +194,14 @@ do
     _set_backpath
 
     # these should, maybe, be 'local' to _mk_header
-    css_path="${backpath}$stylesheet"
-    favicon_path="${backpath}$favicon"
-    logo_path="${backpath}$logo"
+    css_path="${backpath}$STYLESHEET"
+    favicon_path="${backpath}$FAVICON"
+    logo_path="${backpath}$LOGO"
 
 
     # Determine header type
       
-    if [ "$pg" = "$page_dir"/"$lang"/index.html.in ]
+    if [ "$pg" = "$PAGE_DIR"/"$lang"/index.html.in ]
     then
       header_type=frontpage
     else
@@ -214,20 +214,20 @@ do
     page_title="$(grep '^<!--PAGETITLE:.*-->$' "$pg" | cut -d ':' -f 2 | \
       sed 's/-->$//')"
     
-    title="$site_title $separator $page_title"
+    title="$SITE_TITLE $SEPARATOR $page_title"
 
     # Determine modification date (requires GNU version of `stat')
 
-    mod_date="$(TZ="$tz" stat -c '%y' "$pg" | cut -d '.' -f 1) $tz"
+    mod_date="$(TZ="$TZ" stat -c '%y' "$pg" | cut -d '.' -f 1) $TZ"
 
     # Action
     
-    mkdir -p "$out_dir"/"$pg_path_out" || exit 1
+    mkdir -p "$OUT_DIR"/"$pg_path_out" || exit 1
 
-    _mk_header > "$tmp_dir"/header.html.in || exit 1
-    _mk_footer > "$tmp_dir"/footer.html.in || exit 1
-    cat "$tmp_dir"/header.html.in "$pg" "$tmp_dir"/footer.html.in \
-      > "$out_dir"/"$pg_path_out"/"$pg_basename_out" || exit 1
+    _mk_header > "$TMP_DIR"/header.html.in || exit 1
+    _mk_footer > "$TMP_DIR"/footer.html.in || exit 1
+    cat "$TMP_DIR"/header.html.in "$pg" "$TMP_DIR"/footer.html.in \
+      > "$OUT_DIR"/"$pg_path_out"/"$pg_basename_out" || exit 1
   done
 done
 _cleanup
