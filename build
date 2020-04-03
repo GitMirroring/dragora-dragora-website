@@ -110,7 +110,6 @@ _is_in_path() {
       break
     fi
   done
-
   IFS="$ifs"
 
   printf '%s' "$found"
@@ -185,6 +184,7 @@ _mk_footer() {
 }
 
 _cleanup() {
+  # Remove temporary files
 
   rm -rf "${TMP_DIR:?}"/*
 }
@@ -194,7 +194,7 @@ _cleanup() {
 
 ## Environment checks
 
-# Find external commands
+# Probe for external commands
 
 for command in $COMMANDS
 do
