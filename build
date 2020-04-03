@@ -23,6 +23,9 @@
 
 #### "CONSTANTS" ####
 
+PROGNAME=build
+COMMANDS='find sed stat rsync'
+
 ## Source directories and files
 SRC_DIR=source
 COMMON_DIR="$SRC_DIR"/common
@@ -82,6 +85,31 @@ _get_regular_pages() {
 
   find "$PAGE_DIR"/"$lang" -path "$PAGE_DIR"/"$lang"/doc/manual -prune -o \
     -type f -name '*.html.in' -print
+}
+
+_is_in_path() {
+  # Tell if a command exists in $PATH
+
+  command=
+  dir=
+  found=no
+  ifs="$IFS"
+  IFS=:
+  
+  for dir in $PATH
+  do
+    if test -x "$dir/$command"
+    then
+      found=yes
+      break
+    fi
+  done
+
+  IFS="$ifs"
+
+  printf '%s' "$found"
+  
+  unset command dir found ifs 
 }
 
 _set_backpath() {
@@ -158,8 +186,38 @@ _cleanup() {
 
 #### MAIN ####
 
-# TODO: add sanity checks
+## Environment checks
+
+# Find external commands
+
+for command in $COMMANDS
+do
+  [ "$(_is_in_path "$command")" = "yes" ] || \
+    { printf '%s\n' "command not available -- '$command'" >&2; exit 1; }
+
+done
+unset command
+
+# Find GNU version commands that need it
+
+for command in $COMMANDS
+do
+  case "$command" in
+    find)
+      is_gnu="$(find --version | head -n1 | sed 's/.*\(GNU findutils\).*/\1/')"
+    ;;
+    stat)
+      is_gnu="$(stat --version | head -n1 | sed 's/.*\(GNU coreutils\).*/\1/')"
+    ;;
+  esac
+  [ -n "$is_gnu" ] || \
+    { printf '%s\n' "GNU version of '$command' required" >&2; exit 1; }
+done
+unset command is_gnu
+
+
 # TODO: implement traps
+
 
 mkdir -p "$TMP_DIR" "$OUT_DIR" || exit 1
 
