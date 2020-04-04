@@ -188,15 +188,20 @@ code {
   max-width:52em; /* same as main */
 
   margin:0 auto;
+/*  margin-top:3em;*/
+/*  margin-bottom:1em;*/
+  
 }
 
   .subheader_regular img {
-  /*  display:block;*/
+    display:block;
   
-    width:6em;
-    height:auto;
+    /*width:6em;*/
+    /*height:auto;*/
+    height:6.33em;
   
-    margin:-2em 1em 0 0;
+/*    margin:-2em 1em 0 0;*/
+    margin:-1.17em 1em 0 0;
   
     float:left;
   }
@@ -313,7 +318,7 @@ code {
 
 
 /* DEBUG */
-/*
+
 h1 {
   background-color:khaki;
 }
@@ -353,7 +358,7 @@ h2 {
 .footer {
   background-color:darkseagreen;
 }
-*/
+
 
 /******************************************************************************/
 
