@@ -98,21 +98,22 @@ _probe_commands() {
   ## Probe for external commands
 
   err_msg=
+  cmd=
 
-  for command in $COMMANDS
+  for cmd in $COMMANDS
   do
-    type "$command" || { err_msg="command not found -- '$command'"; break; }
+    command -v "$cmd" || { err_msg="command not found -- '$cmd'"; break; }
   done
-  unset command
+  unset cmd
   
   [ -n "$err_msg" ] && return 1
   
 
   # Find GNU version commands that need it
   
-  for command in $COMMANDS
+  for cmd in $COMMANDS
   do
-    case "$command" in
+    case "$cmd" in
       find)
         is_gnu="$(find --version | head -n1 | \
           sed 's/.*\(GNU findutils\).*/\1/')"
@@ -122,9 +123,9 @@ _probe_commands() {
           sed 's/.*\(GNU coreutils\).*/\1/')"
       ;;
     esac
-    [ -n "$is_gnu" ] || { err_msg="GNU version of '$command' required"; break; }
+    [ -n "$is_gnu" ] || { err_msg="GNU version of '$cmd' required"; break; }
   done
-  unset command is_gnu
+  unset cmd is_gnu
   
   [ -n "$err_msg" ] && return 1
   return 0
