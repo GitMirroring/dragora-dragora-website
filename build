@@ -55,6 +55,7 @@ TZ=UTC
 
 backpath=
 css_path=
+err_msg=
 favicon_path=
 header_type=
 lang=
@@ -94,14 +95,19 @@ _get_regular_pages() {
 }
 
 _probe_commands() {
-  # Probe for external commands
+  ## Probe for external commands
+
+  err_msg=
 
   for command in $COMMANDS
   do
-    type "$command" || \
-      { _perr "command not found -- '$command'"; exit 1; }
+    type "$command" || { err_msg="command not found -- '$command'"; break; }
   done
+  unset command
   
+  [ -n "$err_msg" ] && return 1
+  
+
   # Find GNU version commands that need it
   
   for command in $COMMANDS
@@ -116,11 +122,12 @@ _probe_commands() {
           sed 's/.*\(GNU coreutils\).*/\1/')"
       ;;
     esac
-    [ -n "$is_gnu" ] || \
-      { _perr "GNU version of '$command' required"; exit 1; }
-      # Have it set a global err variable and return instead of exit.
+    [ -n "$is_gnu" ] || { err_msg="GNU version of '$command' required"; break; }
   done
   unset command is_gnu
+  
+  [ -n "$err_msg" ] && return 1
+  return 0
 }
 
 _set_backpath() {
@@ -198,13 +205,12 @@ _cleanup() {
 
 #### MAIN ####
 
-## Environment checks
-
-_probe_commands
-
-
 # TODO: implement traps
 
+
+## Environment checks
+
+_probe_commands || { _perr "$err_msg"; exit 1; }
 
 mkdir -p "$TMP_DIR" "$OUT_DIR" || exit 1
 
