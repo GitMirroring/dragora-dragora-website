@@ -93,6 +93,36 @@ _get_regular_pages() {
     -type f -name '*.html.in' -print
 }
 
+_probe_commands() {
+  # Probe for external commands
+
+  for command in $COMMANDS
+  do
+    type "$command" || \
+      { _perr "command not found -- '$command'"; exit 1; }
+  done
+  
+  # Find GNU version commands that need it
+  
+  for command in $COMMANDS
+  do
+    case "$command" in
+      find)
+        is_gnu="$(find --version | head -n1 | \
+          sed 's/.*\(GNU findutils\).*/\1/')"
+      ;;
+      stat)
+        is_gnu="$(stat --version | head -n1 | \
+          sed 's/.*\(GNU coreutils\).*/\1/')"
+      ;;
+    esac
+    [ -n "$is_gnu" ] || \
+      { _perr "GNU version of '$command' required"; exit 1; }
+      # Have it set a global err variable and return instead of exit.
+  done
+  unset command is_gnu
+}
+
 _set_backpath() {
 
   backpath=  # If you don't, the string will grow with every invocation.
@@ -170,31 +200,7 @@ _cleanup() {
 
 ## Environment checks
 
-# Probe for external commands
-
-for command in $COMMANDS
-do
-  type "$command" || \
-    { _perr "command not found -- '$command'"; exit 1; }
-done
-unset command
-
-# Find GNU version commands that need it
-
-for command in $COMMANDS
-do
-  case "$command" in
-    find)
-      is_gnu="$(find --version | head -n1 | sed 's/.*\(GNU findutils\).*/\1/')"
-    ;;
-    stat)
-      is_gnu="$(stat --version | head -n1 | sed 's/.*\(GNU coreutils\).*/\1/')"
-    ;;
-  esac
-  [ -n "$is_gnu" ] || \
-    { _perr "GNU version of '$command' required"; exit 1; }
-done
-unset command is_gnu
+_probe_commands
 
 
 # TODO: implement traps
