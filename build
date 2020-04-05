@@ -84,6 +84,7 @@ _get_lang_dirs() {
 
   find "$PAGE_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
     sed 's/^.*\///'
+  # What if there are none? -> Error handling.
 }
 
 _get_regular_pages() {
@@ -92,6 +93,7 @@ _get_regular_pages() {
 
   find "$PAGE_DIR"/"$lang" -path "$PAGE_DIR"/"$lang"/doc/manual -prune -o \
     -type f -name '*.html.in' -print
+  # What if there are none? -> Error handling.
 }
 
 _probe_commands() {
