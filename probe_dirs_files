@@ -1,0 +1,90 @@
+#!/bin/sh
+
+PROGNAME='probe_dirs_files'
+
+# Directories and file that need to exist prior to starting the build process.
+SRC_DIR=source
+COMMON_DIR="$SRC_DIR"/common
+PAGE_DIR="$SRC_DIR"/pages
+
+CSS_DIR=css
+STYLESHEET="$CSS_DIR"/main.css
+IMG_DIR=img
+FAVICON="$IMG_DIR"/dragora.ico
+LOGO="$IMG_DIR"/dragora_logo.png
+
+
+_perr() {  # Imported from `build' just to facilitate testing.
+  # Print a message to stderr
+
+  printf '%s\n' "$PROGNAME: $1" >&2
+}
+
+_probe_dirs_files() {
+  ## Probe for existence of needed directories and files
+
+  # Printing error messages right away and only returning at the end because we
+  # want to catch all missing files and directories at once.
+
+  # Local variables
+  d=
+  sd=
+  err=0
+  
+  if [ ! -d "$SRC_DIR" ]
+  then
+    _perr "directory not found -- '$SRC_DIR'"
+    err=1
+  else  # Probe for directories within $SRC_DIR
+    for d in "$COMMON_DIR" "$PAGE_DIR"
+    do
+      if [ ! -d "$d" ]
+      then
+        _perr "directory not found -- '$d'"
+        err=1
+        continue
+      fi
+      case "$d" in
+        "$COMMON_DIR")
+          for sd in "$d/$CSS_DIR" "$d/$IMG_DIR"
+          do
+            if [ ! -d "$sd" ]
+            then
+              _perr "directory not found -- '$sd'"
+              err=1
+              continue
+            fi
+            case "$sd" in
+              "$d/$CSS_DIR")
+                f="$d/$STYLESHEET"  # STYLESHEET already defined as in CSS_DIR
+                [ ! -f "$f" ] && \
+                  { _perr "stylesheet not found -- '$f'"; err=1; }
+              ;;
+              "$d/$IMG_DIR")
+                f="$d/$FAVICON"  # FAVICON already defined as in IMG_DIR
+                [ ! -f "$f" ] && \
+                  { _perr "favicon not found -- '$f'"; err=1; }
+
+                f="$d/$LOGO"  # LOGO already defined as in IMG_DIR
+                [ ! -f "$f" ] && \
+                  { _perr "logo not found -- '$f'"; err=1; }
+              ;;
+            esac
+          done
+        ;;
+        "$PAGE_DIR")
+          [ -z "$(find "$PAGE_DIR" -mindepth 1 -maxdepth 1)" ] && \
+            { _perr "directory must not be empty -- '$PAGE_DIR'"; err=1; }
+        ;;
+      esac
+    done
+    unset d
+  fi
+  
+  [ "$err" -gt 0 ] && { unset d sd f err; return 1; }
+  unset d sd f err
+  return 0
+}
+
+_probe_dirs_files && echo "all good"  # Would have to be '|| exit 1' instead.
+
