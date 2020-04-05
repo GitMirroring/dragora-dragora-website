@@ -27,10 +27,10 @@ PROGNAME=build
 COMMANDS='find sed stat rsync'
 
 ## Source directories and files
-SRC_DIR=source
-COMMON_DIR="$SRC_DIR"/common
-PAGE_DIR="$SRC_DIR"/pages
-TMP_DIR="$SRC_DIR"/tmp
+SOURCE_DIR=source
+COMMON_DIR="$SOURCE_DIR"/common
+PAGES_DIR="$SOURCE_DIR"/pages
+TMP_DIR="$SOURCE_DIR"/tmp
 
 ## Common directories and files
 CSS_DIR=css
@@ -40,7 +40,7 @@ FAVICON="$IMG_DIR"/dragora.ico
 LOGO="$IMG_DIR"/dragora_logo.png
 
 ## Output directory
-OUT_DIR=output
+OUTPUT_DIR=output
 
 ## Misc
 COPYRIGHT_HOLDERS='The Dragora Team'
@@ -82,16 +82,16 @@ _perr() {
 
 _get_lang_dirs() {
 
-  find "$PAGE_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
+  find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
     sed 's/^.*\///'
   # What if there are none? -> Error handling.
 }
 
 _get_regular_pages() {
-  ## Find all HTML pages in "$PAGE_DIR"/"$lang", except those that belong to
+  ## Find all HTML pages in "$PAGES_DIR"/"$lang", except those that belong to
   ## the Dragora Handbook
 
-  find "$PAGE_DIR"/"$lang" -path "$PAGE_DIR"/"$lang"/doc/manual -prune -o \
+  find "$PAGES_DIR"/"$lang" -path "$PAGES_DIR"/"$lang"/doc/manual -prune -o \
     -type f -name '*.html.in' -print
   # What if there are none? -> Error handling.
 }
@@ -216,12 +216,12 @@ _cleanup() {
 
 _probe_toolbox || { _perr "$err_msg"; exit 1; }
 
-mkdir -p "$TMP_DIR" "$OUT_DIR" || exit 1
+mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || exit 1
 
 
 # Sync static common files
 
-rsync -av "$COMMON_DIR"/ "$OUT_DIR" || exit 1 
+rsync -av "$COMMON_DIR"/ "$OUTPUT_DIR" || exit 1 
 
 
 # Compile pages
@@ -230,8 +230,8 @@ for lang in $(_get_lang_dirs)
 do
   # Get values for language-specific parameters in header and footer
 
-  . "$PAGE_DIR"/"$lang"/header_params || exit 1
-  . "$PAGE_DIR"/"$lang"/footer_params || exit 1
+  . "$PAGES_DIR"/"$lang"/header_params || exit 1
+  . "$PAGES_DIR"/"$lang"/footer_params || exit 1
 
 
   # Compile pages
@@ -241,7 +241,7 @@ do
     # Set path and file names
 
     pg_path_in="${pg%/*}"
-    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGE_DIR/,,")"
+    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
@@ -256,7 +256,7 @@ do
 
     # Determine header type
       
-    if [ "$pg" = "$PAGE_DIR"/"$lang"/index.html.in ]
+    if [ "$pg" = "$PAGES_DIR"/"$lang"/index.html.in ]
     then
       header_type=frontpage
     else
@@ -277,12 +277,12 @@ do
 
     # Action
     
-    mkdir -p "$OUT_DIR"/"$pg_path_out" || exit 1
+    mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || exit 1
 
     _mk_header > "$TMP_DIR"/header.html.in || exit 1
     _mk_footer > "$TMP_DIR"/footer.html.in || exit 1
     cat "$TMP_DIR"/header.html.in "$pg" "$TMP_DIR"/footer.html.in \
-      > "$OUT_DIR"/"$pg_path_out"/"$pg_basename_out" || exit 1
+      > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || exit 1
   done
 done
 _cleanup
