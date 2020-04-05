@@ -96,7 +96,7 @@ _get_regular_pages() {
   # What if there are none? -> Error handling.
 }
 
-_probe_commands() {
+_probe_toolbox() {
   ## Probe for external commands
 
   err_msg=
@@ -214,7 +214,7 @@ _cleanup() {
 
 ## Environment checks
 
-_probe_commands || { _perr "$err_msg"; exit 1; }
+_probe_toolbox || { _perr "$err_msg"; exit 1; }
 
 mkdir -p "$TMP_DIR" "$OUT_DIR" || exit 1
 
