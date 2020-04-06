@@ -169,7 +169,8 @@ _mk_header() {
   printf '      <h1>Dragora</h1>\n'
   printf '      <div class="%s">\n' "$subheader_class"
   printf '        <img src="%s" alt="Dragora logo">\n' "$logo_path"
-  printf '        <div class="tagline">%s</div>\n' "$lang_tagline"
+  [ "$subheader_class" = "subheader_frontpage" ] && \
+    printf '        <div class="tagline">%s</div>\n' "$lang_tagline"
   printf '      </div>\n'
   printf '    </div>\n'
   printf '    <ul class="nav1" role="navigation">\n'
