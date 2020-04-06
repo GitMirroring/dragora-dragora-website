@@ -68,6 +68,7 @@ a:visited {
 h1 {
   padding:0;
   margin:0;
+
   /*margin-top:.17em;*/ /* 1/6 */
 
   text-align:center;
@@ -77,8 +78,14 @@ h1 {
   color:#f5f5f5;  /* whitesmoke */
 }
 
+/* order matters! */
+
 h2 {
-  margin-left: 1.5em;
+  margin-left: 1.5em; /* Really? */
+}
+
+h2:first-of-type {  /* first h2 on regular pages */
+  margin-top:1em;
 }
 
 h2.intro {  /* first h2 on the front page */
@@ -86,7 +93,7 @@ h2.intro {  /* first h2 on the front page */
 }
 
 h3 {
-  margin-left: 2.5em;
+  margin-left: 2.5em; /* Really? */
 }
 
 
@@ -123,7 +130,6 @@ blockquote {
   font-size:1.19em;
   /* line-height:1.4;*/ /* orig */
   line-height:1.33;
-
 }
 
 code {
@@ -156,7 +162,6 @@ code {
 }
 
 .subheader_frontpage { 
-/*  max-width:43.3em;*/
   max-width:52em; /* same as main */
 
   margin:0 auto;
@@ -167,12 +172,8 @@ code {
   .subheader_frontpage img {
   /*  display:block;*/
   
-    /*width:12em;*/
-    /*height:auto;*/
     height:12.67em;
   
-    /* -4.33em;*/ /* 2.17*/
-    margin-top:-3.83em;
     margin-top:-4.67em;
     
     /*margin:-4.5em 1em 0 0;*/
@@ -184,26 +185,17 @@ code {
   
 
 .subheader_regular { 
-/*  max-width:43em;*/
   max-width:52em; /* same as main */
 
-  margin:0 auto;
-/*  margin-top:3em;*/
-/*  margin-bottom:1em;*/
+  margin:1em auto;
   
+  text-align:right;
 }
 
   .subheader_regular img {
-    display:block;
-  
-    /*width:6em;*/
-    /*height:auto;*/
     height:6.33em;
   
-/*    margin:-2em 1em 0 0;*/
-    margin:-1.17em 1em 0 0;
-  
-    float:left;
+    margin-bottom:-4.5em;
   }
 
 
@@ -318,7 +310,7 @@ code {
 
 
 /* DEBUG */
-
+/*
 h1 {
   background-color:khaki;
 }
@@ -358,7 +350,7 @@ h2 {
 .footer {
   background-color:darkseagreen;
 }
-
+*/
 
 /******************************************************************************/
 
