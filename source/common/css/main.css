@@ -85,7 +85,7 @@ h2 {
 }
 
 h2:first-of-type {  /* first h2 on regular pages */
-  margin-top:1em;
+/*  margin-top:1em;*/
 }
 
 h2.intro {  /* first h2 on the front page */
@@ -159,22 +159,23 @@ code {
 
 .header {
   margin:0 auto;
-}
-
-.subheader_frontpage { 
-  max-width:52em; /* same as main */
-
-  margin:0 auto;
-  margin-top:3em;
   margin-bottom:1em;
 }
 
+.subheader_frontpage { 
+  max-width:52em;
+
+  margin:0 auto;
+  margin-top:3em;
+}
+
   .subheader_frontpage img {
-  /*  display:block;*/
+    display:block;
   
     height:12.67em;
   
     margin-top:-4.67em;
+    margin-right:1em;
     
     /*margin:-4.5em 1em 0 0;*/
     /*margin:-2.5em 1em 0 0;*/
@@ -183,11 +184,16 @@ code {
     float:left;
   }
   
+  .tagline {
+    margin-right:8em;
+    font-size:1.17em;
+  }
 
 .subheader_regular { 
-  max-width:52em; /* same as main */
+  max-width:52em;
 
-  margin:1em auto;
+  margin:0 auto;
+  margin-top:1em;
   
   text-align:right;
 }
@@ -197,19 +203,6 @@ code {
   
     margin-bottom:-4.5em;
   }
-
-
-.tagline {
-  max-width:35em;
-
-/*  margin-right:0;
-  margin-left:auto;*/
-
-/*  margin-left:15em;
-  margin:0 auto;*/
-  
-  font-size:1.17em;
-}
 
 
 /* Navigation menu */
