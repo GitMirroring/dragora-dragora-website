@@ -30,7 +30,6 @@ body {
   margin:0;
   padding:0;
 
-  font-size:100%;  /* not necessary, but a statement of principle */
   font-size:16px;
   font-family:Helvetica,"Helvetica Neue",DejaVuSans,FreeSans,"Nimbus Sans L",sans-serif;
 /*  line-height:1.4;*/ /* orig */
@@ -110,13 +109,13 @@ ul, ol {
 
 table {
   border:0;
-  margin-bottom:10px;
+  margin-bottom:10px;  /* Use em. */
   margin-left:auto;
   margin-right:auto;
 }
 
 th, td {
-  padding:2px;
+  padding:2px;  /* Use em. */
 }
 
 th {
@@ -126,14 +125,13 @@ th {
 
 /* Code and cite */
 
-blockquote { 
-  font-size:1.19em;
+blockquote {
   /* line-height:1.4;*/ /* orig */
   line-height:1.33;
 }
 
 code {
-  padding-left:.25em;
+  padding:0 .25em;
 
   font-family:monospace;
   font-weight:bold;
@@ -170,8 +168,6 @@ code {
 }
 
   .subheader_frontpage img {
-    display:block;
-  
     height:12.67em;
   
     margin-top:-4.67em;
@@ -207,7 +203,7 @@ code {
 
 /* Navigation menu */
 
-.nav1 {  /* Applied to an unordered list. */
+ul.nav1 {
   width:10em;
 
   padding:0;
@@ -233,13 +229,13 @@ code {
   }
 
   .nav1 a {
-    text-decoration: none;
+    text-decoration:none;
   
     color: #1d6d1d;
   }
   
   .nav1 a:hover {
-    text-decoration: underline;
+    text-decoration:underline;
   
     color: #1ddd1d;
   }
@@ -285,9 +281,9 @@ code {
   }
   
   .main p, .main li {
-    width:40em;  /* Consider using max-width instead. */
+    max-width:40em;
 
-    margin:.5em auto;
+    margin:.5em auto;  /* adjust to 1/6 grid */
   }
 
 
@@ -299,6 +295,7 @@ code {
 
   text-align:center;
   font-size:80%;
+/*  font-size:.83em;*/
 }
 
 
