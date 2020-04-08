@@ -34,10 +34,13 @@ TMP_DIR="$SOURCE_DIR"/tmp
 
 ## Common directories and files
 CSS_DIR=css
-STYLESHEET="$CSS_DIR"/main.css
+STYLESHEET=main.css
+STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
 IMG_DIR=img
-FAVICON="$IMG_DIR"/dragora.ico
-LOGO="$IMG_DIR"/dragora_logo.png
+FAVICON=dragora.ico
+FAVICON_PATH="$IMG_DIR/$FAVICON"
+LOGO=dragora_logo.png
+LOGO_PATH="$IMG_DIR/$LOGO"
 
 ## Output directory
 OUTPUT_DIR=output
@@ -250,9 +253,9 @@ do
     _set_backpath
 
     # these should, maybe, be 'local' to _mk_header
-    css_path="${backpath}$STYLESHEET"
-    favicon_path="${backpath}$FAVICON"
-    logo_path="${backpath}$LOGO"
+    css_path="${backpath}$STYLESHEET_PATH"
+    favicon_path="${backpath}$FAVICON_PATH"
+    logo_path="${backpath}$LOGO_PATH"
 
 
     # Determine header type

@@ -8,10 +8,13 @@ COMMON_DIR="$SOURCE_DIR"/common
 PAGES_DIR="$SOURCE_DIR"/pages
 
 CSS_DIR=css
-STYLESHEET="$CSS_DIR"/main.css
+STYLESHEET=main.css
+STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
 IMG_DIR=img
-FAVICON="$IMG_DIR"/dragora.ico
-LOGO="$IMG_DIR"/dragora_logo.png
+FAVICON=dragora.ico
+FAVICON_PATH="$IMG_DIR/$FAVICON"
+LOGO=dragora_logo.png
+LOGO_PATH="$IMG_DIR/$LOGO"
 
 
 _perr() {  # Imported from `build' just to facilitate testing.
@@ -58,16 +61,16 @@ _probe_dirs_files() {
             fi
             case "$sd" in
               "$d/$CSS_DIR")
-                f="$d/$STYLESHEET"  # STYLESHEET already defined as in CSS_DIR
+                f="$d/$CSS_DIR/$STYLESHEET"
                 [ ! -f "$f" ] && \
                   { _perr "stylesheet not found -- '$f'"; err=1; }
               ;;
               "$d/$IMG_DIR")
-                f="$d/$FAVICON"  # FAVICON already defined as in IMG_DIR
+                f="$d/$IMG_DIR/$FAVICON"
                 [ ! -f "$f" ] && \
                   { _perr "favicon not found -- '$f'"; err=1; }
   
-                f="$d/$LOGO"  # LOGO already defined as in IMG_DIR
+                f="$d/$IMG_DIR/$LOGO"
                 [ ! -f "$f" ] && \
                   { _perr "logo not found -- '$f'"; err=1; }
               ;;
