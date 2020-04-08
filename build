@@ -99,6 +99,74 @@ _get_regular_pages() {
   # What if there are none? -> Error handling.
 }
 
+_probe_dirs_files() {
+  ## Probe for existence of needed directories and files
+
+  # Printing error messages right away and only returning at the end because we
+  # want to catch all missing files and directories at once.
+
+  # Local variables
+  d=
+  sd=
+  err=0
+
+  # Probe for top-level source directory
+  if [ ! -d "$SOURCE_DIR" ]
+  then
+     _perr "directory not found -- '$SOURCE_DIR'"
+     err=1
+  else
+    # Probe for sub-directories and files
+    for d in "$COMMON_DIR" "$PAGES_DIR"
+    do
+      if [ ! -d "$d" ]
+      then
+        _perr "directory not found -- '$d'"
+        err=1
+        continue
+      fi
+      case "$d" in
+        "$COMMON_DIR")
+          for sd in "$d/$CSS_DIR" "$d/$IMG_DIR"
+          do
+            if [ ! -d "$sd" ]
+            then
+              _perr "directory not found -- '$sd'"
+              err=1
+              continue
+            fi
+            case "$sd" in
+              "$d/$CSS_DIR")
+                f="$d/$CSS_DIR/$STYLESHEET"
+                [ ! -f "$f" ] && \
+                  { _perr "stylesheet not found -- '$f'"; err=1; }
+              ;;
+              "$d/$IMG_DIR")
+                f="$d/$IMG_DIR/$FAVICON"
+                [ ! -f "$f" ] && \
+                  { _perr "favicon not found -- '$f'"; err=1; }
+  
+                f="$d/$IMG_DIR/$LOGO"
+                [ ! -f "$f" ] && \
+                  { _perr "logo not found -- '$f'"; err=1; }
+              ;;
+            esac
+          done
+        ;;
+        "$PAGES_DIR")
+          [ -z "$(find "$PAGES_DIR" -mindepth 1 -maxdepth 1)" ] && \
+            { _perr "directory must not be empty -- '$PAGES_DIR'"; err=1; }
+        ;;
+      esac
+    done
+    unset d
+  fi
+    
+  [ "$err" -gt 0 ] && { unset d sd f err; return 1; }
+  unset d sd f err
+  return 0
+}
+
 _probe_toolbox() {
   ## Probe for external commands
 
@@ -219,6 +287,7 @@ _cleanup() {
 ## Environment checks
 
 _probe_toolbox || { _perr "$err_msg"; exit 1; }
+_probe_dirs_files || exit 1
 
 mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || exit 1
 
