@@ -289,20 +289,24 @@ ul.nav1 {
 
 
 .footer {  /* Gets a bottom margin from last p in it. Keep? */
-  min-width:25em;
+  max-width:50rem;  /* remremrem… */
+  min-width:25rem;
 
-  margin:0 auto;
-  margin-top:2em;
-  margin-left:10.5em; /* nav + .5em gap */
-  padding:0 1em;
+  margin-top:2rem;
+  margin-left:10.5rem; /* nav + .5em gap */
+  padding:0 1rem;
   
   text-align:center;
   font-size:80%;
-/*  font-size:.83em;*/
+/*  font-size:.83rem;*/
 }
 
 
 /* DEBUG */
+
+.page_wrapper {
+  border:2px dashed black;
+}
 
 h1 {
   background-color:khaki;
