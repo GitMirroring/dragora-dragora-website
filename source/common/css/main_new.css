@@ -36,10 +36,10 @@ body {
   line-height:1.33;
 
   background-color:#dfd;
-/*  background-image:url(../img/header2.png);*/
-/*  background-repeat:repeat-x;*/ /* Consider repeat, i.e. repeat x and y. */
-/*  background-position:top;*/
-/*  background-size:5.17em;*/ /* height of h1 block element */
+  background-image:url(../img/header2.png);
+  background-repeat:repeat-x; /* Consider repeat, i.e. repeat x and y. */
+  background-position:top;
+  background-size:5.17em; /* (= height of h1 block element ?) */
   color:#003300;
   color:#004400; /* seemingly better */
   color:#005500; /* orig */
@@ -80,7 +80,7 @@ h1 {
 /* order matters! */
 
 h2 {
-  margin-left: 1.5em; /* Really? */
+  margin-left:1.5em; /* Really? */
 }
 
 h2:first-of-type {  /* first h2 on regular pages */
@@ -92,7 +92,7 @@ h2.intro {  /* first h2 on the front page */
 }
 
 h3 {
-  margin-left: 2.5em; /* Really? */
+  margin-left:2.5em; /* Really? */
 }
 
 
@@ -140,8 +140,9 @@ code {
 
 /* Page wrapper */ 
 
-.wrapper {
-  width:62.5em;
+.page_wrapper {
+  max-width:62.5em;
+  min-width:37.5em;
   /*
    * How we got there:
    * main-width = 50em, main-padding = 1em, nav-width = 10em, gap = 0.5em
@@ -149,85 +150,66 @@ code {
    * Ignoring 1px border.
    */
 
-  margin-left:1em;
+  margin:0 auto;
+
+/*
+  background-color:#cec;
+  border-radius:.75em;
+  padding:1em;
+*/
 }
 
 
 /* Header */
 
 .header {
-  display:none;
   margin:0 auto;
   margin-bottom:1em;
 }
 
-.subheader_frontpage {
-  display:none; 
+.subheader {
   max-width:52em;
-  min-height:2em;
+  
+  height:12em;
 
   margin:0 auto;
-  margin-top:3em;
+  margin-right:0;
   margin-top:1em;
-  margin-top:2em;
 }
 
-  .subheader_frontpage img {
-    display:none;
-    height:12.67em;
-    height:12em;
-  
-    margin-top: -4.67em; /* consider somehting around 6em*/
-    margin-top: -3.33em; /* consider somehting around 6em*/
-    margin-right:1em;
-    margin-left:-5em;
-    margin-left:-6.17em;
-    
-    /*margin:-4.5em 1em 0 0;*/
-    /*margin:-2.5em 1em 0 0;*/
-    /*margin:-1.67em 1em 0 0;*/
-  
+  .subheader img {  /* the logo */
+    /*display:none;*/
     float:left;
-  }
   
+    height:12em;
+/*    margin-top:1em;*/
+  }
+
   .tagline {
-    display:none;
-    max-width:26em;
-    /*margin-right:8em;*/
-    margin:0 auto;
-    
-    text-align:center;
+    padding-top:3em;  /* You'd think margin-top should work, but no… */
+    padding-right:1em;
+    padding-left:40%;
+
+    text-align:right;
     
     font-size:1.17em;
   }
 
-.subheader_regular { 
-  max-width:52em;
-  min-height:2em;
-
-  margin:0 auto;
-  margin-top:1em;
-  
-  text-align:right;
+.torso {
+/*  display:none;*/
 }
-
-  .subheader_regular img {
-    display:none;
-    height:6.33em;
-  
-    margin-bottom:-4.5em;
-  }
-
 
 /* Navigation menu */
 
 ul.nav1 {
+/*  display:none;*/
+  float:left;
+
   width:10em;
 
   padding:0;
   margin:0;
 
-  float:right;
 
   list-style-type:none;
   /* line-height: 1.4;*/ /* orig */
@@ -237,11 +219,11 @@ ul.nav1 {
 }
 
   .nav1 li {
-    padding:.125em .5em;  /* adjust to 1/6-grid */
-    border:1px solid #050;
-    border-radius: .25em;
     margin:0;
     margin-bottom:.25em; /* adjust to 1/6-grid */
+    border:1px solid #050;
+    border-radius: .25em;
+    padding:.125em .5em;  /* adjust to 1/6-grid */
   
     background-color: #fafffa;
   }
@@ -260,14 +242,14 @@ ul.nav1 {
 
 
 .main {
-/*  width:68.5%;*/  /* …of 73em = 50 em; */
-  width:50em;
- 
-  
-  padding:1em;
+  max-width:50em;
+  min-width:25em;
+
+  margin:0;
+  margin-left:10.5em; /* nav width + .5em gap */
   border:1px solid #005500;
   border-radius:.75em;
-  margin:0;
+  padding:1em;
 
   background-color: #fafffa;
 }
@@ -306,14 +288,14 @@ ul.nav1 {
   }
 
 
-.footer {
-  clear:both;
+.footer {  /* Gets a bottom margin from last p in it. Keep? */
+  min-width:25em;
 
-  max-width:50em;
-
-  /*margin:0 auto;*/
+  margin:0 auto;
   margin-top:2em;
-
+  margin-left:10.5em; /* nav + .5em gap */
+  padding:0 1em;
+  
   text-align:center;
   font-size:80%;
 /*  font-size:.83em;*/
@@ -334,19 +316,19 @@ h2 {
   background-color:red;
 }
 
-.subheader_frontpage, .subheader_regular {
+.subheader {
   background-color: darkcyan;
 }
 
-.subheader_frontpage img, .subheader_regular img {
-  border:1px solid lime;
+.subheader img {
+  border:1px solid yellow;
 }
 
 .tagline {
   background-color:lightsalmon;
 }
 
-.wrapper {
+.torso {
   background-color:indigo;
 }
 
