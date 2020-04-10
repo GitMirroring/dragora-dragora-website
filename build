@@ -275,33 +275,32 @@ _mk_headerNEW() {
   printf '  <title>%s</title>\n' "$title"
   printf '  <meta name="description" content="%s">\n' "$lang_description"
   printf '</head>\n<body>\n'
+  printf '  <div class="page_wrapper">\n'
   printf '    <div class="header">\n'
   printf '      <h1>Dragora</h1>\n'
-  printf '      <div class="%s">\n' "$subheader_class"
+  printf '      <div class="subheader">\n'
   printf '        <img src="%s" alt="Dragora logo">\n' "$logo_path"
-  [ "$subheader_class" = "subheader_frontpage" ] && \
-    printf '        <div class="tagline">%s</div>\n' "$lang_tagline"
+  printf '        <div class="tagline">%s</div>\n' "$lang_tagline"
   printf '      </div>\n'
   printf '    </div>\n'
-  printf '    <ul class="nav1" role="navigation">\n'
-  printf '      <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
-  printf '      <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
-  printf '      <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
-  printf '      <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
-  printf '      <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
-  printf '      <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
-  printf '      <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
-  printf '    </ul>\n'
-
-  printf '  <div class="wrapper">\n'
-
-  printf '    <div class="main" role="main">\n'
+  printf '    <div class="torso">\n'
+  printf '      <ul class="nav1" role="navigation">\n'
+  printf '        <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
+  printf '        <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
+  printf '        <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
+  printf '        <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
+  printf '        <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
+  printf '        <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
+  printf '        <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
+  printf '      </ul>\n'
+  printf '      <div class="main" role="main">\n'
 }
 
 _mk_footer() {
   ## Compile HTML page footer
 
   printf '      <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
+  printf '    </div> <!-- close torso -->\n'
   printf '    <div class="footer" role="contentinfo">\n'
   printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
   printf '      <p>Copyright © %s %s<br>\n' "$COPYRIGHT_YEARS" "$COPYRIGHT_HOLDERS"
@@ -310,7 +309,7 @@ _mk_footer() {
   printf '      Creative Commons Attribution-ShareAlike 4.0 International\n'
   printf '      License</a>.</p>\n'
   printf '    </div>\n'
-  printf '  </div> <!-- close wrapper -->\n'
+  printf '  </div> <!-- close page_wrapper -->\n'
   printf '</body>\n</html>\n'
 }
 
