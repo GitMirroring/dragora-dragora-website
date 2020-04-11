@@ -285,6 +285,10 @@ ul.nav1 {
     margin:.5em auto;  /* adjust to 1/6 grid */
   }
 
+.footer_hr {
+  /* If CSS-styling is not available, draw a nice hr above the footer. */
+  display:none;
+}
 
 .footer {  /* Gets a bottom margin from last p in it. Keep? */
   max-width:50rem;  /* remremrem… */

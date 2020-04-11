@@ -301,6 +301,7 @@ _mk_footer() {
 
   printf '      <p><a href="#">^ %s</a></p>\n  </div>\n' "$lang_back_to_top"
   printf '    </div> <!-- close torso -->\n'
+  printf '    <hr class="footer_hr">\n'
   printf '    <div class="footer" role="contentinfo">\n'
   printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
   printf '      <p>Copyright © %s %s<br>\n' "$COPYRIGHT_YEARS" "$COPYRIGHT_HOLDERS"
