@@ -25,6 +25,7 @@ lang_get_dragora="Get Dragora"
 lang_documentation=Documentation
 lang_contribute=Contribute
 lang_community=Community
+lang_report_bug="Report a bug"
 lang_development="Development"
 
 # lang_logo_title=

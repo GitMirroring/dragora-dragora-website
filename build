@@ -291,6 +291,7 @@ _mk_headerNEW() {
   printf '        <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
   printf '        <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
   printf '        <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
+  printf '      <li><a href="%sreport_bug/">%s</a></li>\n' "${backpath%../}" "$lang_report_bug"
   printf '        <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
   printf '      </ul>\n'
   printf '      <div class="main" role="main">\n'
