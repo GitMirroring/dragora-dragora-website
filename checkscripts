@@ -1,14 +1,18 @@
 #!/bin/sh
 
 PROGNAME=checkscripts
+COMMANDS='find shellcheck'
 BUILD_SCRIPT=build
 PAGES_DIR=source/pages
 HEADER_SCRIPT=header_params
 FOOTER_SCRIPT=footer_params
 
 
-command -v shellcheck >/dev/null || \
-  { printf '%s\n' "${PROGNAME}: command not found -- shellcheck"; exit 1; } 
+for cmd in $COMMANDS
+do
+  command -v shellcheck >/dev/null || \
+    { printf '%s\n' "${PROGNAME}: command not found -- $cmd"; exit 1; } 
+done
 
 shellcheck -e 2154 -e 1090 "$BUILD_SCRIPT"
 
