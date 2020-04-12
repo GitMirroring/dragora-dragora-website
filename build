@@ -24,7 +24,9 @@
 #### "CONSTANTS" ####
 
 PROGNAME=build
-COMMANDS='find sed stat rsync'
+COMMANDS='find grep sed stat rsync'  # utilities that are not part of GNU
+                                     # coreutils and/or for which the GNU
+                                     # version is required 
 
 ## Source directories and files
 SOURCE_DIR=source
@@ -159,7 +161,6 @@ _probe_dirs_files() {
         ;;
       esac
     done
-    unset d
   fi
     
   [ "$err" -gt 0 ] && { unset d sd f err; return 1; }
@@ -361,7 +362,7 @@ do
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
-    sublevel="$(printf '%s' "$pg_path_out"/ | sed 's/[^\/]//g' | wc -c)"
+    sublevel="$(printf '%s' "$pg_path_out"/ | sed 's/[^\/]//g' | wc -m)"
     _set_backpath
 
     # these should, maybe, be 'local' to _mk_header
