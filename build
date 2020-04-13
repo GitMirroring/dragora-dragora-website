@@ -238,7 +238,7 @@ _mk_header() {
   printf '</head>\n<body>\n'
   printf '  <div class="page_wrapper">\n'
   printf '    <div class="header">\n'
-  printf '      <img src="%s" height="128" alt="Dragora logo">\n' "$logo_path"
+  printf '      <img src="%s" height="160" alt="Dragora logo">\n' "$logo_path"
   printf '      <div class="header_text">\n'
   printf '        <h1>Dragora</h1>\n'
   printf '        <div class="tagline">%s</div>\n' "$lang_tagline"  # Make this p instaed of div?
