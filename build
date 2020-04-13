@@ -36,7 +36,7 @@ TMP_DIR="$SOURCE_DIR"/tmp
 
 ## Common directories and files
 CSS_DIR=css
-STYLESHEET=main_new.css  # main.css
+STYLESHEET=main.css
 STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
 IMG_DIR=img
 FAVICON=dragora.ico
