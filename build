@@ -271,30 +271,32 @@ _mk_headerNEW() {
 
   printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
   printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
-  printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
+#  printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
   printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
   printf '  <title>%s</title>\n' "$title"
   printf '  <meta name="description" content="%s">\n' "$lang_description"
   printf '</head>\n<body>\n'
   printf '  <div class="page_wrapper">\n'
   printf '    <div class="header">\n'
-  printf '      <h1>Dragora</h1>\n'
-  printf '      <div class="subheader">\n'
-  printf '        <img src="%s" alt="Dragora logo">\n' "$logo_path"
-  printf '        <div class="tagline">%s</div>\n' "$lang_tagline"
-  printf '      </div>\n'
-  printf '    </div>\n'
+  printf '      <img src="%s" height="128" alt="Dragora logo">\n' "$logo_path"
+  printf '      <div class="header_text">\n'
+  printf '        <h1>Dragora</h1>\n'
+  printf '        <div class="tagline">%s</div>\n' "$lang_tagline"  # Make this p instaed of div?
+  printf '      </div>  <!-- close header_text -->\n'
+  printf '    </div>  <!-- close header -->\n'
   printf '    <div class="torso">\n'
-  printf '      <ul class="nav1" role="navigation">\n'
-  printf '        <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
-  printf '        <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
-  printf '        <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
-  printf '        <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
-  printf '        <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
-  printf '        <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
-  printf '      <li><a href="%sreport_bug/">%s</a></li>\n' "${backpath%../}" "$lang_report_bug"
-  printf '        <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
-  printf '      </ul>\n'
+  printf '      <div role="navigation">\n'
+  printf '        <ul class="nav1">\n'
+  printf '          <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
+  printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
+  printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
+  printf '          <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
+  printf '          <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
+  printf '          <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
+  printf '          <li><a href="%sreport_bug/">%s</a></li>\n' "${backpath%../}" "$lang_report_bug"
+  printf '          <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
+  printf '        </ul>\n'
+  printf '      </div>\n'
   printf '      <div class="main" role="main">\n'
 }
 
