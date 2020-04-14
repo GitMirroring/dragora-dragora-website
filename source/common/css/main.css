@@ -71,18 +71,11 @@ a:active {
 /* Headings */
 
 h1 {
+/*  display:none;*/
 
-/*display:none;*/
-
-  padding:0;
+  padding:.5rem 0;
   padding-left:1rem;
-  padding-top:.5rem;
-  padding-bottom:.5rem;
   margin:0;
-
-  /*margin-top:.17em;*/ /* 1/6 */
-
-  margin-left:10.5rem;  /* remremrem */
 
   text-align:center;
 
@@ -91,34 +84,24 @@ h1 {
   color:#f5f5f5;  /* whitesmoke */
   background-image:url(../img/header2.png);
   border-radius:.25em;
-  
 }
 
 /* order matters! */
-
-h2 {
-  margin-left:1.5em; /* Really? */
-}
+h2 {}
 
 h2:first-of-type {  /* first h2 on regular pages */
-/*  margin-top:1em;*/
+  margin-top:.5em;
 }
 
-h2.intro {  /* first h2 on the front page */
-  /*margin-top:2.33em;*/
-}
+h3 {}
 
-h3 {
-  margin-left:2.5em; /* Really? */
-}
-
+h4 {}
 
 /* Lists */
 
 ul, ol {
   /* line-height:1.4;*/ /* orig */
   line-height:1.33;
-
 }
 
 
@@ -159,7 +142,12 @@ code {
 
 .page_wrapper {
   max-width:62.5em;
+  max-width:64.5em;
+  max-width:54.5em; /* -10 */
+  max-width:49.5em; /* -15 */
+  
   min-width:37.5em;
+  min-width:39.5em;
   /*
    * How we got there:
    * main-width = 50em, main-padding = 1em, nav-width = 10em, gap = 0.5em
@@ -193,19 +181,24 @@ code {
 
   .header_text {
     min-height:10em;  /* Why does 100% not work? */
+    margin-left:10.5rem;
 /*    border:1px solid blue;*/
   }
 
   .tagline {
-    margin-left:10.5rem;
-/*    border:1px dashed pink;*/
+    max-width:20em;
+    
+    margin:0 auto;
     padding:0 1em;
     padding-top:2.5rem;
+    padding-top:1.33rem;
 
     text-align:center;
     
     font-size:1.17em;
 /*    font-style:italic;*/  /* Possibly with a size of 1em. */
+
+/*    border:1px dashed pink;*/
   }
 
 .torso {
@@ -260,7 +253,7 @@ ul.nav1 {
   margin-left:10.5em; /* nav width + .5em gap */
   border:1px solid #005500;
   border-radius:.75em;
-  padding:1em;
+  padding:2em;
 
   background-color: #fafffa;
 }
@@ -283,17 +276,17 @@ ul.nav1 {
   }
 
   .main p.back_top { 
-    margin-right:1rem;
+    margin:0;
     text-align:right;
     font-size:80%;
   }
   /* A class name of ".back_to_top" will lead to the element being omitted
      when the page is rendered. Investigate.*/
   
-  .main p, .main li {
-    max-width:40em;
+  .main p, .main ul {
+    /*padding:0 5em;*/
 
-    margin:.5em auto;  /* adjust to 1/6 grid */
+    /*margin:.5em auto;*/
   }
 
 
@@ -362,6 +355,3 @@ h2 {
   background-color:darkseagreen;
 }
 */
-
-
-
