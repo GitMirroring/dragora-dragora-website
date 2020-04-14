@@ -11,14 +11,14 @@
       discussion mailing list (see above).
     </p>
 
-      <h2>Test releases</h2>
+    <h3>Test releases</h3>
 
       <ul>
         <li>Using the distribution in general terms or trying the
           latest test release (when available) is always appreciated.
       </ul>
 
-    <h3>Bug Reports</h3>
+    <h4>Bug Reports</h4>
 
     <p>
       For general discussion of bugs in Dragora the mailing list
@@ -31,7 +31,7 @@
     </p>
 
 
-      <h2>Development</h2>
+    <h3>Development</h3>
 
       <ul>
         <li>When the next version of Dragora is in development, you
@@ -45,7 +45,7 @@
           is really necessary.
       </ul>
 
-      <h2>Documentation</h2>
+      <h3>Documentation</h3>
 
       <ul>
         <li>The improvement of the FAQ (Frequently Asked Questions)
@@ -53,9 +53,9 @@
           welcome.
       </ul>
 
-      <h2>Translations</h2>
+    <h3>Translations</h3>
 
-      <h3>Translating Dragora</h3>
+      <h4>Translating Dragora</h4>
 
       <p>
         Translations of the website and documentation of Dragora are
@@ -74,7 +74,7 @@
           the project.
       </ul>
 
-      <h2>Help others</h2>
+      <h3>Help others</h3>
 
       <p>
         If you are already a Dragora user and want to make your
@@ -82,7 +82,7 @@
         available means of communication.
       </p>
 
-      <h2>Donations</h2>
+      <h3>Donations</h3>
 
       <p>
         This is one of the most important aspects to guarantee the
@@ -90,7 +90,7 @@
         the <a href="donate.html">donation</a> section.
       </p>
 
-    <h2>Diffusion</h2>
+    <h3>Diffusion</h3>
 
     <p>
       Help spread the word and let <em>Dragora</em> be known
