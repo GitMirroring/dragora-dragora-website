@@ -24,9 +24,7 @@
 #### "CONSTANTS" ####
 
 PROGNAME=build
-COMMANDS='find grep sed stat rsync'  # utilities that are not part of GNU
-                                     # coreutils and/or for which the GNU
-                                     # version is required 
+TOOLBOX='cat cmp cut find grep head mkdir sed sort stat rm rsync wc'
 
 ## Source directories and files
 SOURCE_DIR=source
@@ -202,7 +200,7 @@ _probe_toolbox() {
   err_msg=
   cmd=
 
-  for cmd in $COMMANDS
+  for cmd in $TOOLBOX
   do
     command -v "$cmd" >/dev/null || \
       { err_msg="command not found -- '$cmd'"; break; }
@@ -214,19 +212,20 @@ _probe_toolbox() {
 
   # Find GNU version commands that need it
   
-  for cmd in $COMMANDS
+  for cmd in $TOOLBOX
   do
     case "$cmd" in
       find)
         is_gnu="$(find --version | head -n1 | \
           sed 's/.*\(GNU findutils\).*/\1/')"
+        [ -n "$is_gnu" ] || { err_msg="GNU version of '$cmd' required"; break; }
       ;;
       stat)
         is_gnu="$(stat --version | head -n1 | \
           sed 's/.*\(GNU coreutils\).*/\1/')"
+        [ -n "$is_gnu" ] || { err_msg="GNU version of '$cmd' required"; break; }
       ;;
     esac
-    [ -n "$is_gnu" ] || { err_msg="GNU version of '$cmd' required"; break; }
   done
   unset cmd is_gnu
   
