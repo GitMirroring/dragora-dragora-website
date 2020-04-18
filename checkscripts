@@ -1,4 +1,10 @@
 #!/bin/sh
+#
+# checkscripts
+#
+# Build script checker for the Dragora GNU/Linux-Libre website
+# (https://www.dragora.org)
+#
 
 PROGNAME=checkscripts
 COMMANDS='find shellcheck'
@@ -21,4 +27,3 @@ for fl in \
 do
   shellcheck -s sh -e 2034 "$fl"
 done
-
