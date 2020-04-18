@@ -326,15 +326,15 @@ _set_backpath() {
 
 ## Environment checks
 
-_probe_toolbox || { _perr "$err_msg"; exit 1; }
-_probe_dirs_files || { _cleanup; exit 1; }
+_probe_toolbox || { _perr "$err_msg"; _abort; }
+_probe_dirs_files || { _cleanup; _abort; }
 
-mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || exit 1
+mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || _abort
 
 
 # Sync static common files
 
-rsync -av "$COMMON_DIR"/ "$OUTPUT_DIR" || exit 1 
+rsync -av "$COMMON_DIR"/ "$OUTPUT_DIR" || _abort 
 
 
 # Compile pages
@@ -343,8 +343,8 @@ for lang in $(_get_lang_dirs)
 do
   # Get values for language-specific parameters in header and footer
 
-  . "$PAGES_DIR/$lang/$HEADER_PARAMS" || exit 1
-  . "$PAGES_DIR/$lang/$FOOTER_PARAMS" || exit 1
+  . "$PAGES_DIR/$lang/$HEADER_PARAMS" || _abort
+  . "$PAGES_DIR/$lang/$FOOTER_PARAMS" || _abort
 
 
   # Compile pages
@@ -390,12 +390,12 @@ do
 
     # Action
     
-    mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || exit 1
+    mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
-    _mk_header > "$TMP_DIR"/header.html.in || exit 1
-    _mk_footer > "$TMP_DIR"/footer.html.in || exit 1
+    _mk_header > "$TMP_DIR"/header.html.in || _abort
+    _mk_footer > "$TMP_DIR"/footer.html.in || _abort
     cat "$TMP_DIR"/header.html.in "$pg" "$TMP_DIR"/footer.html.in \
-      > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || exit 1
+      > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
   done
 done
 _cleanup
