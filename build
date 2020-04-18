@@ -141,19 +141,14 @@ _probe_dirs_files() {
             case "$sd" in
               "$d/$CSS_DIR")
                 f="$d/$CSS_DIR/$STYLESHEET"
-                [ ! -f "$f" ] && \
-                  { _perr "stylesheet not found -- '$f'"; err=1; }
-              # && -> || etc.    
+                [ -f "$f" ] || { _perr "stylesheet not found -- '$f'"; err=1; }
               ;;
               "$d/$IMG_DIR")
                 f="$d/$IMG_DIR/$FAVICON"
-                [ ! -f "$f" ] && \
-                  { _perr "favicon not found -- '$f'"; err=1; }
+                [ -f "$f" ] || { _perr "favicon not found -- '$f'"; err=1; }
   
                 f="$d/$IMG_DIR/$LOGO"
-                [ ! -f "$f" ] && \
-                  { _perr "logo not found -- '$f'"; err=1; }
-              # && -> || etc.    
+                [ -f "$f" ] || { _perr "logo not found -- '$f'"; err=1; }
               ;;
             esac
           done
