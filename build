@@ -275,13 +275,20 @@ _probe_toolbox() {
 
   err_msg=
   cmd=
+  cmd_first_char=
 
   for cmd in $TOOLBOX
   do
     command -v "$cmd" >/dev/null || \
       { err_msg="command not found -- '$cmd'"; break; }
+    cmd_first_char="$(printf '%s' "$cmd" | cut -c 1)"
+    if [ "$cmd_first_char" = '/' ]
+    then
+      [ -x "$cmd" ] || \
+        { err_msg="command found, but not executable -- '$cmd'"; break; }
+    fi
   done
-  unset cmd
+  unset cmd cmd_first_char
   
   [ -n "$err_msg" ] && return 1
   
