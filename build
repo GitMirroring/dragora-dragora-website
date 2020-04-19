@@ -96,6 +96,7 @@ _cleanup() {
 }
 
 _get_lang_dirs() {
+  ## Find all language-specific page directories
 
   find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
     sed 's/^.*\///'
@@ -173,7 +174,7 @@ _mk_footer() {
 }
 
 _perr() {
-  # Print a message to stderr
+  ## Print a message to stderr
 
   printf '%s\n' "$PROGNAME: $1" >&2
 }
