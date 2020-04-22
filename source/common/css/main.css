@@ -23,17 +23,29 @@
 *
 */
 
+/* RESET */
+
+* {
+  margin:0;
+  border:0;
+  padding:0;
+
+  vertical-align:baseline;
+  
+  font-size:16px;
+/*  font-size:18px;*/ /* for even number in development */
+  line-height:1.33em;
+}
+
+a, p {
+  font-size:inherit;
+}
       
 /*html { }*/
 
 body {
-  margin:0;
-  padding:0;
-
-  font-size:16px;
   font-family:Helvetica,"Helvetica Neue",DejaVuSans,FreeSans,"Nimbus Sans L",sans-serif;
-/*  line-height:1.4;*/ /* orig */
-  line-height:1.33;
+/*  line-height:1.33;*/
 
   background-color:#dfd;
 /*  background-image:url(../img/header2.png);*/
@@ -42,7 +54,7 @@ body {
   background-size:5.17em; /* (= height of h1 block element ?) */
   color:#003300;
   color:#004400; /* seemingly better */
-  color:#005500; /* orig */
+/*  color:#005500;*/ /* orig */
 
 }
 
@@ -79,29 +91,38 @@ h1 {
 
   text-align:center;
 
-  font-size:2.33em;
+  font-size:2.33rem;
 
   color:#f5f5f5;  /* whitesmoke */
   background-image:url(../img/header2.png);
-  border-radius:.25em;
+  background-size:auto;
+  border-radius:.67rem;
+}
+
+h2, h3, h4 {
+  color:#005500;
 }
 
 /* order matters! */
-h2 {}
-
-h2:first-of-type {  /* first h2 on regular pages */
-  margin-top:.5em;
+h2 {
+  font-size:1.67rem;
 }
 
-h3 {}
+h2:first-of-type {
+  margin-top:.33em;
+}
 
-h4 {}
+h3 {
+  font-size:1.5rem;
+}
+
+h4 {
+  font-size:1.17rem;
+}
 
 /* Lists */
 
 ul, ol {
-  /* line-height:1.4;*/ /* orig */
-  line-height:1.33;
 }
 
 
@@ -126,8 +147,6 @@ th {
 /* Code and cite */
 
 blockquote {
-  /* line-height:1.4;*/ /* orig */
-  line-height:1.33;
 }
 
 code {
@@ -148,7 +167,7 @@ code {
   max-width:51.5em; /* -13 */
   
   min-width:37.5em;
-  min-width:39.5em;
+  /*min-width:39.5em;*/
   /*
    * How we got there:
    * main-width = 50em, main-padding = 1em, nav-width = 10em, gap = 0.5em
@@ -165,23 +184,24 @@ code {
 /* Header */
 
 .header {
-  min-height:10em;
+  min-height:13em;
   margin:0 auto;
-/*  border:1px dashed black;*/
+/*  border:1px dashed dodgerblue;*/
 }
 
   .header img {  /* the logo */
 /*    display:none;*/
     float:left;
     
-    min-height:10em;  /* Why does 100% not work? */
-    margin-left:-.5em;
+    height:8rem;  /* Why does 100% not work? */
+    margin-left:.67rem;
+    margin-top:5rem;
     
-/*    border:1px solid red;*/
+/*    border:1px solid lime;*/
   }
 
   .header_text {
-    min-height:10em;  /* Why does 100% not work? */
+    height:13em;  /* Why does 100% not work? */
     margin-left:10.5rem;
 /*    border:1px solid blue;*/
   }
@@ -191,13 +211,12 @@ code {
     
     margin:0 auto;
     padding:0 1em;
-    padding-top:2.5rem;
-    padding-top:1.33rem;
+    padding-top:2.83rem;
 
     text-align:center;
     
     font-size:1.17em;
-/*    font-style:italic;*/  /* Possibly with a size of 1em. */
+    font-style:italic;  /* Make font-size 1em? */
 
 /*    border:1px dashed pink;*/
   }
@@ -219,17 +238,14 @@ ul.nav1 {
   margin:0;
 
   list-style-type:none;
-  /* line-height: 1.4;*/ /* orig */
-  line-height:1.33;
-
-  color: #1d6d1d;
 }
 
   .nav1 li {
     margin:0;
     margin-bottom:.25em; /* adjust to 1/6-grid */
     border:1px solid #050;
-    border-radius: .25em;
+/*    border-radius: .25em;*/
+    border-radius: .33rem;
     padding:.125em .5em;  /* adjust to 1/6-grid */
   
     background-color: #fafffa;
@@ -238,7 +254,8 @@ ul.nav1 {
   .nav1 a {
     text-decoration:none;
   
-    color: #1d6d1d;
+/*    color:#1d6d1d;*/  /* orig */
+    color:#004400;
   }
   
   .nav1 a:hover {
@@ -255,7 +272,8 @@ ul.nav1 {
   margin:0;
   margin-left:10.5em; /* nav width + .5em gap */
   border:1px solid #005500;
-  border-radius:.75em;
+/*  border-radius:.75em;*/
+  border-radius:.67rem;
   padding:2em;
 
   background-color: #fafffa;
@@ -281,7 +299,7 @@ ul.nav1 {
   .main p.back_top { 
     margin:0;
     text-align:right;
-    font-size:80%;
+    font-size:.83em;
   }
   /* A class name of ".back_to_top" will lead to the element being omitted
      when the page is rendered. Investigate.*/
@@ -315,9 +333,17 @@ ul.nav1 {
   padding-top:1.5rem;  /* …instead of margin-top. */
   
   text-align:center;
-  font-size:80%;
-/*  font-size:.83rem;*/
+/*  font-size:80%;*/
+  font-size:.83rem;
 }
+
+  .footer * {
+    font-size:inherit;
+  }
+  
+  .footer p {
+    margin: 1em 0;
+  }
 
   .footer p:last-of-type {
     margin-bottom:0;
