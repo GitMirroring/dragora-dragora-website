@@ -97,6 +97,7 @@
     /** Paragraphs (incl. code and quote blocks) **/
 
     p {
+      margin:1em 0;
     }
 
     blockquote {
@@ -356,10 +357,6 @@
 /*      font-size:80%;*/
       font-size:.83rem;
     }
-
-      .footer p {
-        margin: 1em 0;  /* Define margins for p in general instead. */
-      }
 
       .footer p:last-of-type {
         margin-bottom:0;
