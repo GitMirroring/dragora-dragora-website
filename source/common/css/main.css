@@ -249,39 +249,38 @@
 
     /** Navigation menu **/
 
-    ul.nav1 {
+    .nav1 {
 /*      display:none;*/
       float:left;
-
       width:10em;
-
-      padding:0;
-      margin:0;
-
-      list-style-type:none;
     }
 
-    .nav1 li {
-      margin:0;
-      margin-bottom:.25em; /* adjust to 1/6-grid */
-      border:1px solid #050;
-/*      border-radius: .25em;*/
-      border-radius: .33rem;
-      padding:.125em .5em;  /* adjust to 1/6-grid */
+      .nav1 ul {
+        padding:0;
+        margin:0;
+        list-style-type:none;
+      }
 
-      background-color: #fafffa;
-    }
+        .nav1 ul li {
+          margin:0;
+          margin-bottom:.25rem;  /* approx. (* 3 (/ 3 12)) */
+          border:1px solid #005500;
+          border-radius:.33rem;
+          padding:.17em .5em;
 
-    .nav1 a {
-      text-decoration:none;
+          background-color: #fafffa;
+        }
 
-/*      color:#1d6d1d;*/  /* orig */
-      color:#004400;
-    }
+      .nav1 a {
+        text-decoration:none;
 
-    .nav1 a:hover {
-      text-decoration:underline;
-    }
+/*        color:#1d6d1d;*/  /* orig */
+        color:#004400;
+      }
+
+        .nav1 a:hover {
+          text-decoration:underline;
+        }
 
 
     /** Main **/
