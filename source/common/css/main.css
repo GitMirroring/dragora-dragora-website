@@ -79,18 +79,24 @@
 
     h2 {
       font-size:1.67rem;
+      margin-top:1.5rem;   
+      margin-bottom:1.33rem;
     }
 
-      h2:first-of-type {
-        margin-top:.33em;
+      h2:first-of-type {  /* It gets padding from .main above that. */
+        margin-top:.5rem; /* Consider .67rem. */ 
       }
-
+      
     h3 {
       font-size:1.5rem;
+      margin-top:1.33rem;
+      margin-bottom:1.17rem;
     }
 
     h4 {
       font-size:1.17rem;
+      margin-top:1.17rem;
+      margin-bottom:1rem;
     }
 
 
