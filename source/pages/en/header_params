@@ -19,12 +19,12 @@ simplicity"
 
 # Page names/sub-titles
 
-lang_home=Home
-lang_news=News
+lang_home="Home"
+lang_news="News"
 lang_get_dragora="Get Dragora"
-lang_documentation=Documentation
-lang_contribute=Contribute
-lang_community=Community
+lang_documentation="Documentation"
+lang_contribute="Contribute"
+lang_community="Community"
 lang_report_bug="Report a bug"
 lang_development="Development"
 
