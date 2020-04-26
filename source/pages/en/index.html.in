@@ -1,34 +1,35 @@
 <!--PAGETITLE:Home-->
 
-    <h2 class="intro">Introduction</h2>
+      <h2 class="intro">Introduction</h2>
 
-    <p>
-      <em>Dragora</em> is a complete and reliable distribution of the
-      <a href="http://www.gnu.org/gnu/linux-and-gnu.en.html">GNU/Linux</a>
-      operating system that is <em>entirely</em>
-      <a href="http://www.gnu.org/philosophy/free-sw.en.html">free software</a>.
-      <em>Dragora</em> is founded on the concepts of
-      simplicity and elegance, it can be run for almost any purpose
-      (desktop, workstation, server, development, etc.). The intended
-      audience is people interested in learning more about the
-      technical aspects of a friendly GNU/Linux distribution. Also
-      people looking to use the purest ethical software for daily use.
-    </p>
-
-    <h2>Latest News</h2>
-
-    <ul>
-      <li><a href="http://lists.nongnu.org/archive/html/dragora-users/2019-10/msg00000.html">2019-10-16</a>
-        Dragora 3.0-beta1 has been announced.
-      <li><a href="http://lists.nongnu.org/archive/html/dragora-users/2019-09/msg00001.html">2019-09-24</a>
-        Darkcrusade 2019Sep24 (set of cross compilers) released.
-      <li><a href="http://lists.nongnu.org/archive/html/dragora-users/2019-09/msg00000.html">2019-09-11</a>
-        Qi 1.3 released.
-    </ul>
-
-    <p>
-      <a href="news.html">See all news...</a>
-    </p>
-    <p style="text-align:center">
-      <a href="donate.html">Make a donation (today)</a>
-    </p>
+      <p><em>Dragora</em> is a complete and reliable distribution of the
+        <a href="http://www.gnu.org/gnu/linux-and-gnu.en.html">GNU/Linux</a>
+        operating system that is <em>entirely</em>
+        <a href="http://www.gnu.org/philosophy/free-sw.en.html">free software</a>.
+        <em>Dragora</em> is founded on the concepts of simplicity and elegance,
+        it can be run for almost any purpose (desktop, workstation, server,
+        development, etc.). The intended audience is people interested in
+        learning more about the technical aspects of a friendly GNU/Linux
+        distribution. Also people looking to use the purest ethical software
+        for daily use.
+      </p>
+  
+      <h2>Latest News</h2>
+  
+      <ul>
+        <li><a href="http://lists.nongnu.org/archive/html/dragora-users/2019-10/msg00000.html">2019-10-16</a>
+          Dragora 3.0-beta1 has been announced.
+        </li>
+        <li><a href="http://lists.nongnu.org/archive/html/dragora-users/2019-09/msg00001.html">2019-09-24</a>
+          Darkcrusade 2019Sep24 (set of cross compilers) released.
+        </li>
+        <li><a href="http://lists.nongnu.org/archive/html/dragora-users/2019-09/msg00000.html">2019-09-11</a>
+          Qi 1.3 released.
+        </li>
+      </ul>
+  
+      <p><a href="news.html">See all news...</a></p>
+      
+      <p style="text-align:center">
+        <a href="donate.html">Make a donation (today)</a>
+      </p>
