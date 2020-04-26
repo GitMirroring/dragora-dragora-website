@@ -121,6 +121,8 @@
     /** Lists **/
 
     dl, ol, ul {
+      margin:1em 0;
+      padding-left:2em;
     }
 
 
@@ -299,7 +301,6 @@
       margin:0;
       margin-left:10.5em; /* nav width + .5em gap */
       border:1px solid #005500;
-/*      border-radius:.75em;*/
       border-radius:.67rem;
       padding:2em;
 
@@ -331,11 +332,8 @@
       /* A class name of ".back_to_top" will lead to the element being omitted
          when the page is rendered. Investigate.*/
 
-      .main p, .main ul {
-/*        padding:0 5em;*/
-
-        margin:.5em auto;
-        margin:1em 2em;
+      .main p, .main dl, .main ol, .main ul {
+        margin-left:1em;
       }
 
 
