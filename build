@@ -156,16 +156,18 @@ _mk_header() {
 _mk_footer() {
   ## Compile HTML page footer
 
-  printf '      <p class="back_top"><a href="#">%s</a></p>\n  </div> <!-- close main -->\n' "$lang_back_to_top"
+  printf '      <p class="back_top"><a href="#">%s</a></p>\n' "$lang_back_to_top"
+  printf '      </div> <!-- close main -->\n' 
   printf '    </div> <!-- close torso -->\n'
   printf '    <hr class="footer_hr">\n'
   printf '    <div class="footer" role="contentinfo">\n'
   printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
   printf '      <p>Copyright © %s %s<br>\n' "$COPYRIGHT_YEARS" "$COPYRIGHT_HOLDERS"
-  printf '      This work is licensed under a\n'
-  printf '      <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
-  printf '      Creative Commons Attribution-ShareAlike 4.0 International\n'
-  printf '      License</a>.</p>\n'
+  printf '        This work is licensed under a\n'
+  printf '        <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
+  printf '        Creative Commons Attribution-ShareAlike 4.0 International\n'
+  printf '        License</a>.\n'
+  printf '      </p>\n'
   printf '    </div> <!-- close footer -->\n'
   printf '  </div> <!-- close page_wrapper -->\n'
   printf '</body>\n</html>\n'
