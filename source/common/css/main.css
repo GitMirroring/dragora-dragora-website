@@ -335,6 +335,11 @@
       .main p, .main dl, .main ol, .main ul {
         margin-left:1em;
       }
+      
+      /* Switch that margin off or nested lists. */
+      .main dl dl, .main ol ol, .main ul ul {
+        margin-left:0;
+      }
 
 
     /** Footer **/
