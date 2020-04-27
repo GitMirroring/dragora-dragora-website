@@ -105,16 +105,14 @@
     }
 
 
-    /** Paragraphs (incl. code and quote blocks) **/
+    /** Paragraphs (incl. quote blocks) **/
 
     p {
       margin:1em 0;
     }
 
     blockquote {
-    }
-
-    pre code {  /* code blocks */
+      margin:1em 2em;
     }
 
 
@@ -184,19 +182,17 @@
     /** Page wrapper **/ 
 
     .page_wrapper {
-      max-width:62.5em;
-      max-width:64.5em;
-      max-width:54.5em; /* -10 */
-      max-width:49.5em; /* -15 */
-      max-width:51.5em; /* -13 */
+      max-width:52.5em;
+      min-width:31.5em;
 
-      min-width:37.5em;
-/*      min-width:39.5em;*/
-      /*
-     * How we got there:
-     * main-width = 50em, main-padding = 1em, nav-width = 10em, gap = 0.5em
-     * main-width + (main-padding * 2) + nav-width + gap = 62.5em
-     * Ignoring 1px border.
+    /*
+     * Rationale:
+     * .nav1_width = 10em
+     * .main_margin-left = 10.5em 
+     * At 52.5em total, this leaves 42em for .main, which, given all paddings
+     * and margins inside .main, leaves room for 72 characters per line in code
+     * blocks and slightly above 80 in normal text. (Ignoring 1px border of code
+     * blocks.)
      */
 
       margin:0 auto;
@@ -293,19 +289,52 @@
     /** Main **/
 
     .main {
-      max-width:50em;
-      max-width:37em;
-
-      min-width:25em;
-
       margin:0;
-      margin-left:10.5em; /* nav width + .5em gap */
+      margin-left:10.5em; /* nav1 width + .5em gap */
       border:1px solid #005500;
       border-radius:.67rem;
       padding:2em;
 
       background-color: #fafffa;
     }
+
+      .main p {
+        margin-left:1em;
+      }
+      
+        .main p.back_top { 
+          margin:0;
+          text-align:right;
+          font-size:.83em;
+        }
+        /* A class name of ".back_to_top" will lead to the element being omitted
+         when the page is rendered. Investigate. */
+
+      .main blockquote {
+        margin-left:3em;
+      }
+
+      .main dl, .main ol, .main ul {
+        margin-left:1em;
+      }
+      
+        /* Switch that margin off or nested lists. */
+        .main dl dl, .main ol ol, .main ul ul {
+          margin-left:0;
+        }
+
+
+      .main .code_block {
+        margin:1.5em 0;
+        margin-left:1em;
+        border:1px solid #999999;
+        border-radius:.33em;
+        padding:1em;
+        
+        font-family:monospace;
+        font-size:.83em;
+      }
+
 
     /*
       .main a:link {}
@@ -322,23 +351,6 @@
 
       .main a[href^="dragora.org"]:after {
         content:none;
-      }
-
-      .main p.back_top { 
-        margin:0;
-        text-align:right;
-        font-size:.83em;
-      }
-      /* A class name of ".back_to_top" will lead to the element being omitted
-         when the page is rendered. Investigate.*/
-
-      .main p, .main dl, .main ol, .main ul {
-        margin-left:1em;
-      }
-      
-      /* Switch that margin off or nested lists. */
-      .main dl dl, .main ol ol, .main ul ul {
-        margin-left:0;
       }
 
 
