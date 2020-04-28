@@ -40,6 +40,7 @@
 
 /**** STYLE *****/
 
+
   /*** Block elements ***/
 
     body {
@@ -316,6 +317,19 @@
         margin-left:3em;
       }
 
+      .main pre {  /* Pre-formatted text, e.g., code blocks. */
+        margin:1.5em 0;
+        margin-left:1em;
+        border:1px solid #999999;
+        border-radius:.33em;
+        padding:1em;
+
+        overflow:auto;
+                
+        font-family:monospace;
+        font-size:.83em;
+      }
+
       .main dl, .main ol, .main ul {
         margin-left:1em;
       }
@@ -324,19 +338,6 @@
         .main dl dl, .main ol ol, .main ul ul {
           margin-left:0;
         }
-
-
-      .main .code_block {
-        margin:1.5em 0;
-        margin-left:1em;
-        border:1px solid #999999;
-        border-radius:.33em;
-        padding:1em;
-        
-        font-family:monospace;
-        font-size:.83em;
-      }
-
 
     /*
       .main a:link {}
