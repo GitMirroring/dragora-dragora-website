@@ -1,31 +1,26 @@
 <!--PAGETITLE:Documentation-->
 
-      <h2>Documentation</h2>
+<h2>Documentation</h2>
 
-      <p><a href="../manual/">Documentation for Dragora</a> is available online. 
-        You may also find more information about Dragora by running <code>info
-        dragora</code> or <code>man&thinsp;dragora</code> on your Dragora
-        system.  A brief summary is available by running
-        <code>dragora-help</code>.
-      </p>
+<p><a href="../manual/">Documentation for Dragora</a> is available online. You
+may also find more information about Dragora by running <code>info
+dragora</code> or <code>man&thinsp;dragora</code> on your Dragora system. A
+brief summary is available by running <code>dragora-help</code>.</p>
 
-      <p>Documentation for dragora is available in the following formats:</p>
+<p>Documentation for dragora is available in the following formats:</p>
 
-      <ul>
-        <li><a href="../manual/html_node/index.html">HTML</a> - with one web
-          page per node.
-        </li>
-        <li>PDF file (coming soon).</li>
-      </ul>
+<ul>
+  <li><a href="../manual/html_node/index.html">HTML</a> - with one web
+    page per node.</li>
+  <li>PDF file (coming soon).</li>
+</ul>
 
+<p>About Dragora</p>
 
-      <p>About Dragora</p>
+<p>Quick Overview/Dragora at a glance</p>
 
-      <p>Quick Overview/Dragora at a glance</p>
+<h3>Maintainer(s)</h3>
 
-      <h3>Maintainer(s)</h3>
-
-      <p>Dragora is currently being maintained by Matías Fonzo.  Please use the
-         mailing lists for contact.
-      </p>
+<p>Dragora is currently being maintained by Matías Fonzo.  Please use the
+mailing lists for contact.</p>
   

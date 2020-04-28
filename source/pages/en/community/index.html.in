@@ -1,28 +1,26 @@
 <!--PAGETITLE:Community-->
 
-      <h2>Community</h2>
+<h2>Community</h2>
 
-      <h3>Mailing lists</h3>
+<h3>Mailing lists</h3>
 
-      <p><em>Dragora</em> has the following mailing lists:</p>
+<p><em>Dragora</em> has the following mailing lists:</p>
 
-      <ul>
-        <li><a href="http://lists.nongnu.org/mailman/listinfo/dragora-users">dragora-users</a>
-          is used for general user help and to discuss most aspects of Dragora,
-          including development and enhancement requests, as well as bug
-          reports.
-        </li>
-      </ul>
+<ul>
+  <li><a href="http://lists.nongnu.org/mailman/listinfo/dragora-users">dragora-users</a>
+    is used for general user help and to discuss most aspects of Dragora,
+    including development and enhancement requests, as well as bug
+    reports.
+  </li>
+</ul>
 
-      <h3>IRC</h3>
+<h3>IRC</h3>
 
-      <p>Join us on #dragora of irc.gnu.org (Freenode). If you do not have an
-        IRC client, you can access via
-        <a href="http://kiwiirc.com/nextclient/irc.freenode.net?channels=#dragora">WebChat</a>.
-      </p>
+<p>Join us on #dragora of irc.gnu.org (Freenode). If you do not have an IRC
+client, you can access via <a href="http://kiwiirc.com/nextclient/irc.freenode.net?channels=#dragora">WebChat</a>.
+</p>
 
-      <h3>Social Network</h3>
+<h3>Social Network</h3>
 
-      <p>The official social group for Dragora can be found at
-        <a href="http://gnusocial.no/group/dragora">GNUSocial.no</a>.
-      </p>
+<p>The official social group for Dragora can be found at
+<a href="http://gnusocial.no/group/dragora">GNUSocial.no</a>.</p>

@@ -1,104 +1,96 @@
 <!--PAGETITLE:Mirrors-->
 
-      <h2>Dragora Mirrors</h2>
+<h2>Dragora Mirrors</h2>
 
-      <p>Dragora mirrors usually contain ISO images, binary packages and the
-        sources used to build them, as well as what is published by the project
-        (for example, cross compilers).
-      </p>
+<p>Dragora mirrors usually contain ISO images, binary packages and the sources
+used to build them, as well as what is published by the project (for example,
+cross compilers).</p>
 
-      <h2>Mirror list</h2>
+<h2>Mirror list</h2>
 
-      <h3>Global</h3>
+<h3>Global</h3>
 
-      <ul>
-        <li>Global
-          <ul>
-            <li><a href="http://sourceforge.net/projects/dragora/files">http://sourceforge.net/projects/dragora/files</a>
-              (ISO images only)
-            </li>
-          </ul>
-        </li>
-      </ul>
+<ul>
+  <li>Global
+    <ul>
+      <li><a href="http://sourceforge.net/projects/dragora/files">http://sourceforge.net/projects/dragora/files</a>
+        (ISO images only)
+      </li>
+    </ul>
+  </li>
+</ul>
 
-      <h3>North America</h3>
+<h3>North America</h3>
 
-      <ul>
-        <li>USA
-          <ul>
-            <li>
-              <a href="http://mirror.fsf.org/dragora">http://mirror.fsf.org/dragora</a>
-            </li>
-            <li>
-              <a href="http://rsync.dragora.org">http://rsync.dragora.org</a>
-            </li>
-            <li>rsync://rsync.dragora.org/</li>
-          </ul>
-        </li>
-      </ul>
+<ul>
+  <li>USA
+    <ul>
+      <li>
+        <a href="http://mirror.fsf.org/dragora">http://mirror.fsf.org/dragora</a>
+      </li>
+      <li>
+        <a href="http://rsync.dragora.org">http://rsync.dragora.org</a>
+      </li>
+      <li>rsync://rsync.dragora.org/</li>
+    </ul>
+  </li>
+</ul>
 
-      <h3>South America</h3>
+<h3>South America</h3>
 
-      <ul>
-        <li>Ecuador
-          <ul>
-            <li>
-              <a href="http://mirror.cedia.org.ec/dragora">http://mirror.cedia.org.ec/dragora</a>
-            </li>
-            <li>rsync://mirror.cedia.org.ec/dragora/</li>
-          </ul>
-        </li>
-      </ul>
+<ul>
+  <li>Ecuador
+    <ul>
+      <li>
+        <a href="http://mirror.cedia.org.ec/dragora">http://mirror.cedia.org.ec/dragora</a>
+      </li>
+      <li>rsync://mirror.cedia.org.ec/dragora/</li>
+    </ul>
+  </li>
+</ul>
 
-      <h3>Asia</h3>
+<h3>Asia</h3>
 
-      <ul>
-        <li>Singapore
-          <ul>
-            <li>
-              <a href="http://mirrors.standaloneinstaller.com/dragora/mirror/">http://mirrors.standaloneinstaller.com/dragora/mirror/</a>
-            </li>
-          </ul>
-        </li>
-      </ul>
+<ul>
+  <li>Singapore
+    <ul>
+      <li>
+        <a href="http://mirrors.standaloneinstaller.com/dragora/mirror/">http://mirrors.standaloneinstaller.com/dragora/mirror/</a>
+      </li>
+    </ul>
+  </li>
+</ul>
 
-      <h2>Mirror Setup</h2>
+<h2>Mirror Setup</h2>
 
-      <p>If there's no Dragora mirror near you, you're welcome to contribute
-        one. First, for users/downloaders: the address
-        <a href="http://rsync.dragora.org/">http://rsync.dragora.org/</a>
-        contain ISO images and distributed source code (in various compression
-        formats).
-      </p>
-      
-      <p>Mirroring the Dragora server requires approximately 7.6GB disk space
-        (as of April 2019). You can rsync directly from rsync.dragora.org:
-      </p>
+<p>If there's no Dragora mirror near you, you're welcome to contribute one.
+First, for users/downloaders: the address
+<a href="http://rsync.dragora.org/">http://rsync.dragora.org/</a> contain ISO
+images and distributed source code (in various compression formats).</p>
 
-      <p><code>rsync -rltpHS --delete-excluded rsync://rsync.dragora.org/
-        /your/dir/</code>
-      </p>
+<p>Mirroring the Dragora server requires approximately 7.6GB disk space (as of
+April 2019). You can rsync directly from rsync.dragora.org:</p>
 
-      <p>However, please consider mirroring from another site, again to reduce
-        load on the Dragora server. The listed sites provide access to all the
-        material on rsync.dragora.org. They update from us nightly (at least),
-        and you may access them via rsync with the same options as above.
-      </p>
-      
-      <p><em>Note:</em></p>
-      
-      <p>We keep a file called "timestamp" under the main tree after each
-        synchronization. This file can be used to verify, instead of
-        synchronizing all the content at once, you can check if this file has
-        been updated and then continue with full synchronization.
-      </p>
+<p><code>rsync -rltpHS --delete-excluded rsync://rsync.dragora.org/
+/your/dir/</code>
+</p>
 
-      <h2>No warranty</h2>
+<p>However, please consider mirroring from another site, again to reduce load
+on the Dragora server. The listed sites provide access to all the material on
+rsync.dragora.org. They update from us nightly (at least), and you may access
+them via rsync with the same options as above.</p>
 
-      <p>We distribute software in the hope that it will be useful, but without
-        any warranty. No author or distributor of this software accepts
-        responsibility to anyone for the consequences of using it or for whether
-        it serves any particular purpose or works at all, unless they say so
-        in writing. This is exactly the same warranty that proprietary software
-        companies offer: none.
-      </p>
+<p><em>Note:</em></p>
+
+<p>We keep a file called "timestamp" under the main tree after each
+synchronization. This file can be used to verify, instead of synchronizing all
+the content at once, you can check if this file has been updated and then
+continue with full synchronization.</p>
+
+<h2>No warranty</h2>
+
+<p>We distribute software in the hope that it will be useful, but without any
+warranty. No author or distributor of this software accepts responsibility to
+anyone for the consequences of using it or for whether it serves any particular
+purpose or works at all, unless they say so in writing. This is exactly the
+same warranty that proprietary software companies offer: none.</p>
