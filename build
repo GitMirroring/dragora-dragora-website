@@ -156,7 +156,7 @@ _mk_header() {
 _mk_footer() {
   ## Compile HTML page footer
 
-  printf '      <p class="back_top"><a href="#">%s</a></p>\n' "$lang_back_to_top"
+  printf '\n        <p class="back_top"><a href="#">%s</a></p>\n' "$lang_back_to_top"
   printf '      </div> <!-- close main -->\n' 
   printf '    </div> <!-- close torso -->\n'
   printf '    <hr class="footer_hr">\n'
