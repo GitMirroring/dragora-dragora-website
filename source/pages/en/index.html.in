@@ -12,11 +12,6 @@ The intended audience is people interested in learning more about the technical
 aspects of a friendly GNU/Linux distribution. Also people looking to use the
 purest ethical software for daily use.</p>
 
-<pre>This is a nice little code block, only that it doesn't contain
-any actual code. Or, does it? Let's see.
-$ echo "Code!" | cowsay
-There you go.</pre>
-
 <h2>Latest News</h2>
   
 <ul>
