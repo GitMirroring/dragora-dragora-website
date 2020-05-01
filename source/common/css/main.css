@@ -144,6 +144,13 @@
     }
 
 
+    /** Misc **/
+    
+    hr {
+      margin:.5em auto;
+      border: 1px inset;
+    }
+
   /*** Inline elements ***/
 
 
