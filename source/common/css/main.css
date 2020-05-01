@@ -124,6 +124,11 @@
       margin:1em 0;
       padding-left:2em;
     }
+    
+      /* Switch vertical margins off for nested lists. */
+      dl dl, ol ol, ul ul {
+        margin:0;      
+      }
 
 
     /** Tables **/
