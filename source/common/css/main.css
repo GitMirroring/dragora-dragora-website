@@ -346,6 +346,10 @@
           margin-left:0;
         }
 
+      .main code {
+        color:#005500;
+      }
+      
     /*
       .main a:link {}
       .main a:visited {}
