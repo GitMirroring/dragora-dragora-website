@@ -202,7 +202,8 @@
     /** Page wrapper **/ 
 
     .page_wrapper {
-      max-width:52.5em;
+/*      max-width:52.5em;*/
+      max-width:53.5em;
       min-width:31.5em;
 
     /*
@@ -210,9 +211,9 @@
      * .nav1_width = 10em
      * .main_margin-left = 10.5em 
      * At 52.5em total, this leaves 42em for .main, which, given all paddings
-     * and margins inside .main, leaves room for 72 characters per line in code
-     * blocks and slightly above 80 in normal text. (Ignoring 1px border of code
-     * blocks.)
+     * and margins inside .main, leaves room for 72 characters (plus 1em to fake
+     * padding-right) per line in code blocks and 80+ in normal text.
+     * (The 1px border of code blocks is ignored in this calculation.)
      */
 
       margin:0 auto;
@@ -346,6 +347,8 @@
                 
         font-family:monospace;
         font-size:.83em;
+
+        background-color:#ffffcc;
       }
 
       .main dl, .main ol, .main ul {
