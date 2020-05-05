@@ -62,7 +62,7 @@
     /*  display:none;*/
 
       padding:.5rem 0;
-      padding-left:1rem;
+      padding-left:1rem;  /* Why? */
       margin:0;
 
       text-align:center;
@@ -134,11 +134,17 @@
     /** Tables **/
 
     table {
+/*      width:100%;*/  /* Don't. Margins would be added to that. */
       margin:1em auto;
+      margin-left:2em;  /* Define in .main? */
       border:1px solid #999999;
       border-collapse:collapse;
     }
 
+      tbody tr:nth-child(odd) {
+        background-color:#ffffcc;
+      }
+      
       th, td {
         border:1px solid #999999;
         padding:.33em;
