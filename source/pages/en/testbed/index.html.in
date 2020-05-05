@@ -93,10 +93,17 @@ a good opportunity to showcase sub-headings as well.</p>
 <p>Tables are great, so let's look one:</p>
 
 <table>
-<tr><th>Element</th><th>Color code</th><th>Description</th></tr>
-<tr><td>main text</td><td>#000000</td><td>black</td></tr>
-<tr><td>headings</td><td>#005500</td><td>green</td></tr>
-<tr><td>links</td><td>#002288</td><td>blue</td></tr>
+  <thead>
+    <tr><th>Element</th><th>Color code</th><th>Description</th></tr>
+  </thead>
+  <tfoot>
+    <tr><th>Element</th><th>Color code</th><th>Description</th></tr>
+  </tfoot>
+  <tbody>
+    <tr><td>main text</td><td>#000000</td><td>black</td></tr>
+    <tr><td>headings</td><td>#005500</td><td>green</td></tr>
+    <tr><td>links</td><td>#002288</td><td>blue</td></tr>
+  </tbody>
 </table>
 
 <h3>Other things</h3>
