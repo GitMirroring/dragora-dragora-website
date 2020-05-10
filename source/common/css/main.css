@@ -208,7 +208,7 @@
 
     /*
      * Rationale:
-     * .nav1_width = 10em
+     * .site_nav_width = 10em
      * .main_margin-left = 10.5em 
      * At 52.5em total, this leaves 42em for .main, which, given all paddings
      * and margins inside .main, leaves room for 72 characters (plus 1em to fake
@@ -274,19 +274,19 @@
 
     /** Navigation menu **/
 
-    .nav1 {
+    .site_nav {
 /*      display:none;*/
       float:left;
       width:10em;
     }
 
-      .nav1 ul {
+      .site_nav ul {
         padding:0;
         margin:0;
         list-style-type:none;
       }
 
-        .nav1 ul li {
+        .site_nav ul li {
           margin:0;
           margin-bottom:.25rem;  /* approx. (* 3 (/ 3 12)) */
           border:1px solid #005500;
@@ -296,14 +296,14 @@
           background-color: #fafffa;
         }
 
-      .nav1 a {
+      .site_nav a {
         text-decoration:none;
 
 /*        color:#1d6d1d;*/  /* orig */
         color:#004400;
       }
 
-        .nav1 a:hover {
+        .site_nav a:hover {
           text-decoration:underline;
         }
 
@@ -312,7 +312,7 @@
 
     .main {
       margin:0;
-      margin-left:10.5em; /* nav1 width + .5em gap */
+      margin-left:10.5em; /* site_nav width + .5em gap */
       border:1px solid #005500;
       border-radius:.67rem;
       padding:2em;
