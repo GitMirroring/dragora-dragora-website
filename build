@@ -138,19 +138,6 @@ _mk_header() {
   printf '      </div>  <!-- close header_text -->\n'
   printf '    </div>  <!-- close header -->\n'
   printf '    <div class="torso">\n'
-  printf '      <div class="nav1" role="navigation">\n'
-  printf '        <ul>\n'
-  printf '          <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
-  printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
-  printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
-  printf '          <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
-  printf '          <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
-  printf '          <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
-  printf '          <li><a href="%sreport_bug/">%s</a></li>\n' "${backpath%../}" "$lang_report_bug"
-  printf '          <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
-  printf '        </ul>\n'
-  printf '      </div> <!-- close nav1 -->\n'
-  printf '      <div class="main" role="main">\n'
 }
 
 _mk_nav() {
@@ -158,10 +145,6 @@ _mk_nav() {
   
   current_page_dir="$1"
 
-  echo ""
-  echo "$current_page_dir"
-  echo ""
-  
   printf '      <div class="nav1" role="navigation">\n'
   printf '        <ul>\n'
   printf '          <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
@@ -434,8 +417,10 @@ do
     mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
     _mk_header > "$TMP_DIR"/header.html.in || _abort
+    _mk_nav "$pg_path_in" > "$TMP_DIR/nav.html.in" || _abort
     _mk_footer > "$TMP_DIR"/footer.html.in || _abort
-    cat "$TMP_DIR"/header.html.in "$pg" "$TMP_DIR"/footer.html.in \
+    cat "$TMP_DIR"/header.html.in "$TMP_DIR"/nav.html.in "$pg" \
+      "$TMP_DIR"/footer.html.in \
       > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
   done
 done
