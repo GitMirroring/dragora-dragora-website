@@ -144,13 +144,18 @@ _mk_nav() {
   ## Compile HTML navigation menu
   
   current_page_dir="$1"
+  # Define that differently: $pg_path_in with $lang_dir suffix removed.
+  # Rationale: E.g., the Mirrors page needs to be shown in the navigation menu
+  # not only when “Get Dragora” is the current page. It also needs to be there
+  # when “Mirrors” itself is the current page, i.e., whenever $pg_path_in with
+  # the $lang_dir prefix removed  _starts with_ “get”.
 
   printf '      <div class="site_nav" role="navigation">\n'
   printf '        <ul>\n'
   printf '          <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
   printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
   printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
-    if [ "${current_page_dir##*/}" = get ]
+    if [ "${current_page_dir##*/}" = get ]  # Change after redefinition above.
     then
       printf '            <ul>\n'
       printf '              <li><a href="%sget/mirrors/">Mirrors</a></li>\n'
