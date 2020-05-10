@@ -296,6 +296,14 @@
           background-color: #fafffa;
         }
 
+        .site_nav ul ul li {  /* Menu items leading to sub-pages. */
+          margin-left:1em;
+        }
+
+        .site_nav li.sel {
+          background-color:#badfad; /* Just prrof of concept. */
+        }
+      
       .site_nav a {
         text-decoration:none;
 
