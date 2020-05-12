@@ -147,7 +147,7 @@ _mk_nav() {
   printf '        <ul>\n'
   printf '          <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
   printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
-  printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
+  printf '          <li><a href="%sget/">%s</a>\n' "${backpath%../}" "$lang_get_dragora"
     if [ "$pg_branch" = get ]
     then
       printf '            <ul>\n'
