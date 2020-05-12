@@ -151,7 +151,7 @@ _mk_nav() {
     if [ "$pg_branch" = get ]
     then
       printf '            <ul>\n'
-      printf '              <li><a href="%sget/mirrors/">Mirrors</a></li>\n'
+      printf '              <li><a href="mirrors/">Mirrors</a></li>\n' "$pg_branch"
       printf '            </ul>\n'
     fi
   printf '          </li>\n'
