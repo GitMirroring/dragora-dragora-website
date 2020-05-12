@@ -143,19 +143,12 @@ _mk_header() {
 _mk_nav() {
   ## Compile HTML navigation menu
   
-  current_page_dir="$1"
-  # Define that differently: $pg_path_in with $lang_dir suffix removed.
-  # Rationale: E.g., the Mirrors page needs to be shown in the navigation menu
-  # not only when “Get Dragora” is the current page. It also needs to be there
-  # when “Mirrors” itself is the current page, i.e., whenever $pg_path_in with
-  # the $lang_dir prefix removed  _starts with_ “get”.
-
   printf '      <div class="site_nav" role="navigation">\n'
   printf '        <ul>\n'
   printf '          <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
   printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
   printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
-    if [ "${current_page_dir##*/}" = get ]  # Change after redefinition above.
+    if [ "$pg_branch" = get ]
     then
       printf '            <ul>\n'
       printf '              <li><a href="%sget/mirrors/">Mirrors</a></li>\n'
@@ -170,8 +163,6 @@ _mk_nav() {
   printf '        </ul>\n'
   printf '      </div> <!-- close site_nav -->\n'
   printf '      <div class="main" role="main">\n'
-  
-  unset current_page_dir
 }
 
 _mk_footer() {
@@ -384,6 +375,12 @@ do
 
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
+    pg_branch="$(printf '%s' "$pg_path_in" | \
+      sed -e "s,$PAGES_DIR/$lang,," -e 's,/,,' -e 's,/.*,,')"
+    # The language-specific index page is not in any branch (i.e., $pg_path_in
+    # has no trailing slash in this case). The 'sed' command above ensures that
+    # 'branch' will be empty for the index page but have a meaningful value
+    # otherwise.
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
