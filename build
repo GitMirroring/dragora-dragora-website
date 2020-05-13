@@ -145,20 +145,20 @@ _mk_nav() {
   
   printf '      <div class="site_nav" role="navigation">\n'
   printf '        <ul>\n'
-  printf '          <li><a href="%s%s/">%s</a></li>\n' "${backpath}" "$lang" "$lang_home"
-  printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath%../}" "$lang_news"
-  printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%../}" "$lang_get_dragora"
+  printf '          <li><a href="%s%s/">%s</a></li>\n' "${DIR_UP}${backpath}" "$lang" "$lang_home"
+  printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath}" "$lang_news"
+  printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%}" "$lang_get_dragora"
     if [ "$pg_branch" = get ]
     then
       printf '            <ul>\n'
-      printf '              <li><a href="%sget/mirrors/">Mirrors</a></li>\n' "${backpath%../}"
+      printf '              <li><a href="%sget/mirrors/">Mirrors</a></li>\n' "${backpath}"
       printf '            </ul>\n'
     fi
-  printf '          <li><a href="%sdoc/">%s</a></li>\n' "${backpath%../}" "$lang_documentation"
-  printf '          <li><a href="%scontribute/">%s</a></li>\n' "${backpath%../}" "$lang_contribute"
-  printf '          <li><a href="%scommunity/">%s</a></li>\n' "${backpath%../}" "$lang_community"
-  printf '          <li><a href="%sreport_bug/">%s</a></li>\n' "${backpath%../}" "$lang_report_bug"
-  printf '          <li><a href="%sdevel/">%s</a></li>\n' "${backpath%../}" "$lang_development"
+  printf '          <li><a href="%sdoc/">%s</a></li>\n' "${backpath}" "$lang_documentation"
+  printf '          <li><a href="%scontribute/">%s</a></li>\n' "${backpath}" "$lang_contribute"
+  printf '          <li><a href="%scommunity/">%s</a></li>\n' "${backpath}" "$lang_community"
+  printf '          <li><a href="%sreport_bug/">%s</a></li>\n' "${backpath}" "$lang_report_bug"
+  printf '          <li><a href="%sdevel/">%s</a></li>\n' "${backpath}" "$lang_development"
   printf '        </ul>\n'
   printf '      </div> <!-- close site_nav -->\n'
   printf '      <div class="main" role="main">\n'
@@ -335,6 +335,7 @@ _set_backpath() {
     backpath="${backpath}$DIR_UP"
     sublevel="$((sublevel-1))"
   done
+
 }
 
 
@@ -383,13 +384,13 @@ do
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
-    sublevel="$(printf '%s' "$pg_path_out"/ | sed 's/[^\/]//g' | wc -m)"
+    sublevel="$(printf '%s' "$pg_path_out" | sed 's/[^\/]//g' | wc -m)"
     _set_backpath
 
     # these should, maybe, be 'local' to _mk_header
-    css_path="${backpath}$STYLESHEET_PATH"
-    favicon_path="${backpath}$FAVICON_PATH"
-    logo_path="${backpath}$LOGO_PATH"
+    css_path="${DIR_UP}${backpath}${STYLESHEET_PATH}"
+    favicon_path="${DIR_UP}${backpath}${FAVICON_PATH}"
+    logo_path="${DIR_UP}${backpath}${LOGO_PATH}"
 
 
     # Determine header type
