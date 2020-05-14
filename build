@@ -153,13 +153,14 @@ _mk_nav() {
   printf '        <ul>\n'
   printf '          <li><a href="%s%s/">%s</a></li>\n' "${DIR_UP}${backpath}" "$lang"  "$(_get_page_title "${PAGES_DIR}/${lang}/index.html.in")"
   printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/news/index.html.in")"
-  printf '          <li><a href="%sget/">%s</a></li>\n' "${backpath%}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/index.html.in")"
+  printf '          <li><a href="%sget/">%s</a>\n' "${backpath%}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/index.html.in")"
     if [ "$pg_branch" = get ]
     then
       printf '            <ul>\n'
       printf '              <li><a href="%sget/mirrors/">%s</a></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/mirrors/index.html.in")"
       printf '            </ul>\n'
     fi
+  printf '          </li>\n'
   printf '          <li><a href="%sdoc/">%s</a></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/doc/index.html.in")"
   printf '          <li><a href="%scontribute/">%s</a></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/index.html.in")"
   printf '          <li><a href="%scommunity/">%s</a></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/community/index.html.in")"
