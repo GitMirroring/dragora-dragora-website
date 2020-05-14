@@ -102,6 +102,13 @@ _get_lang_dirs() {
     sed 's/^.*\///'
 }
 
+_get_page_title() {
+  ## Retrieve page title from input file
+
+  page_title="$(grep '^<!--PAGETITLE:.*-->$' "$pg" | cut -d ':' -f 2 | \
+    sed 's/-->$//')"
+}
+
 _get_regular_pages() {
   ## Find all HTML pages in "$PAGES_DIR"/"$lang", except those that belong to
   ## the Dragora Handbook
@@ -402,11 +409,7 @@ do
       header_type=regular
     fi
 
-
-    # Determine page_title
-    
-    page_title="$(grep '^<!--PAGETITLE:.*-->$' "$pg" | cut -d ':' -f 2 | \
-      sed 's/-->$//')"
+    _get_page_title  
     
     title="$SITE_TITLE $SEPARATOR $page_title"
 
