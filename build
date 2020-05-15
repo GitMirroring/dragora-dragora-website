@@ -151,7 +151,7 @@ _mk_nav() {
   
   printf '      <div class="site_nav" role="navigation">\n'
   printf '        <ul>\n'
-  printf '          <li><a href="%s%s/">%s</a></li>\n' "${DIR_UP}${backpath}" "$lang"  "$(_get_page_title "${PAGES_DIR}/${lang}/index.html.in")"
+  printf '          <li><a href="%s/">%s</a></li>\n' "${DIR_UP}${backpath}${lang}"  "$(_get_page_title "${PAGES_DIR}/${lang}/index.html.in")"
   printf '          <li><a href="%snews/">%s</a></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/news/index.html.in")"
   printf '          <li><a href="%sget/">%s</a>\n' "${backpath%}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/index.html.in")"
     if [ "$pg_branch" = get ]
