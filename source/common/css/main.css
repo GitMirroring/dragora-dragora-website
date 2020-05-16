@@ -289,18 +289,30 @@
         .site_nav ul li {
           margin:0;
           margin-bottom:.25rem;  /* approx. (* 3 (/ 3 12)) */
-          border:1px solid #005500;
-          border-radius:.33rem;
-          padding:.17em .5em;
-
-          background-color: #fafffa;
         }
 
-        .site_nav ul ul li {  /* Menu items leading to sub-pages. */
-          margin-left:1em;
-        }
+          .site_nav ul li .site_nav_item {
+            border:1px solid #005500;
+            border-radius:.33rem;
+            padding:.17em .5em;
 
-        .site_nav li.sel {
+            background-color: #fafffa;
+          }
+          /* Rationale for the above: To achieve the wanted styling, there needs
+             to be another block-level element inside the li. Applying the style
+             to the li directly would lead to sub-items appearing encapsulated
+             by their parents, i.e., exactly as they are in the markup.*/
+
+          .site_nav ul ul {
+            margin-top:.25em;
+          }
+
+            .site_nav ul ul li {  /* Menu items leading to sub-pages. */
+            margin-left:1em;
+            font-weight:normal;
+          }
+
+        .site_nav li.sel {  /* Needs to apply to the div inside the li! */
           background-color:#badfad; /* Just prrof of concept. */
         }
       
