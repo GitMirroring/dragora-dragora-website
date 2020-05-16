@@ -50,8 +50,9 @@
       font-size:16px;
 
       background-color:#dfd;
-      color:#004400; /* seemingly better */
-    /*  color:#005500;*/ /* orig */
+/*      background-color:#dfffdd;*/
+      background-color:#dfffdc;  /* possibly maybe a tiny bit better */
+
       color:#000000;
     }
 
