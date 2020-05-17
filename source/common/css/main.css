@@ -204,7 +204,18 @@
 /*      min-height:13em;*/
       padding:1rem 0;
 /*      background-color:#666666;*/
-      background-color:#444444;
+/*      background-color:#444444;*/
+/*      background-color:#660000;*/ /* a bit to brownish and dark */
+      background-color:#660033;       /* great, only a little intense */
+      background-color:#661438;
+      background-color:#73163f;
+      background-color:#731d43;
+/*      background-color:#80204a;*/
+/*      background-color:#663333;*/  /* saturation a bit low, but quite good */
+/*      background-color:#993333;*/ /* good, but too redish */
+background-color:#777777;    
+background-color:#6f666d;
+
     }
 
       .header img {  /* the logo */
@@ -215,8 +226,14 @@
         height:5rem;  /* Why does 100% not work? */
         margin-left:1.67rem;
         margin-left:3rem;
+        margin-top:-.5rem;  /* dirty little hack for now */
 
 /*        border:1px solid lime;*/
+        border-radius:50%;
+        
+        padding:.33rem;
+        
+        background-color:#ddffdc;
       }
 
       .header_text {
