@@ -201,20 +201,14 @@
     /** Header **/
 
     .header {
-      min-height:6rem;
-      padding:.5rem 0;
+      padding:.67rem 0;
 /*      background-color:#666666;*/
-/*      background-color:#444444;*/
-/*      background-color:#660000;*/ /* a bit to brownish and dark */
-      background-color:#660033;       /* great, only a little intense */
-      background-color:#661438;
-      background-color:#73163f;
-      background-color:#731d43;
+/*      background-color:#660033;*/  /* great, only a little intense */
+/*      background-color:#661438;*/
+/*      background-color:#73163f;*/
+/*      background-color:#731d43;*/
 /*      background-color:#80204a;*/
-/*      background-color:#663333;*/  /* saturation a bit low, but quite good */
-/*      background-color:#993333;*/ /* good, but too redish */
-background-color:#777777;    
-background-color:#6f666d;
+      background-color:#6f666d;
     }
 
       .header img {  /* the logo */
@@ -222,8 +216,9 @@ background-color:#6f666d;
         float:left;
         
         width:5rem;
-        height:5rem;  /* Why does 100% not work? */
+        height:5rem;
 
+        margin-top:.5rem;
         margin-left:3.5rem;
         padding:.33rem;
         border:1px solid #005500;
@@ -233,11 +228,15 @@ background-color:#6f666d;
       }
 
       .header_text {
+        max-width:43rem;
+/*        display:none;*/
+        min-width:21rem;  /* verify this is the correct value */
         margin-left:13.5rem; /* to align with text in main */
-/*        border:1px solid lime;*/
       }
 
       .tagline {
+        margin:0;
+
         font-size:1.17em;
 /*        font-style:italic;*/
 
@@ -265,6 +264,7 @@ background-color:#6f666d;
       margin:0 auto;
       margin-left:1em;
       margin-top:1.33rem;  /* Debatable, but close. */
+      margin-top:2rem;  /* Debatable, but close. */
     }
 
 
