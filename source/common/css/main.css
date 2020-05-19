@@ -210,7 +210,7 @@
 /*      background-color:#80204a;*/
       background-color:#6f666d;
       background-color:#717171;
-      
+      background-color:#6f6f6f;
     }
 
       .header img {  /* the logo */
@@ -225,7 +225,7 @@
         margin-left:2.5rem;
         padding:.33rem;
 /*        border:1px solid #005500;*/
-        border:1px solid #717171;
+        border:1px solid #6f6f6f;
         border-radius:50%;
 /*        border-radius:.33rem;*/
         
