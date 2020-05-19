@@ -217,15 +217,17 @@
 /*        display:none;*/
         float:left;
         
-        width:5rem;
-        height:5rem;
+        width:6.67rem;
+        height:6.67rem;
 
         margin-top:.5rem;
-        margin-left:3.5rem;
+        margin-left:3rem;
+        margin-left:2.5rem;
         padding:.33rem;
 /*        border:1px solid #005500;*/
         border:1px solid #717171;
         border-radius:50%;
+/*        border-radius:.33rem;*/
         
         background-color:#ddffdc;
       }
@@ -266,8 +268,9 @@
 
       margin:0 auto;
       margin-left:1em;
-      margin-top:1.33rem;  /* Debatable, but close. */
-      margin-top:2rem;  /* Debatable, but close. */
+      margin-top:1.33rem;
+      margin-top:4rem;  /* Logo has same margin at top and bottom */
+      margin-top:3.5rem;
     }
 
 
