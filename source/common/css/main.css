@@ -60,19 +60,19 @@
     /** Headings **/
 
     h1 {
-    /*  display:none;*/
+/*      display:none;*/
 
-      margin:0;
-/*      padding:.5rem 0;*/
-/*      padding-left:1rem;*/  /* Why? */
+/*      border:1px solid black;*/
+      padding:.67rem 0 .33rem 0;  /* not using margin since element is part of a
+                                     floated element */
+/*      font-size:2.33rem;*/
+      font-size:2.5rem;
+      font-style:italic;
 
-      font-size:2.33rem;
-
-      color:#f5f5f5;  /* whitesmoke */
-      color:#fafffa;
-
-/*      background-image:url(../img/header2.png);*/
-/*      background-size:auto;*/
+/*      color:#f5f5f5;*/  /* whitesmoke */
+/*      color:#fafffa;*/
+/*      color:#660066;*/  /* a dark purple */
+      color:#005500;
     }
 
     h2 {
@@ -201,46 +201,55 @@
     /** Header **/
 
     .header {
-      padding:.67rem 0;
+/*      min-height:8rem;*/
+/*      padding:.67rem 0;*/
 /*      background-color:#666666;*/
 /*      background-color:#660033;*/  /* great, only a little intense */
 /*      background-color:#661438;*/
 /*      background-color:#73163f;*/
 /*      background-color:#731d43;*/
 /*      background-color:#80204a;*/
-      background-color:#6f666d;
+/*      background-color:#6f666d;*/
+/*      background-color:#727272;*/
+background-color:#bdb;
+background-color:#bdb;
     }
 
       .header img {  /* the logo */
 /*        display:none;*/
         float:left;
         
-        width:5rem;
-        height:5rem;
+        width:8rem;
+        height:8rem;
 
-        margin-top:.5rem;
-        margin-left:3.5rem;
-        padding:.33rem;
-        border:1px solid #005500;
-        border-radius:50%;
+        margin-top:.67rem;
+        margin-left:2rem;
+/*        padding:.33rem;*/
+/*        border:1px solid #005500;*/
+/*        border-radius:50%;*/
         
-        background-color:#ddffdc;
+/*        background-color:#ddffdc;*/
       }
 
       .header_text {
-        max-width:43rem;
+        max-width:39rem;
 /*        display:none;*/
         min-width:21rem;  /* verify this is the correct value */
-        margin-left:13.5rem; /* to align with text in main */
+        margin-left:11.5rem; /* to align with text in .main */
+        padding-left:2rem;
+        padding-right:2rem;
+/*        border:1px solid red;*/
       }
 
       .tagline {
         margin:0;
+/*        padding-bottom:.67rem;*/
+        padding-bottom:.83rem;
 
         font-size:1.17em;
 /*        font-style:italic;*/
 
-        color:#fafffa;
+        color:#333333;
       }
 
 
@@ -263,8 +272,7 @@
 
       margin:0 auto;
       margin-left:1em;
-      margin-top:1.33rem;  /* Debatable, but close. */
-      margin-top:2rem;  /* Debatable, but close. */
+      margin-top:3rem;;
     }
 
 
