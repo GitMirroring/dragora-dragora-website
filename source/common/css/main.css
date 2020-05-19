@@ -205,12 +205,9 @@
 /*      background-color:#666666;*/
 /*      background-color:#660033;*/  /* great, only a little intense */
 /*      background-color:#661438;*/
-/*      background-color:#73163f;*/
-/*      background-color:#731d43;*/
-/*      background-color:#80204a;*/
       background-color:#6f666d;
-      background-color:#717171;
       background-color:#6f6f6f;
+      background-color:#6f6b6d;
     }
 
       .header img {  /* the logo */
@@ -225,7 +222,7 @@
         margin-left:2.5rem;
         padding:.33rem;
 /*        border:1px solid #005500;*/
-        border:1px solid #6f6f6f;
+        border:1px solid #6f6b6d;
         border-radius:50%;
 /*        border-radius:.33rem;*/
         
