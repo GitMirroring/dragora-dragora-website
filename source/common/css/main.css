@@ -233,6 +233,8 @@
     /** Page wrapper **/ 
 
     .page_wrapper {
+      clear:left;
+
 /*      max-width:52.5em;*/
       max-width:53.5em;
       min-width:31.5em;
@@ -251,14 +253,6 @@
       margin-left:1em;
       margin-top:1.33rem;  /* Debatable, but close. */
       margin-top:2rem;  /* Debatable, but close. */
-    }
-
-
-    /** Torso **/
-
-    .torso {
-/*      display:none;*/
-      clear:left;
     }
 
 
