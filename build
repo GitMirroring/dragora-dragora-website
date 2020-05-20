@@ -183,7 +183,8 @@ _mk_footer() {
   ## Compile HTML page footer
 
   printf '\n        <p class="back_top"><a href="#">%s</a></p>\n' "$lang_back_to_top"
-  printf '      </div> <!-- close main -->\n' 
+  printf '      </div> <!-- close main -->\n'
+  printf '  </div> <!-- close page_wrapper -->\n'
   printf '    <hr class="footer_hr">\n'
   printf '    <div class="footer" role="contentinfo">\n'
   printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
@@ -194,7 +195,6 @@ _mk_footer() {
   printf '        License</a>.\n'
   printf '      </p>\n'
   printf '    </div> <!-- close footer -->\n'
-  printf '  </div> <!-- close page_wrapper -->\n'
   printf '</body>\n</html>\n'
 }
 
