@@ -244,7 +244,7 @@
      * Rationale:
      * .site_nav_width = 10em
      * .main_margin-left = 10.5em 
-     * At 52.5em total, this leaves 42em for .main, which, given all paddings
+     * At 53.5em total, this leaves 42em for .main, which, given all paddings
      * and margins inside .main, leaves room for 72 characters (plus 1em to fake
      * padding-right) per line in code blocks and 80+ in normal text.
      * (The 1px border of code blocks is ignored in this calculation.)
