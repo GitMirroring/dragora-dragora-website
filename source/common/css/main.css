@@ -236,8 +236,8 @@
       clear:left;
 
 /*      max-width:52.5em;*/
-      max-width:53.5em;
-      min-width:31.5em;
+      max-width:53.5em;  /* .main stripped (-14.5): 39 */
+      min-width:31.5em;  /* .main stripped (-14.5): 17 */
 
     /*
      * Rationale:
@@ -396,8 +396,8 @@
     .footer {
       clear:both;
 
-      max-width:50rem;
-      min-width:25rem;
+      max-width:39rem;
+      min-width:17rem; /* Verify this is correct. */
 
 /*      margin-top:1.5rem;*/
       /* 
@@ -406,8 +406,8 @@
         instead of that of .nav since .nav is a floated element.
       */
       margin-bottom:1.5rem;
-      margin-left:10.5rem; /* nav + .5em gap */
-      padding:0 1rem;
+      margin-left:11.5rem; /* 1rem + nav + .5rem gap */
+      padding:0 2rem;
       padding-top:1.5rem;  /* instead of margin-top */
 
       text-align:center;
@@ -424,7 +424,7 @@
 
 /**** DEBUG ****/
 
-/*
+
   .page_wrapper {
     border:2px dashed black;
   }
@@ -468,4 +468,4 @@
   .footer {
     background-color:darkseagreen;
   }
-*/
+
