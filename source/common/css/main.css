@@ -194,12 +194,7 @@
 
     .header {
       padding:.67rem 0;
-/*      min-height:5.5rem;*/
-/*      background-color:#666666;*/
-/*      background-color:#660033;*/  /* great, only a little intense */
-/*      background-color:#661438;*/
       background-color:#6f666d;
-      background-color:#6f6f6f;
       background-color:#6f6b6d;
     }
 
@@ -211,10 +206,8 @@
         height:5rem;
 
         margin-top:.5rem;
-        margin-left:3.5rem;
         margin-left:3.17rem;
         padding:.33rem;
-/*        border:1px solid #005500;*/
         border:1px solid #6f6b6d;
         border-radius:50%;
         
@@ -222,18 +215,17 @@
       }
 
       .header_text {
-        max-width:43rem;
 /*        display:none;*/
+
+        max-width:43rem;
         min-width:21rem;  /* verify this is the correct value */
+
         margin-left:13.5rem; /* to align with text in main */
       }
 
       .tagline {
         margin:0;
-
         font-size:1.17em;
-/*        font-style:italic;*/
-
         color:#fafffa;
       }
 
