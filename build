@@ -43,8 +43,7 @@ STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
 IMG_DIR=img
 FAVICON=dragora.ico
 FAVICON_PATH="$IMG_DIR/$FAVICON"
-#LOGO=dragora_logo.png
-LOGO=dragora_logo-211x211.png
+LOGO=dragora_logo.png
 LOGO_PATH="$IMG_DIR/$LOGO"
 
 ## Output directory
