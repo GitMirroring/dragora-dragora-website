@@ -399,19 +399,17 @@
       max-width:39rem;
       min-width:17rem; /* Verify this is correct. */
 
-/*      margin-top:1.5rem;*/
+      margin-bottom:1.5rem;
+      margin-left:11.5rem; /* 1rem + nav + .5rem gap */
+      padding:0 2rem;
+      padding-top:1.5rem;  /* instead of margin-top */
       /* 
         Can't rely on margin-top here because if .main has a smaller height than
         .nav, the height of .torso will be reduced to the height of .main
         instead of that of .nav since .nav is a floated element.
       */
-      margin-bottom:1.5rem;
-      margin-left:11.5rem; /* 1rem + nav + .5rem gap */
-      padding:0 2rem;
-      padding-top:1.5rem;  /* instead of margin-top */
 
       text-align:center;
-/*      font-size:80%;*/
       font-size:.83rem;
 
       color:#005500;
