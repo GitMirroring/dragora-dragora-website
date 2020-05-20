@@ -217,10 +217,11 @@
       .header_text {
 /*        display:none;*/
 
-        max-width:43rem;
-        min-width:21rem;  /* verify this is the correct value */
+        max-width:39rem;
+        min-width:17rem;  /* Verify this is the correct value. */
 
         margin-left:13.5rem; /* to align with text in main */
+        padding-right:2rem;
       }
 
       .tagline {
