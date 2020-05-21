@@ -64,10 +64,8 @@ backpath=
 css_path=
 err_msg=
 favicon_path=
-header_type=
 lang=
 logo_path=
-subheader_class=   # make "local" to _mk_header?
 mod_date=
 page_title=
 pg=
@@ -118,15 +116,6 @@ _get_regular_pages() {
 
 _mk_header() {
   ## Compile HTML page header
-
-  case "$header_type" in
-    frontpage)
-      subheader_class='subheader_frontpage'
-    ;;
-    regular)
-      subheader_class='subheader_regular'
-    ;;
-  esac
 
   printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
   printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
@@ -406,16 +395,8 @@ do
     favicon_path="${DIR_UP}${backpath}${FAVICON_PATH}"
     logo_path="${DIR_UP}${backpath}${LOGO_PATH}"
 
-
-    # Determine header type
+    # Determine page title
       
-    if [ "$pg" = "$PAGES_DIR"/"$lang"/index.html.in ]
-    then
-      header_type=frontpage
-    else
-      header_type=regular
-    fi
-
     page_title="$(_get_page_title "$pg")"
     
     title="$SITE_TITLE $SEPARATOR $page_title"
