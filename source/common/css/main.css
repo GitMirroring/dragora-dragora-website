@@ -102,19 +102,19 @@
     /** Paragraphs (incl. quote blocks) **/
 
     p {
-      margin:1em 0;
+      margin:1rem 0;
     }
 
     blockquote {
-      margin:1em 2em;
+      margin:1rem 2rem;
     }
 
 
     /** Lists **/
 
     dl, ol, ul {
-      margin:1em 0;
-      padding-left:2em;
+      margin:1rem 0;
+      padding-left:2rem;
     }
     
       /* Switch vertical margins off for nested lists. */
@@ -127,8 +127,8 @@
 
     table {
 /*      width:100%;*/  /* Don't. Margins would be added to that. */
-      margin:1em auto;
-      margin-left:2em;  /* Define in .main? */
+      margin:1rem auto;
+      margin-left:2rem;  /* Define in .main? */
       border:1px solid #999999;
       border-collapse:collapse;
     }
@@ -139,7 +139,7 @@
       
       th, td {
         border:1px solid #999999;
-        padding:.33em;
+        padding:.33rem;
       }
 
       th {
@@ -150,7 +150,7 @@
     /** Misc **/
     
     hr {
-      margin:.5em auto;
+      margin:.5rem auto;
       border: 1px inset;
     }
 
@@ -160,7 +160,7 @@
     /** Code **/
 
     code {
-      padding:0 .25em;
+      padding:0 .25rem;
 
       font-family:monospace;
       font-weight:bold;
@@ -226,7 +226,7 @@
 
       .tagline {
         margin:0;
-        font-size:1.17em;
+        font-size:1.17rem;
         color:#fafffa;
       }
 
@@ -237,21 +237,21 @@
       clear:left;
 
 /*      max-width:52.5em;*/
-      max-width:53.5em;  /* .main stripped (-14.5): 39 */
-      min-width:31.5em;  /* .main stripped (-14.5): 17 */
+      max-width:53.5rem;  /* .main stripped (-14.5): 39 */
+      min-width:31.5rem;  /* .main stripped (-14.5): 17 */
 
     /*
      * Rationale:
-     * .site_nav_width = 10em
-     * .main_margin-left = 10.5em 
-     * At 53.5em total, this leaves 42em for .main, which, given all paddings
-     * and margins inside .main, leaves room for 72 characters (plus 1em to fake
-     * padding-right) per line in code blocks and 80+ in normal text.
-     * (The 1px border of code blocks is ignored in this calculation.)
+     * .site_nav_width = 10rem
+     * .main_margin-left = 10.5rem 
+     * At 53.5rem total, this leaves 42rem(?) for .main, which, given all
+     * paddings and margins inside .main, leaves room for 72 characters (plus
+     * 1em to fake padding-right) per line in code blocks and 80+ in normal
+     * text. (The 1px border of code blocks is ignored in this calculation.)
      */
 
       margin:0 auto;
-      margin-left:1em;
+      margin-left:1rem;
       margin-top:1.33rem;  /* Debatable, but close. */
       margin-top:2rem;  /* Debatable, but close. */
     }
@@ -262,7 +262,7 @@
     .site_nav {
 /*      display:none;*/
       float:left;
-      width:10em;
+      width:10rem;
     }
 
       .site_nav ul {
@@ -279,7 +279,7 @@
           .site_nav ul li .site_nav_item {
             border:1px solid #005500;
             border-radius:.33rem;
-            padding:.17em .5em;
+            padding:.17rem .5rem;
 
             background-color: #fafffa;
           }
@@ -289,11 +289,11 @@
              by their parents, i.e., exactly as they are in the markup.*/
 
           .site_nav ul ul {
-            margin-top:.25em;
+            margin-top:.25rem;
           }
 
             .site_nav ul ul li {  /* Menu items leading to sub-pages. */
-            margin-left:1em;
+            margin-left:1rem;
             font-weight:normal;
           }
 
@@ -317,47 +317,47 @@
 
     .main {
       margin:0;
-      margin-left:10.5em; /* site_nav width + .5em gap */
+      margin-left:10.5rem; /* site_nav width + .5rem gap */
       border:1px solid #005500;
       border-radius:.67rem;
-      padding:2em;
+      padding:2rem;
 
       background-color: #fafffa;
     }
 
       .main p {
-        margin-left:1em;
+        margin-left:1rem;
       }
       
         .main p.back_top { 
           margin:0;
           text-align:right;
-          font-size:.83em;
+          font-size:.83rem;
         }
         /* A class name of ".back_to_top" will lead to the element being omitted
          when the page is rendered. Investigate. */
 
       .main blockquote {
-        margin-left:3em;
+        margin-left:3rem;
       }
 
       .main pre {  /* Pre-formatted text, e.g., code blocks. */
-        margin:1.5em 0;
-        margin-left:1em;
+        margin:1.5rem 0; /* Make m-top smaller? see with 1.5em as reference */
+        margin-left:1rem;
         border:1px solid #999999;
-        border-radius:.33em;
+        border-radius:.33rem;
         padding:1em;
 
         overflow:auto;
                 
         font-family:monospace;
-        font-size:.83em;
+        font-size:.83rem;
 
         background-color:#ffffcc;
       }
 
       .main dl, .main ol, .main ul {
-        margin-left:1em;
+        margin-left:1rem;
       }
       
         /* Switch that margin off or nested lists. */
