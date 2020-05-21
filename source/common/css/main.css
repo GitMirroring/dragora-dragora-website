@@ -305,7 +305,7 @@
         color:#004400;
       }
 
-        .site_nav a:hover {
+        .site_nav a:hover, .site_nav a:focus {
           text-decoration:underline;
         }
 
