@@ -299,7 +299,7 @@
             background-color:#badfad; /* Just proof of concept. */
           }
       
-      .site_nav a {
+      .site_nav a:link {
         text-decoration:none;
 /*        color:#1d6d1d;*/  /* orig */
         color:#004400;
