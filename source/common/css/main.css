@@ -194,7 +194,7 @@
 
     .header {
       padding:.67rem 0;
-      background-color:#6f666d;
+/*      background-color:#6f666d;*/
       background-color:#6f6b6d;
     }
 
@@ -236,7 +236,6 @@
     .torso {
       clear:left;
 
-/*      max-width:52.5em;*/
       max-width:53.5rem;  /* .main stripped (-14.5): 39 */
       min-width:31.5rem;  /* .main stripped (-14.5): 17 */
 
@@ -252,8 +251,7 @@
 
       margin:0 auto;
       margin-left:1rem;
-      margin-top:1.33rem;  /* Debatable, but close. */
-      margin-top:2rem;  /* Debatable, but close. */
+      margin-top:2rem;
     }
 
 
@@ -293,17 +291,16 @@
           }
 
             .site_nav ul ul li {  /* Menu items leading to sub-pages. */
-            margin-left:1rem;
-            font-weight:normal;
-          }
+              margin-left:1rem;
+              font-weight:normal;
+            }
 
-        .site_nav li.sel {  /* Needs to apply to the div inside the li! */
-          background-color:#badfad; /* Just prrof of concept. */
-        }
+          .site_nav li.sel {  /* Needs to apply to the div inside the li! */
+            background-color:#badfad; /* Just prrof of concept. */
+          }
       
       .site_nav a {
         text-decoration:none;
-
 /*        color:#1d6d1d;*/  /* orig */
         color:#004400;
       }
