@@ -68,10 +68,10 @@
     }
 
     h2 {
-      font-size:1.67rem;
-
       margin-top:1.5rem;   
       margin-bottom:1.33rem;
+
+      font-size:1.67rem;
 
       color:#005500;
     }
@@ -81,19 +81,19 @@
       }
       
     h3 {
-      font-size:1.5rem;
-
       margin-top:1.33rem;
       margin-bottom:1.17rem;
+
+      font-size:1.5rem;
 
       color:#005500;
     }
 
     h4 {
-      font-size:1.17rem;
-
       margin-top:1.17rem;
       margin-bottom:1rem;
+
+      font-size:1.17rem;
 
       color:#005500;
     }
