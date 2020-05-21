@@ -171,7 +171,7 @@
 
     a:link {
       color:#002288;
-    /*  color:#002299;*/
+/*      color:#002299;*/
     }
 
     a:visited {
@@ -299,7 +299,7 @@
             background-color:#badfad; /* Just proof of concept. */
           }
       
-      .site_nav a:link {
+      .site_nav a:link, .site_nav a:visited {
         text-decoration:none;
 /*        color:#1d6d1d;*/  /* orig */
         color:#004400;
