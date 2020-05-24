@@ -117,6 +117,10 @@
       padding-left:2rem;
     }
     
+      dl dd {
+        margin-left:1rem;
+      }
+      
       /* Switch vertical margins off for nested lists. */
       dl dl, ol ol, ul ul {
         margin:0;      
@@ -357,9 +361,10 @@
         margin-left:1rem;
       }
       
-        /* Switch that margin off or nested lists. */
+        /* Switch margin-left off and adjust left padding for nested lists. */
         .main dl dl, .main ol ol, .main ul ul {
           margin-left:0;
+          padding-left:1rem;
         }
 
       .main code {
