@@ -117,7 +117,8 @@ _get_regular_pages() {
 _mk_header() {
   ## Compile HTML page header
 
-  printf '<!DOCTYPE html>\n<html lang="%s">\n<head>\n' "$lang"
+  printf '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"\n  "http://www.w3.org/TR/html4/strict.dtd">\n'
+  printf '<html lang="%s">\n<head>\n' "$lang"
   printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
   printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
   printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"

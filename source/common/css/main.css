@@ -335,7 +335,7 @@
          when the page is rendered. Investigate. */
 
       .main blockquote {
-        margin-left:3rem;
+        margin-left:2rem;  /* p adds 1rem to that */ 
       }
 
       .main pre {  /* Pre-formatted text, e.g., code blocks. */
