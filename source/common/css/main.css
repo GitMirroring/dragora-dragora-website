@@ -276,10 +276,11 @@
         .site_nav ul li {
           margin:0;
           margin-bottom:.25rem;  /* approx. (* 3 (/ 3 12)) */
+          font-weight:bold;
         }
 
           .site_nav ul li .site_nav_item {
-            border:1px solid #005500;
+            border:1px solid #005500;  /* #885500 */
             border-radius:.33rem;
             padding:.17rem .5rem;
 
@@ -288,25 +289,26 @@
           /* Rationale for the above: To achieve the wanted styling, there needs
              to be another block-level element inside the li. Applying the style
              to the li directly would lead to sub-items appearing encapsulated
-             by their parents, i.e., exactly as they are in the markup.*/
+             by their parents, i.e., exactly as they are in the markup. */
 
-          .site_nav ul ul {
-            margin-top:.25rem;
-          }
-
-            .site_nav ul ul li {  /* Menu items leading to sub-pages. */
-              margin-left:1rem;
-              font-weight:normal;
-            }
-
-          .site_nav li.sel {  /* Needs to apply to the div inside the li! */
+          .site_nav ul li .site_nav_item .selected {
             background-color:#badfad; /* Just proof of concept. */
           }
+
+        .site_nav ul ul {
+          margin-top:.25rem;
+        }
+
+          .site_nav ul ul li {  /* Menu items leading to sub-pages. */
+            margin-left:1rem;
+          }
+
       
       .site_nav a:link, .site_nav a:visited {
         text-decoration:none;
 /*        color:#1d6d1d;*/  /* orig */
         color:#004400;
+        color:#005500;
       }
 
       .site_nav a:hover, .site_nav a:focus {
