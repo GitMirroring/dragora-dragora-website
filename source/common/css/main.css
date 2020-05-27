@@ -221,7 +221,7 @@
       .header_text {
 /*        display:none;*/
 
-        max-width:39rem;
+/*        max-width:39rem;*/
         min-width:17rem;  /* Verify this is the correct value. */
 
         margin-left:13.5rem; /* to align with text in main */
