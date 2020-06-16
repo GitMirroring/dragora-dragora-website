@@ -99,11 +99,14 @@
     }
 
 
-    /** Paragraphs (incl. quote blocks) **/
+    /** Paragraphs **/
 
     p {
       margin:1rem 0;
     }
+
+
+    /** Quote blocks **/
 
     blockquote {
       margin:1rem 2rem;
