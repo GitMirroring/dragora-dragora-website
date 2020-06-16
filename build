@@ -24,7 +24,7 @@
 #### "CONSTANTS" ####
 
 PROGNAME=build
-TOOLBOX='cat cmp cut find grep head mkdir sed sort stat rm rsync wc'
+TOOLBOX='cat cmp cut find grep mkdir sed sort stat rm rsync wc'
 
 ## Source directories and files
 SOURCE_DIR=source
