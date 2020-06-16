@@ -106,6 +106,26 @@ a good opportunity to showcase sub-headings as well.</p>
   </tbody>
 </table>
 
+<p>We can also have tables with alternating rows, which makes sense when there
+are four or more rows in the table body:</p>
+
+<table class="alt_rows">
+  <thead>
+    <tr><th>Element</th><th>Color code</th><th>Description</th></tr>
+  </thead>
+  <tfoot>
+    <tr><th>Element</th><th>Color code</th><th>Description</th></tr>
+  </tfoot>
+  <tbody>
+    <tr><td>main text</td><td>#000000</td><td>black</td></tr>
+    <tr><td>headings</td><td>#005500</td><td>green</td></tr>
+    <tr><td>links</td><td>#002288</td><td>blue</td></tr>
+    <tr><td>visited links</td><td>#666666</td><td>grey</td></tr>
+    <tr><td>body background</td><td>#dfffdc</td><td>a pale green</td></tr>
+  </tbody>
+</table>
+
+
 <h3>Other things</h3>
 
 <p>Somestimes, you might feel the need to draw a line. That's what horizontal
