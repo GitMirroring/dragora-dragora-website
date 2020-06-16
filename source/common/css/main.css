@@ -137,7 +137,7 @@
       border-collapse:collapse;
     }
 
-      tbody tr:nth-child(odd) {
+      table.alt_rows tbody tr:nth-child(even) {
         background-color:#ffffcc;
       }
       
