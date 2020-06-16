@@ -330,14 +330,12 @@ _probe_toolbox() {
   do
     case "$cmd" in
       find)
-        is_gnu="$(find --version | head -n1 | \
-          sed 's/.*\(GNU findutils\).*/\1/')"
-        [ -n "$is_gnu" ] || { err_msg="GNU version of '$cmd' required"; break; }
+        find --version | sed 1q | grep -q '.*\(GNU findutils\).*' || \
+          { err_msg="GNU version of '$cmd' required"; break; }
       ;;
       stat)
-        is_gnu="$(stat --version | head -n1 | \
-          sed 's/.*\(GNU coreutils\).*/\1/')"
-        [ -n "$is_gnu" ] || { err_msg="GNU version of '$cmd' required"; break; }
+        stat --version | sed 1q | grep -q '.*\(GNU coreutils\).*' || \
+          { err_msg="GNU version of '$cmd' required"; break; }
       ;;
     esac
   done
