@@ -339,7 +339,7 @@ _probe_toolbox() {
       ;;
     esac
   done
-  unset cmd is_gnu
+  unset cmd
   
   [ -n "$err_msg" ] && return 1
   return 0
