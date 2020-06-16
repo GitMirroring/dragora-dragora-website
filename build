@@ -71,6 +71,7 @@ page_title=
 pg=
 pg_basename_in=
 pg_basename_out=
+pg_branch=
 pg_path_in=
 pg_path_out=
 sublevel=
@@ -355,7 +356,6 @@ _set_backpath() {
     backpath="${backpath}$DIR_UP"
     sublevel="$((sublevel-1))"
   done
-
 }
 
 
