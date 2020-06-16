@@ -140,7 +140,7 @@ amount every month:</p>
 
 <h3>International payments or donations can be done using Western Union</h3>
 
-<table>
+<table class="alt_rows">
   <tr>
     <td>First and Middle Names: Matias Andres</td>
   </tr>
@@ -171,7 +171,7 @@ datos del beneficiario, y datos del remitente.</p>
 
 <p><i>Beneficiario</i></p>
 
-<table>
+<table class="alt_rows">
   <tr>
     <td>Nombre/s: Matías Andrés</td>
   </tr>
