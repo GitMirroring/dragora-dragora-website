@@ -144,43 +144,43 @@ _mk_nav() {
   printf '          <li><div class="site_nav_item"><a href="%s/">%s</a></div></li>\n' "${DIR_UP}${backpath}${lang}"  "$(_get_page_title "${PAGES_DIR}/${lang}/index.html.in")"
   printf '          <li><div class="site_nav_item"><a href="%snews/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/news/index.html.in")"
   printf '          <li><div class="site_nav_item"><a href="%sget/">%s</a></div>' "${backpath%}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/index.html.in")"
-    if [ "$pg_branch" = get ]
-    then
-      printf '\n'
-      printf '            <ul>\n'
-      printf '              <li><div class="site_nav_item"><a href="%sget/mirrors/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/mirrors/index.html.in")"
-      printf '            </ul>\n'
-      printf '          </li>\n'
-    else
-      printf '</li>\n'
-    fi
+  if [ "$pg_branch" = get ]
+  then
+    printf '\n'
+    printf '            <ul>\n'
+    printf '              <li><div class="site_nav_item"><a href="%sget/mirrors/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/mirrors/index.html.in")"
+    printf '            </ul>\n'
+    printf '          </li>\n'
+  else
+    printf '</li>\n'
+  fi
   printf '          <li><div class="site_nav_item"><a href="%sdoc/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/doc/index.html.in")"
   printf '          <li><div class="site_nav_item"><a href="%scontribute/">%s</a></div>' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/index.html.in")"
-    if [ "$pg_branch" = contribute ]
-    then
-      printf '\n'
-      printf '            <ul>\n'
-      printf '              <li><div class="site_nav_item"><a href="%scontribute/donate/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/donate/index.html.in")"
-      printf '            </ul>\n'
-      printf '          </li>\n'
-    else
-      printf '</li>\n'
-    fi
+  if [ "$pg_branch" = contribute ]
+  then
+    printf '\n'
+    printf '            <ul>\n'
+    printf '              <li><div class="site_nav_item"><a href="%scontribute/donate/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/donate/index.html.in")"
+    printf '            </ul>\n'
+    printf '          </li>\n'
+  else
+    printf '</li>\n'
+  fi
   printf '          <li><div class="site_nav_item"><a href="%scommunity/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/community/index.html.in")"
   printf '          <li><div class="site_nav_item"><a href="%sreport_bug/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/report_bug/index.html.in")"
   printf '          <li><div class="site_nav_item"><a href="%sdevel/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/devel/index.html.in")"
   printf '          <li><div class="site_nav_item"><a href="%stestbed/">%s</a></div>' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/index.html.in")"
-    if [ "$pg_branch" = testbed ]
-    then
-      printf '\n'
-      printf '            <ul>\n'
-      printf '              <li><div class="site_nav_item"><a href="%stestbed/coffee/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/coffee/index.html.in")"
-      printf '              <li><div class="site_nav_item"><a href="%stestbed/icecream/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/icecream/index.html.in")"
-      printf '            </ul>\n'
-      printf '          </li>\n'
-    else
-      printf '</li>\n'
-    fi
+  if [ "$pg_branch" = testbed ]
+  then
+    printf '\n'
+    printf '            <ul>\n'
+    printf '              <li><div class="site_nav_item"><a href="%stestbed/coffee/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/coffee/index.html.in")"
+    printf '              <li><div class="site_nav_item"><a href="%stestbed/icecream/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/icecream/index.html.in")"
+    printf '            </ul>\n'
+    printf '          </li>\n'
+  else
+    printf '</li>\n'
+  fi
   printf '        </ul>\n'
   printf '      </div> <!-- close site_nav -->\n'
   printf '      <div class="main" role="main">\n'
