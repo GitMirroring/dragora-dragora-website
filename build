@@ -115,6 +115,17 @@ _get_regular_pages() {
     -type f -name '*.html.in' -print
 }
 
+_mk_clean() {
+  ## Remove page directories from $OUTPUT_DIR
+
+  for d in $(_get_lang_dirs)
+  do
+    rm -rf "${OUTPUT_DIR:?}/$d" || \
+      { _perr "cannot remove directory -- '$OUTPUT_DIR/$d'"; return 1; } 
+  done
+  unset d
+}
+
 _mk_header() {
   ## Compile HTML page header
 
@@ -370,9 +381,11 @@ _probe_dirs_files || { _cleanup; _abort; }
 mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || _abort
 
 
-# Sync static common files
+## Remove page directories from $OUTPUT_DIR, then rsync static files
+## Order matters!
 
-rsync -av "$COMMON_DIR"/ "$OUTPUT_DIR" || _abort 
+_mk_clean || _abort
+rsync -av --delete "$COMMON_DIR"/ "$OUTPUT_DIR" || _abort 
 
 
 # Compile pages
