@@ -207,10 +207,7 @@ _mk_footer() {
   printf '    <div class="footer" role="contentinfo">\n'
   printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
   printf '      <p>Copyright © %s %s<br>\n' "$COPYRIGHT_YEARS" "$COPYRIGHT_HOLDERS"
-  printf '        This work is licensed under a\n'
-  printf '        <a href="https://creativecommons.org/licenses/by-sa/4.0/">\n'
-  printf '        Creative Commons Attribution-ShareAlike 4.0 International\n'
-  printf '        License</a>.\n'
+  printf '        <a href="%slicense/">%s</a>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/license/index.html.in")"
   printf '      </p>\n'
   printf '    </div> <!-- close footer -->\n'
   printf '</body>\n</html>\n'
