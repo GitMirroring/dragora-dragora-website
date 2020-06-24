@@ -385,9 +385,8 @@
     */
 
       .main a[href^="http://"]:after, .main a[href^="https://"]:after {
-        content:url(../img/ext-link.gif);
-        opacity:.45;
-        padding-left:-.15em;  /* Negative padding is illegal. */
+        content:url(../img/external_link.svg);
+        padding-left:.17rem;
       }
 
       .main a[href^="dragora.org"]:after {
