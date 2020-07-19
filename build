@@ -320,6 +320,7 @@ _probe_toolbox() {
 
   cmd=
   err_msg=
+  gnu_version=
 
   for cmd in $TOOLBOX
   do
@@ -339,14 +340,15 @@ _probe_toolbox() {
   do
     case "$cmd" in
       find)
-        find --version | sed 1q | grep -q '.*\(GNU findutils\).*' || \
-          { err_msg="GNU version of '$cmd' required"; break; }
+        gnu_version='.*\(GNU findutils\).*'
       ;;
       stat)
-        stat --version | sed 1q | grep -q '.*\(GNU coreutils\).*' || \
-          { err_msg="GNU version of '$cmd' required"; break; }
+        gnu_version='.*\(GNU coreutils\).*'
       ;;
     esac
+
+    "$cmd" --version | sed 1q | grep -q "$gnu_version" || \
+      { err_msg="GNU version of '$cmd' required"; break; }
   done
   unset cmd
   
