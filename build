@@ -63,7 +63,7 @@ TZ=UTC
 
 backpath=
 css_path=
-err_msg=
+err_msg=  # Try to do without that. It's currently ununsed.
 favicon_path=
 lang=
 logo_path=
