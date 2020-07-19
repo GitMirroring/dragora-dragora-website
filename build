@@ -318,22 +318,17 @@ _probe_dirs_files() {
 _probe_toolbox() {
   ## Probe for external commands
 
-  err_msg=
   cmd=
-  cmd_first_char=
+  err_msg=
 
   for cmd in $TOOLBOX
   do
     command -v "$cmd" >/dev/null || \
       { err_msg="command not found -- '$cmd'"; break; }
-    cmd_first_char="$(printf '%s' "$cmd" | cut -c 1)"
-    if [ "$cmd_first_char" = '/' ]
-    then
-      [ -x "$cmd" ] || \
+    [ -x "$(command -v "$cmd")" ] || \
         { err_msg="command found, but not executable -- '$cmd'"; break; }
-    fi
   done
-  unset cmd cmd_first_char
+  unset cmd
   
   [ -n "$err_msg" ] && return 1
   
