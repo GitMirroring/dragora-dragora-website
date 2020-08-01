@@ -270,6 +270,8 @@ _mk_nav_ng() {
         printf '          </li>\n'
         branch_lock=0
       fi
+      # If $nav_item represents a sub-path, ignore it. Sub-pages are handled per branch above.
+      printf '%s' "$nav_item" | grep -q '/..*/'  && continue # Viable?! Not aware of sub-level!
       printf '          <li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
     fi
   done
