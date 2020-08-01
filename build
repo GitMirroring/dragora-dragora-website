@@ -112,7 +112,7 @@ _get_regular_pages() {
   ## Find all HTML pages in "$PAGES_DIR"/"$lang", except those that belong to
   ## the Dragora Handbook
 
-  find "$PAGES_DIR"/"$lang" -path "$PAGES_DIR"/"$lang"/doc/manual -prune -o \
+  find "$PAGES_DIR"/"$lang" -path "$PAGES_DIR"/"$lang"/doc/handbook -prune -o \
     -type f -name '*.html.in' -print
 }
 
@@ -436,7 +436,7 @@ do
     mod_date="$(TZ="$TZ" stat -c '%y' "$pg" | cut -d '.' -f 1) $TZ"
 
     # Action
-    
+
     mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
     { _mk_header && _mk_nav "$pg_path_in" && _mk_pretty "$pg" && _mk_footer; } \
