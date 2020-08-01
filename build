@@ -534,11 +534,13 @@ do
     
     mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
-    echo "--- $pg ---"  ## DEBUG
-    echo "--- Sub-level: $sublevel ---"  ## DEBUG
-    _mk_nav_ng  ## DEBUG
+#    echo "--- $pg ---"  ## DEBUG
+#    echo "--- Sub-level: $sublevel ---"  ## DEBUG
+#    _mk_nav_ng  ## DEBUG
 
-    { _mk_header && _mk_nav "$pg_path_in" && _mk_pretty "$pg" && _mk_footer; } \
+#    { _mk_header && _mk_nav "$pg_path_in" && _mk_pretty "$pg" && _mk_footer; } \
+#      > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
+    { _mk_header && _mk_nav_ng "$pg_path_in" && _mk_pretty "$pg" && _mk_footer; } \
       > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
   done
 done
