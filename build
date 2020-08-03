@@ -213,7 +213,7 @@ _mk_nav() {
 _mk_nav_ng() {
   ## Compile HTML navigation menu
 
-  branch_lock=0
+  sub_nav=0
 
   printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
   printf '%s<ul>\n' "$IND3"
@@ -263,10 +263,10 @@ _mk_nav_ng() {
                                                     # sub-level!
       then
         # Print sub-list opening tag.
-        if [ "$branch_lock" -eq 0 ]
+        if [ "$sub_nav" -eq 0 ]
         then
           printf '            <ul>\n'
-          branch_lock=1
+          sub_nav=1
         fi
         # set indentation level
         printf '    '
@@ -276,12 +276,12 @@ _mk_nav_ng() {
       fi
       printf '        <li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
     else
-      # If we are in a open sub-page path, release the branch lock, i.e., close the branch (in HTML).
-      if [ "$branch_lock" -eq 1 ]
+      # If we are in a open sub_nav branch, close the branch.
+      if [ "$sub_nav" -eq 1 ]
       then
         printf '          </ul>\n'
         printf '        </li>\n'
-        branch_lock=0
+        sub_nav=0
       fi
       # If $nav_item represents a sub-page, ignore it. Sub-pages are handled
       # per branch above.
@@ -293,18 +293,18 @@ _mk_nav_ng() {
   # If the last nav item the loop runs on is a sub-page in the current $pg_path,
   # the loop won't be able to close the HTML sub-list. So, in that case, it will
   # have to be done here.
-  if [ "$branch_lock" -eq 1 ]
+  if [ "$sub_nav" -eq 1 ]
   then
     printf '          </ul>\n'
     printf '        </li>\n'
-    branch_lock=0
+    sub_nav=0
   fi
 
   printf '%s</ul>\n' "$IND3"
   printf '%s</div> <!-- close site_nav -->\n' "$IND2"
   printf '%s<div class="main" role="main">\n' "$IND2"
 
-  unset branch_lock nav_branch nav_item nav_label nav_path
+  unset nav_branch nav_item nav_label nav_path sub_nav
 }
 
 _mk_footer() {
