@@ -50,6 +50,12 @@ LOGO_PATH="$IMG_DIR/$LOGO"
 ## Output directory
 OUTPUT_DIR=output
 
+## HTML output indentation
+IND1='  '  # One level equals two spaces.
+IND2="${IND1}${IND1}"
+IND3="${IND2}${IND1}"
+#IND4="${IND3}${IND1}"
+
 ## Misc
 COPYRIGHT_HOLDERS='The Dragora Team'
 COPYRIGHT_YEARS='2019, 2020'
@@ -132,20 +138,26 @@ _mk_header() {
 
   printf '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"\n  "http://www.w3.org/TR/html4/strict.dtd">\n'
   printf '<html lang="%s">\n<head>\n' "$lang"
-  printf '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
-  printf '  <link rel="stylesheet" type="text/css" href="%s">\n' "$css_path"
-  printf '  <link rel="icon" type="image/gif" href="%s">\n' "$favicon_path"
-  printf '  <title>%s</title>\n' "$title"
-  printf '  <meta name="description" content="%s">\n' "$lang_description"
+  printf \
+    '%s<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n' \
+    "$IND1"
+  printf '%s<link rel="stylesheet" type="text/css" href="%s">\n' "$IND1" \
+    "$css_path"
+  printf '%s<link rel="icon" type="image/gif" href="%s">\n' "$IND1" \
+    "$favicon_path"
+  printf '%s<title>%s</title>\n' "$IND1" "$title"
+  printf '%s<meta name="description" content="%s">\n' "$IND1" \
+    "$lang_description"
   printf '</head>\n<body>\n'
-  printf '    <div class="header" role="banner">\n'
-  printf '      <img src="%s" height="80" alt="Dragora logo">\n' "$logo_path"
-  printf '      <div class="header_text">\n'
-  printf '        <h1>Dragora</h1>\n'
-  printf '        <p class="tagline">%s</p>\n' "$lang_tagline"
-  printf '      </div>  <!-- close header_text -->\n'
-  printf '    </div>  <!-- close header -->\n'
-  printf '  <div class="torso">\n'
+  printf '%s<div class="header" role="banner">\n' "$IND1"
+  printf '%s<img src="%s" height="80" alt="Dragora logo">\n' "$IND2" \
+    "$logo_path"
+  printf '%s<div class="header_text">\n' "$IND2"
+  printf '%s<h1>Dragora</h1>\n' "$IND3"
+  printf '%s<p class="tagline">%s</p>\n' "$IND3" "$lang_tagline"
+  printf '%s</div>  <!-- close header_text -->\n' "$IND2"
+  printf '%s</div>  <!-- close header -->\n' "$IND1"
+  printf '%s<div class="torso">\n' "$IND1"
 }
 
 _mk_nav() {
@@ -203,8 +215,8 @@ _mk_nav_ng() {
 
   branch_lock=0
 
-  printf '      <div class="site_nav" role="navigation">\n'
-  printf '        <ul>\n'
+  printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
+  printf '%s<ul>\n' "$IND3"
 
   # Looping on predefined targets in a predefined order because only certain
   # pages are to appear in the navigation bar, and in a custom order.
@@ -263,19 +275,19 @@ _mk_nav_ng() {
         # set indentation level
         printf ''  # nonsense
       fi
-      printf '          <li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
+      printf '        <li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
     else
       # If we are in a open sub-page path, release the branch lock, i.e., close the branch (in HTML).
       if [ "$branch_lock" -eq 1 ]
       then
-        printf '            </ul>\n'
-        printf '          </li>\n'
+        printf '          </ul>\n'
+        printf '        </li>\n'
         branch_lock=0
       fi
       # If $nav_item represents a sub-page, ignore it. Sub-pages are handled
       # per branch above.
       printf '%s' "$nav_item" | grep -q '/..*/'  && continue
-      printf '          <li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
+      printf '        <li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
     fi
   done
 
@@ -284,14 +296,14 @@ _mk_nav_ng() {
   # have to be done here.
   if [ "$branch_lock" -eq 1 ]
   then
-    printf '            </ul>\n'
-    printf '          </li>\n'
+    printf '          </ul>\n'
+    printf '        </li>\n'
     branch_lock=0
   fi
 
-  printf '        </ul>\n'
-  printf '      </div> <!-- close site_nav -->\n'
-  printf '      <div class="main" role="main">\n'
+  printf '%s</ul>\n' "$IND3"
+  printf '%s</div> <!-- close site_nav -->\n' "$IND2"
+  printf '%s<div class="main" role="main">\n' "$IND2"
 
   unset branch_lock nav_branch nav_item nav_label nav_path
 }
@@ -299,16 +311,18 @@ _mk_nav_ng() {
 _mk_footer() {
   ## Compile HTML page footer
 
-  printf '\n        <p class="back_top"><a href="#">%s</a></p>\n' "$lang_back_to_top"
-  printf '      </div> <!-- close main -->\n'
-  printf '  </div> <!-- close torso -->\n'
-  printf '    <hr class="footer_hr">\n'
-  printf '    <div class="footer" role="contentinfo">\n'
-  printf '      <p>%s: %s</p>\n' "$lang_mod_label" "$mod_date"
-  printf '      <p>Copyright © %s %s<br>\n' "$COPYRIGHT_YEARS" "$COPYRIGHT_HOLDERS"
-  printf '        <a href="%slicense/">%s</a>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/license/index.html.in")"
-  printf '      </p>\n'
-  printf '    </div> <!-- close footer -->\n'
+  printf '\n<p class="back_top"><a href="#">%s</a></p>\n\n' "$lang_back_to_top"
+  printf '%s</div> <!-- close main -->\n' "$IND2"
+  printf '%s</div> <!-- close torso -->\n' "$IND1"
+  printf '%s<hr class="footer_hr">\n' "$IND1"
+  printf '%s<div class="footer" role="contentinfo">\n' "$IND1"
+  printf '%s<p>%s: %s</p>\n' "$IND2" "$lang_mod_label" "$mod_date"
+  printf '%s<p>Copyright © %s %s<br>\n' "$IND2" "$COPYRIGHT_YEARS" \
+    "$COPYRIGHT_HOLDERS"
+  printf '%s<a href="%slicense/">%s</a>\n' "$IND3" "${backpath}" \
+    "$(_get_page_title "${PAGES_DIR}/${lang}/license/index.html.in")"
+  printf '%s</p>\n' "$IND2"
+  printf '%s</div> <!-- close footer -->\n' "$IND1"
   printf '</body>\n</html>\n'
 }
 
