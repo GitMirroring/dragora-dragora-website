@@ -250,8 +250,11 @@ _mk_nav_ng() {
     nav_label="$(_get_page_title \
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
-    nav_branch="$(printf '%s' "$nav_item" | \
-      sed -e 's,/$,,' -e 's,/[^/][^/]*$,,')"
+    nav_branch="$(printf '%s' "${nav_item%/}" | sed -e 's,/[^/][^/]*$,,')"
+    # Explain
+
+#    nav_branch="$(printf '%s' "$nav_item" | \
+#      sed -e 's,/$,,' -e 's,/[^/][^/]*$,,')"
     # The above `sed' command removes the last field from any given path, no
     # matter if that field is followed by a trailing slash or not.
 
