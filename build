@@ -266,8 +266,7 @@ _mk_nav_ng() {
       then
         if [ "$sub_nav" -eq 0 ]
         then
-          printf '            <ul>\n'
-          # Determine actual sub-navigation level
+          printf '            <ul>\n'  # Print sub-list opening tag.
           sub_nav=1
         fi
         # set indentation level
