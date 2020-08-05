@@ -233,7 +233,8 @@ _mk_nav_ng() {
     'devel/' \
     'testbed/' \
     'testbed/coffee/' \
-    'testbed/icecream/'
+    'testbed/icecream/' \
+    'testbed/icecream/vanilla/'
   do
     if [ "$nav_item" =  '/' ]
     then
@@ -261,13 +262,12 @@ _mk_nav_ng() {
     if [ "$nav_branch" = "$pg_branch" ]
     then
       # If the current nav item represents a sub-page in its branch…
-      if printf '%s' "$nav_item" | grep -q '/..*/'  # Viable?! Not aware of
-                                                    # sub-level!
+      if printf '%s' "$nav_item" | grep -q '/..*/'
       then
-        # Print sub-list opening tag.
         if [ "$sub_nav" -eq 0 ]
         then
           printf '            <ul>\n'
+          # Determine actual sub-navigation level
           sub_nav=1
         fi
         # set indentation level
@@ -522,11 +522,16 @@ do
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
     pg_branch="$(printf '%s' "$pg_path_in" | \
-      sed -e "s,$PAGES_DIR/$lang,," -e 's,/,,' -e 's,/.*,,')"
+      sed -e "s,${PAGES_DIR}/${lang}/*,," -e 's,/[^/][^/]*$,,')"
     # The language-specific index page is not in any branch (i.e., $pg_path_in
-    # has no trailing slash in this case). The 'sed' command above ensures that
-    # 'branch' will be empty for the index page but have a meaningful value
+    # has no trailing slash in this case). The `sed' command above ensures that
+    # $pg_branch will be empty for the index page but have a meaningful value
     # otherwise.
+    # The second expression removes everything from the last slash until the end
+    # of the string. This is to allow for an arbitrary level of sub-branches.
+    # Branch here is defined as the directory path leading to a certain
+    # index.html.in file, with the last directory in that path removed.
+
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
