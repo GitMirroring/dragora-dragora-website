@@ -253,6 +253,8 @@ _mk_nav_ng() {
     nav_branch="$(printf '%s' "${nav_item%/}" | sed -e 's,/[^/][^/]*$,,')"
     # The parameter expansion removes any trailing slash, `sed' removes
     # everything from the last slash until the end of the string.
+    # Branch here is defined as the directory path leading to a certain
+    # index.html.in file, with the last directory in that path removed.
 
     # If the current nav item's branch matches the page branch the main program
     # is currently working in…
