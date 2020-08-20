@@ -256,7 +256,8 @@ _mk_nav_ng() {
     # The parameter expansion removes any trailing slash, `sed' removes
     # everything from the last slash until the end of the string.
     # Branch here is defined as the directory path leading to a certain
-    # index.html.in file, with the last directory in that path removed.
+    # index.html.in file and its immediate sub-pages, i.e. index.html.in files
+    # in immedaite sub-directories.
 
 #    echo "nav_item $nav_item"
 #    echo "pg_branch $pg_branch"
