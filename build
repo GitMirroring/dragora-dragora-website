@@ -258,6 +258,10 @@ _mk_nav_ng() {
     # Branch here is defined as the directory path leading to a certain
     # index.html.in file, with the last directory in that path removed.
 
+#    echo "nav_item $nav_item"
+#    echo "pg_branch $pg_branch"
+#    echo "nav_branch $nav_branch"
+
     # If the current nav item's branch matches the page branch the main program
     # is currently working in…
     if [ "$nav_branch" = "$pg_branch" ]
@@ -535,6 +539,10 @@ do
     # of the string. This is to allow for an arbitrary level of sub-branches.
     # Branch here is defined as the directory path leading to a certain
     # index.html.in file, with the last directory in that path removed.
+
+    echo "pg_path_out: $pg_path_out"
+    echo "pg_branch: $pg_branch"
+    echo '---'
 
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
