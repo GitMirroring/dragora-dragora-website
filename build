@@ -121,6 +121,17 @@ _get_regular_pages() {
     -type f -name '*.html.in' -print
 }
 
+_is_subpage() {
+  ## Tell whether a page is a sub-page
+
+  if printf '%s' "$1" | grep -q '/..*/'
+  then
+    return 0
+  else
+    return 1
+  fi
+}
+
 _mk_clean() {
   ## Remove page directories from $OUTPUT_DIR
 
@@ -203,7 +214,7 @@ _mk_nav_ng() {
 
     if [ "${nav_item%/}" = "${pg_path_out#*/}" ]  # Home page will never be matched here
     then
-      if printf '%s' "$nav_item" | grep -q '/..*/'  # is a sub-page
+      if _is_subpage "$nav_item"
       then
         if [ "$sub_nav" -eq 0 ]  # we're not in an open sublist…
         then
@@ -239,7 +250,7 @@ _mk_nav_ng() {
       fi
       # Only show items for top-level pages, i.e.: If $nav_item represents a
       # sub-page, ignore it.
-      printf '%s' "$nav_item" | grep -q '/..*/' || \
+      _is_subpage "$nav_item" || \
       printf '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
         "$nav_path" "$nav_label"
     fi
