@@ -78,7 +78,6 @@ page_title=
 pg=
 pg_basename_in=
 pg_basename_out=
-pg_branch=
 pg_path_in=
 pg_path_out=
 sublevel=
@@ -160,56 +159,6 @@ _mk_header() {
   printf '%s<div class="torso">\n' "$IND1"
 }
 
-_mk_nav() {
-  ## Compile HTML navigation menu
-  
-  printf '      <div class="site_nav" role="navigation">\n'
-  printf '        <ul>\n'
-  printf '          <li><div class="site_nav_item"><a href="%s/">%s</a></div></li>\n' "${DIR_UP}${backpath}${lang}"  "$(_get_page_title "${PAGES_DIR}/${lang}/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%snews/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/news/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%sget/">%s</a></div>' "${backpath%}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/index.html.in")"
-  if [ "$pg_branch" = get ]
-  then
-    printf '\n'
-    printf '            <ul>\n'
-    printf '              <li><div class="site_nav_item"><a href="%sget/mirrors/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/mirrors/index.html.in")"
-    printf '            </ul>\n'
-    printf '          </li>\n'
-  else
-    printf '</li>\n'
-  fi
-  printf '          <li><div class="site_nav_item"><a href="%sdoc/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/doc/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%scontribute/">%s</a></div>' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/index.html.in")"
-  if [ "$pg_branch" = contribute ]
-  then
-    printf '\n'
-    printf '            <ul>\n'
-    printf '              <li><div class="site_nav_item"><a href="%scontribute/donate/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/donate/index.html.in")"
-    printf '            </ul>\n'
-    printf '          </li>\n'
-  else
-    printf '</li>\n'
-  fi
-  printf '          <li><div class="site_nav_item"><a href="%scommunity/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/community/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%sreport_bug/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/report_bug/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%sdevel/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/devel/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%stestbed/">%s</a></div>' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/index.html.in")"
-  if [ "$pg_branch" = testbed ]
-  then
-    printf '\n'
-    printf '            <ul>\n'
-    printf '              <li><div class="site_nav_item"><a href="%stestbed/coffee/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/coffee/index.html.in")"
-    printf '              <li><div class="site_nav_item"><a href="%stestbed/icecream/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/icecream/index.html.in")"
-    printf '            </ul>\n'
-    printf '          </li>\n'
-  else
-    printf '</li>\n'
-  fi
-  printf '        </ul>\n'
-  printf '      </div> <!-- close site_nav -->\n'
-  printf '      <div class="main" role="main">\n'
-}
-
 _mk_nav_ng() {
   ## Compile HTML navigation menu
 
@@ -246,13 +195,13 @@ _mk_nav_ng() {
       # additonal "$DIR_UP" added to its backpath and its $nav_path merely
       # consists of dots and slashes.
     else
-      nav_path="${backpath}${nav_item}"
+      nav_path="${backpath}${nav_item}"  # maybe rename this nav_href
     fi
 
     nav_label="$(_get_page_title \
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
-    nav_branch="$(printf '%s' "${nav_item%/}" | sed -e 's,/[^/][^/]*$,,')"
+#    nav_branch="$(printf '%s' "${nav_item%/}" | sed -e 's,/[^/][^/]*$,,')"
     # The parameter expansion removes any trailing slash, `sed' removes
     # everything from the last slash until the end of the string.
     # Branch here is defined as the directory path leading to a certain
@@ -260,43 +209,54 @@ _mk_nav_ng() {
     # in immedaite sub-directories.
 
 #    echo "nav_item $nav_item"
-#    echo "pg_branch $pg_branch"
-#    echo "nav_branch $nav_branch"
 
+    if [ "$nav_item" = "${pg_path_out#*/}" ]
+    then
+      :
+    else
+      # Print only top-level pages, i.e.: If $nav_item represents a sub-page,
+      # ignore it.
+      printf '%s' "$nav_item" | grep -q '/..*/' || \
+      printf '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
+        "$nav_path" "$nav_label"
+    fi
+     
+
+# OLD branch-based
     # If the current nav item's branch matches the page branch the main program
     # is currently working in…
-    if [ "$nav_branch" = "$pg_branch" ]
-    then
+#    if [ "$nav_branch" = "$pg_branch" ]
+#    then
       # Check whether the current nav item is a sub-page in its branch…
-      if printf '%s' "$nav_item" | grep -q '/..*/'
-      then
-        if [ "$sub_nav" -eq 0 ]
-        then
-          printf '<ul>\n'  # Print sub-list opening tag.
-          sub_nav=1
-        fi
+#      if printf '%s' "$nav_item" | grep -q '/..*/'
+#      then
+#        if [ "$sub_nav" -eq 0 ]
+#        then
+#          printf '<ul>\n'  # Print sub-list opening tag.
+#          sub_nav=1
+#        fi
         # set indentation level
-      else
-        :
+#      else
+#        :
         # set indentation level
-      fi
-      printf '<li><div class="site_nav_item"><a href="%s">%s</a></div>' "$nav_path" "$nav_label"
+#      fi
+#      printf '<li><div class="site_nav_item"><a href="%s">%s</a></div>' "$nav_path" "$nav_label"
       # Only close the list item if this is a sub-page in the current branch:
-      [ "$sub_nav" -eq 1 ] &&  printf '</li>'
-      printf '\n'
-    else
+#      [ "$sub_nav" -eq 1 ] &&  printf '</li>'
+#      printf '\n'
+#    else
       # If we are in a open sub-branch, close the branch.
-      if [ "$sub_nav" -eq 1 ]
-      then
-        printf '</ul>\n'
-        printf '</li>\n'
-        sub_nav=0
-      fi
+#      if [ "$sub_nav" -eq 1 ]
+#      then
+#        printf '</ul>\n'
+#        printf '</li>\n'
+#        sub_nav=0
+#      fi
       # If $nav_item represents a sub-page (in any branch), ignore it. Sub-pages
       # are handled per branch above.
-      printf '%s' "$nav_item" | grep -q '/..*/' || \
-      printf '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
-    fi
+#      printf '%s' "$nav_item" | grep -q '/..*/' || \
+#      printf '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' "$nav_path" "$nav_label"
+#    fi
   done
 
   # If the last nav item the loop runs on is a sub-page in the current $pg_path,
@@ -304,18 +264,18 @@ _mk_nav_ng() {
   # have to be done here.
   # CAVEAT: This will have to run in a loop in order to deal with arbitrary
   # levels of sub-pages correctly.
-  if [ "$sub_nav" -eq 1 ]
-  then
-    printf '</ul>\n'
-    printf '</li>\n'
-    sub_nav=0
-  fi
+#  if [ "$sub_nav" -eq 1 ]
+#  then
+#    printf '</ul>\n'
+#    printf '</li>\n'
+#    sub_nav=0
+#  fi
 
   printf '%s</ul>\n' "$IND3"
   printf '%s</div> <!-- close site_nav -->\n' "$IND2"
   printf '%s<div class="main" role="main">\n' "$IND2"
 
-  unset ind nav_branch nav_item nav_label nav_path sub_nav
+  unset ind nav_item nav_label nav_path sub_nav
 }
 
 _mk_footer() {
@@ -530,8 +490,8 @@ do
 
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
-    pg_branch="$(printf '%s' "$pg_path_in" | \
-      sed -e "s,${PAGES_DIR}/${lang}/*,," -e 's,/[^/][^/]*$,,')"
+    #pg_branch="$(printf '%s' "$pg_path_in" | \
+    #  sed -e "s,${PAGES_DIR}/${lang}/*,," -e 's,/[^/][^/]*$,,')"
     # The language-specific index page is not in any branch (i.e., $pg_path_in
     # has no trailing slash in this case). The `sed' command above ensures that
     # $pg_branch will be empty for the index page but have a meaningful value
@@ -542,14 +502,13 @@ do
     # index.html.in file, with the last directory in that path removed.
 
     echo "pg_path_out: $pg_path_out"
-    echo "pg_branch: $pg_branch"
     echo '---'
 
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
     sublevel="$(printf '%s' "$pg_path_out" | sed 's/[^\/]//g' | wc -m)"
-    _set_backpath
+    _set_backpath  # makes use of $sublevel
 
     # these should, maybe, be 'local' to _mk_header
     css_path="${DIR_UP}${backpath}${STYLESHEET_PATH}"
