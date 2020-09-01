@@ -64,6 +64,22 @@ SEPARATOR='|'  # Used in <title></title>.
 SITE_TITLE=Dragora
 TZ=UTC
 
+## Navigation layout
+NAV_TREE="/ \
+news/ \
+get/ \
+get/mirrors/ \
+doc/ \
+contribute/ \
+contribute/donate/ \
+community/ \
+report_bug/ \
+devel/ \
+testbed/ \
+testbed/coffee/ \
+testbed/icecream/ \
+testbed/icecream/vanilla/"
+
 
 #### GLOBAL VARIABLES ####  
 
@@ -119,6 +135,19 @@ _get_regular_pages() {
 
   find "$PAGES_DIR"/"$lang" -path "$PAGES_DIR"/"$lang"/doc/handbook -prune -o \
     -type f -name '*.html.in' -print
+}
+
+_has_subpages() {
+  ## Tell whether a page has sub-pages
+
+  arg="$1"
+
+  for i in $NAV_TREE
+  do
+    printf '%s' "$i" | grep -q "^${arg}..*" && { unset arg i; return 0; }
+  done
+  unset arg i
+  return 1
 }
 
 _is_subpage() {
@@ -177,21 +206,7 @@ _mk_nav_ng() {
 
   # Looping on predefined targets in a predefined order because only certain
   # pages are to appear in the navigation bar, and in a custom order.
-  for nav_item in \
-    '/' \
-    'news/' \
-    'get/' \
-    'get/mirrors/' \
-    'doc/' \
-    'contribute/' \
-    'contribute/donate/' \
-    'community/' \
-    'report_bug/' \
-    'devel/' \
-    'testbed/' \
-    'testbed/coffee/' \
-    'testbed/icecream/' \
-    'testbed/icecream/vanilla/'
+  for nav_item in $NAV_TREE
   do
     if [ "$nav_item" =  '/' ]
     then
@@ -208,7 +223,7 @@ _mk_nav_ng() {
     nav_label="$(_get_page_title \
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
-    if [ "${nav_item%/}" = "${pg_path_out#*/}" ]  # Home page will never be matched here
+    if [ "${nav_item%/}" = "${pg_path_out#*/}" ]
     then
       if _is_subpage "$nav_item"
       then
@@ -218,11 +233,35 @@ _mk_nav_ng() {
         # sub-pages – but in the given order!
         :
       else
-        # Display entries for $nav_item and any immediate sub-pages – but in the
-        # given order!
+        # Display entries for $nav_item and any immediate sub-pages – in the
+        # given order
         printf \
-          '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
+          '<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
           "$nav_path" "$nav_label"
+       
+        # Immediate sub-pages
+        if _has_subpages "$nav_item"
+        then
+          printf '\n<ul>\n'  # open a sub-list
+          # print entries for immediate sub-pages in $NAV_TREE order
+          for item in $NAV_TREE
+          do
+            # If $i with the trailing slash removed starts like $nav_item and
+            # then contains additional characters but no addititonal slash,
+            # i.e., is an immediate sub-page to $nav_item…
+            if printf '%s' "${item%/}" | grep -q "^${nav_item}[^/][^/]*\$"  # \ before $ necessary?
+            then
+              item_path="${lang}/${DIR_UP}${backpath}${item}"  # Is this sane?
+              item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
+              printf \
+                '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
+                "$item_path" "$item_label"
+            fi
+          done
+          unset item item_path item_label
+          printf '</ul>\n' # close the sub-list
+        fi
+        printf '</li>\n'  # Close entry for $nav_item
       fi  
     else
       # Only show items for top-level pages, i.e.: If $nav_item represents a
@@ -452,6 +491,7 @@ do
 
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
+    echo "$pg_path_out"
 
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
