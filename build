@@ -21,51 +21,51 @@
 # limitations under the License. 
 
 
-#### "CONSTANTS" ####
+#### CONSTANTS ####
 
-PROGNAME=build
-TOOLS='cmp cut grep mkdir sed sort rm rsync wc'
-GNU_TOOLS='find stat'
+declare -r PROGNAME=build
+declare -r TOOLS='cmp cut grep mkdir sed sort rm rsync wc'
+declare -r GNU_TOOLS='find stat'
 
 ## Source directories and files
-SOURCE_DIR=source
-COMMON_DIR="$SOURCE_DIR"/common
-PAGES_DIR="$SOURCE_DIR"/pages
-PAGES_DIR_MASTER="$PAGES_DIR"/en
-TMP_DIR="$SOURCE_DIR"/tmp
-FOOTER_PARAMS=footer_params
-HEADER_PARAMS=header_params
-INDEX_PAGE=index.html.in
+declare -r SOURCE_DIR=source
+declare -r COMMON_DIR="$SOURCE_DIR"/common
+declare -r PAGES_DIR="$SOURCE_DIR"/pages
+declare -r PAGES_DIR_MASTER="$PAGES_DIR"/en
+declare -r TMP_DIR="$SOURCE_DIR"/tmp
+declare -r FOOTER_PARAMS=footer_params
+declare -r HEADER_PARAMS=header_params
+declare -r INDEX_PAGE=index.html.in
 
 ## Common directories and files
-CSS_DIR=css
-STYLESHEET=main.css
-STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
-IMG_DIR=img
-FAVICON=dragora.ico
-FAVICON_PATH="$IMG_DIR/$FAVICON"
-LOGO=dragora_logo.png
-LOGO_PATH="$IMG_DIR/$LOGO"
+declare -r CSS_DIR=css
+declare -r STYLESHEET=main.css
+declare -r STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
+declare -r IMG_DIR=img
+declare -r FAVICON=dragora.ico
+declare -r FAVICON_PATH="$IMG_DIR/$FAVICON"
+declare -r LOGO=dragora_logo.png
+declare -r LOGO_PATH="$IMG_DIR/$LOGO"
 
 ## Output directory
-OUTPUT_DIR=output
+declare -r OUTPUT_DIR=output
 
 ## HTML output indentation
-IND1='  '  # One level equals two spaces.
-IND2="${IND1}${IND1}"
-IND3="${IND2}${IND1}"
-#IND4="${IND3}${IND1}"
+declare -r IND1='  '  # One level equals two spaces.
+declare -r IND2="${IND1}${IND1}"
+declare -r IND3="${IND2}${IND1}"
+declare -r #IND4="${IND3}${IND1}"
 
 ## Misc
-COPYRIGHT_HOLDERS='The Dragora Team'
-COPYRIGHT_YEARS='2019, 2020'
-DIR_UP='../'
-SEPARATOR='|'  # Used in <title></title>.
-SITE_TITLE=Dragora
-TZ=UTC
+declare -r COPYRIGHT_HOLDERS='The Dragora Team'
+declare -r COPYRIGHT_YEARS='2019, 2020'
+declare -r DIR_UP='../'
+declare -r SEPARATOR='|'  # Used in <title></title>.
+declare -r SITE_TITLE=Dragora
+declare -r TZ=UTC
 
 ## Navigation layout
-NAV_TREE="/ \
+declare -r NAV_TREE="/ \
 news/ \
 get/ \
 get/mirrors/ \
