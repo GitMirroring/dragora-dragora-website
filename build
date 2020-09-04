@@ -57,15 +57,15 @@ declare -r IND3="${IND2}${IND1}"
 # declare -r IND4="${IND3}${IND1}"
 
 ## Misc
-COPYRIGHT_HOLDERS='The Dragora Team'
-COPYRIGHT_YEARS='2019, 2020'
-DIR_UP='../'
-SEPARATOR='|'  # Used in <title></title>.
-SITE_TITLE=Dragora
-TIMEZONE=UTC
+declare -r COPYRIGHT_HOLDERS='The Dragora Team'
+declare -r COPYRIGHT_YEARS='2019, 2020'
+declare -r DIR_UP='../'
+declare -r SEPARATOR='|'  # Used in <title></title>.
+declare -r SITE_TITLE=Dragora
+declare -r TIMEZONE=UTC
 
 ## Navigation layout
-NAV_TREE="/ \
+declare -r NAV_TREE="/ \
 news/ \
 get/ \
 get/mirrors/ \
@@ -197,29 +197,31 @@ _mk_header() {
 }
 
 _mk_nav_subpages() {
-  ## Create entries for immediate sub-pages of a given page in the site navigation
+  ## Create entries for immediate sub-pages of a given page in the site
+  ## navigation
 
-  one="$1"
+  local parent="$1"
+  local sub_item=
+  local sub_item_path=
+  local sub_item_label=
 
   printf '\n<ul>\n'  # open a sub-list
   # print entries for immediate sub-pages in $NAV_TREE order
-  for item in $NAV_TREE
+  for sub_item in $NAV_TREE
   do
-    # If $i with the trailing slash removed starts like $one and
+    # If $i with the trailing slash removed starts like $parent and
     # then contains additional characters but no addititonal slash,
-    # i.e., is an immediate sub-page to $one…
-    if printf '%s' "${item%/}" | grep -q "^${one}[^/][^/]*\$"  # \ before $ necessary?
+    # i.e., is an immediate sub-page to $parent…
+    if printf '%s' "${sub_item%/}" | grep -q "^${parent}[^/][^/]*\$"  # \ before $ necessary?
     then
-      item_path="${lang}/${DIR_UP}${backpath}${item}"  # Is this sane?
-      item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
+      sub_item_path="${lang}/${DIR_UP}${backpath}${sub_item}"  # Is this sane?
+      sub_item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${sub_item}/index.html.in")"
       printf \
         '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
-        "$item_path" "$item_label"
+        "$sub_item_path" "$sub_item_label"
     fi
   done
   printf '</ul>\n' # close the sub-list
-
-  unset item item_path item_label one
 }
 
 _mk_nav_ng() {
