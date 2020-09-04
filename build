@@ -78,7 +78,8 @@ devel/ \
 testbed/ \
 testbed/coffee/ \
 testbed/icecream/ \
-testbed/icecream/vanilla/"
+testbed/icecream/vanilla/
+testbed/icecream/vanilla/deep/"
 
 
 #### GLOBAL VARIABLES ####  
@@ -195,6 +196,32 @@ _mk_header() {
   printf '%s<div class="torso">\n' "$IND1"
 }
 
+_mk_nav_subpages() {
+  ## Create entries for immediate sub-pages of a given page in the site navigation
+
+  one="$1"
+
+  printf '\n<ul>\n'  # open a sub-list
+  # print entries for immediate sub-pages in $NAV_TREE order
+  for item in $NAV_TREE
+  do
+    # If $i with the trailing slash removed starts like $one and
+    # then contains additional characters but no addititonal slash,
+    # i.e., is an immediate sub-page to $one…
+    if printf '%s' "${item%/}" | grep -q "^${one}[^/][^/]*\$"  # \ before $ necessary?
+    then
+      item_path="${lang}/${DIR_UP}${backpath}${item}"  # Is this sane?
+      item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
+      printf \
+        '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
+        "$item_path" "$item_label"
+    fi
+  done
+  printf '</ul>\n' # close the sub-list
+
+  unset item item_path item_label one
+}
+
 _mk_nav_ng() {
   ## Compile HTML navigation menu
 
@@ -223,44 +250,64 @@ _mk_nav_ng() {
     nav_label="$(_get_page_title \
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
-    if [ "${nav_item%/}" = "${pg_path_out#*/}" ]
+    if [ "${nav_item%/}" = "${pg_path_out#*/}" ]  # Menu on current page
     then
       if _is_subpage "$nav_item"
       then
-        # Display entries for all pages in $nav_item's path – but in the given
-        # order!
-        # When dealing with "$nav_item" itself, display items for all immedate
-        # sub-pages – but in the given order!
-        :
+        for item in $NAV_TREE
+        do
+          # Make entries for all pages in nav_item's path, excluding $nav_item's
+          # sub-pages
+
+          # Only when dealing with "$nav_item" itself, display entries for all
+          # immedate sub-pages as well.
+          if [ "$item" = "$nav_item" ]
+          then
+            printf '<ul>\n'
+            printf '<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
+              "$nav_path" "$nav_label"
+
+            # Create entries for immediate sub-pages as needed
+            _has_subpages "$item" && _mk_nav_subpages "$item"
+
+            printf '</li>\n'  # Close entry for $nav_item
+            printf '</ul>\n'
+          else
+            # If $item resides ABOVE $nav_item in the tree but at the same time
+            # is NOT A TOP-LEVEL page, then:
+            # Determine item_path und item_label
+            # Create entry (just as in _mk_nav_subpages)
+
+            # Ignore anything that is a sub-page to $nav_item
+            printf '%s' "$item" | grep -q "^${nav_item}..*" && continue
+
+            # Ignore top-level page in $nav_item's path
+            [ "$item" =  "${nav_item%%/*}/" ] && continue
+          
+            # Detect parent pages of $nav_item and create entries
+            if printf '%s' "$item" | grep -q "^${nav_item%%/*}"
+            then
+              # Determine item_path und item_label
+              # Create entry (just as in _mk_nav_subpages)
+              item_path="${lang}/${DIR_UP}${backpath}${item}"  # Is this sane?
+              item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
+
+              printf \
+              '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
+                "$item_path" "$item_label"
+            fi
+          fi
+        done
+        unset item
       else
-        # Display entries for $nav_item and any immediate sub-pages – in the
-        # given order
+        # Display entry for $nav_item
         printf \
           '<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
           "$nav_path" "$nav_label"
        
-        # Immediate sub-pages
-        if _has_subpages "$nav_item"
-        then
-          printf '\n<ul>\n'  # open a sub-list
-          # print entries for immediate sub-pages in $NAV_TREE order
-          for item in $NAV_TREE
-          do
-            # If $i with the trailing slash removed starts like $nav_item and
-            # then contains additional characters but no addititonal slash,
-            # i.e., is an immediate sub-page to $nav_item…
-            if printf '%s' "${item%/}" | grep -q "^${nav_item}[^/][^/]*\$"  # \ before $ necessary?
-            then
-              item_path="${lang}/${DIR_UP}${backpath}${item}"  # Is this sane?
-              item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
-              printf \
-                '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
-                "$item_path" "$item_label"
-            fi
-          done
-          unset item item_path item_label
-          printf '</ul>\n' # close the sub-list
-        fi
+        # Create entries for immediate sub-pages as needed
+        _has_subpages "$nav_item" && _mk_nav_subpages "$nav_item"
+        
         printf '</li>\n'  # Close entry for $nav_item
       fi  
     else
