@@ -54,18 +54,18 @@ declare -r OUTPUT_DIR=output
 declare -r IND1='  '  # One level equals two spaces.
 declare -r IND2="${IND1}${IND1}"
 declare -r IND3="${IND2}${IND1}"
-declare -r #IND4="${IND3}${IND1}"
+# declare -r IND4="${IND3}${IND1}"
 
 ## Misc
-declare -r COPYRIGHT_HOLDERS='The Dragora Team'
-declare -r COPYRIGHT_YEARS='2019, 2020'
-declare -r DIR_UP='../'
-declare -r SEPARATOR='|'  # Used in <title></title>.
-declare -r SITE_TITLE=Dragora
-declare -r TZ=UTC
+COPYRIGHT_HOLDERS='The Dragora Team'
+COPYRIGHT_YEARS='2019, 2020'
+DIR_UP='../'
+SEPARATOR='|'  # Used in <title></title>.
+SITE_TITLE=Dragora
+TIMEZONE=UTC
 
 ## Navigation layout
-declare -r NAV_TREE="/ \
+NAV_TREE="/ \
 news/ \
 get/ \
 get/mirrors/ \
@@ -559,7 +559,7 @@ do
 
     # Determine modification date (requires GNU version of `stat')
 
-    mod_date="$(TZ="$TZ" stat -c '%y' "$pg" | cut -d '.' -f 1) $TZ"
+    mod_date="$(TZ="$TIMEZONE" stat -c '%y' "$pg" | cut -d '.' -f 1) $TIMEZONE"
 
     # Action
     
