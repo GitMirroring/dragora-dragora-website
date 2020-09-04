@@ -227,8 +227,14 @@ _mk_nav_subpages() {
 _mk_nav_ng() {
   ## Compile HTML navigation menu
 
-  ind=
-  sub_nav=0
+  local ind=
+  local item=
+  local item_label=
+  local item_path=
+  local nav_item=
+  local nav_label=
+  local nav_path=
+  local sub_nav=0
 
   printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
   printf '%s<ul>\n' "$IND3"
@@ -237,7 +243,7 @@ _mk_nav_ng() {
   # pages are to appear in the navigation bar, and in a custom order.
   for nav_item in $NAV_TREE
   do
-    if [ "$nav_item" =  '/' ]
+    if [[ "$nav_item" =  '/' ]]
     then
       nav_path="${DIR_UP}${backpath}${lang}/"
       # This is for the Home page. This page doesn't reside in a dedicated
@@ -252,7 +258,7 @@ _mk_nav_ng() {
     nav_label="$(_get_page_title \
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
-    if [ "${nav_item%/}" = "${pg_path_out#*/}" ]  # Menu on current page
+    if [[ "${nav_item%/}" = "${pg_path_out#*/}" ]]  # Menu on current page
     then
       if _is_subpage "$nav_item"
       then
@@ -263,7 +269,7 @@ _mk_nav_ng() {
 
           # Only when dealing with "$nav_item" itself, display entries for all
           # immedate sub-pages as well.
-          if [ "$item" = "$nav_item" ]
+          if [[ "$item" = "$nav_item" ]]
           then
             printf '<ul>\n'
             printf '<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
@@ -284,7 +290,7 @@ _mk_nav_ng() {
             printf '%s' "$item" | grep -q "^${nav_item}..*" && continue
 
             # Ignore top-level page in $nav_item's path
-            [ "$item" =  "${nav_item%%/*}/" ] && continue
+            [[ "$item" =  "${nav_item%%/*}/" ]] && continue
           
             # Detect parent pages of $nav_item and create entries
             if printf '%s' "$item" | grep -q "^${nav_item%%/*}"
@@ -300,7 +306,6 @@ _mk_nav_ng() {
             fi
           fi
         done
-        unset item
       else
         # Display entry for $nav_item
         printf \
@@ -314,7 +319,7 @@ _mk_nav_ng() {
       fi  
     else
       # Only show items for top-level pages, i.e.: If $nav_item represents a
-      # sub-page, ignore it.
+      # sub-page (of any kind), ignore it.
       _is_subpage "$nav_item" || \
       printf '<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
         "$nav_path" "$nav_label"
@@ -324,8 +329,6 @@ _mk_nav_ng() {
   printf '%s</ul>\n' "$IND3"
   printf '%s</div> <!-- close site_nav -->\n' "$IND2"
   printf '%s<div class="main" role="main">\n' "$IND2"
-
-  unset ind nav_item nav_label nav_path sub_nav
 }
 
 _mk_footer() {
