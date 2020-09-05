@@ -200,9 +200,6 @@ _mk_nav() {
     printf '            <ul>\n'
     printf '              <li><div class="site_nav_item"><a href="%stestbed/coffee/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/coffee/index.html.in")"
     printf '              <li><div class="site_nav_item"><a href="%stestbed/icecream/">%s</a></div>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/icecream/index.html.in")"
-    printf '                <ul>'
-    printf '                  <li><div class="site_nav_item"><a href="%stestbed/icecream/vanilla/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/icecream/vanilla/index.html.in")"
-    printf '                </ul>\n'
     printf '              </li>\n'
     printf '            </ul>\n'
     printf '          </li>\n'
