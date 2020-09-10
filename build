@@ -320,7 +320,8 @@ _mk_nav_ng() {
     nav_label="$(_get_page_title \
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
-    if [[ "${nav_item%/}" = "$current_pg" ]]
+    if [[ "${nav_item%/}" = "$current_pg" ]] || \
+      [[ "$nav_item" = '/' && "$current_pg" = "$lang" ]] 
     then
       if _is_subpage "$nav_item"
       then
@@ -441,7 +442,7 @@ _mk_nav_ng() {
         _has_subpages "$nav_item" && _mk_nav_subpages "$nav_item"
         
         printf '</li>\n'
-      fi  
+      fi
     else  # $nav_item is not the current page.
       # Only show items for top-level pages, i.e., if $nav_item represents a
       # sub-page (of any kind), ignore it.
