@@ -7,7 +7,6 @@ pre-merge
   * Get the class for selected items (i.e., the current page) right in the
     stylesheet. Then use it in the build script instead of specifying the
     style inline.
-  * Make sure the Home page is also highlighted when it is the current page.
   * Work out indentation of the HTML source for deeper nestings.
   * Unentangle printing debugging comments into the HTML source from the actual
     code generating the menu and comment them in the script when everything is
