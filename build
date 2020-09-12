@@ -694,9 +694,8 @@ _set_backpath() {
 ## Environment checks
 
 _probe_toolbox || _abort
-_probe_dirs_files || { _cleanup; _abort; }
-
 mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || _abort
+_probe_dirs_files || { _cleanup; _abort; }
 
 
 ## Remove page directories from $OUTPUT_DIR, then rsync static files
