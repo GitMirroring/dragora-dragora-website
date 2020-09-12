@@ -298,9 +298,6 @@ _mk_nav_ng() {
   printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
   printf '%s<ul>\n' "$IND3"
 
-  printf '\n%s\n\n' \
-    '<!-- ================================================================= -->'
-
   # Looping on predefined targets in a predefined order because only certain
   # pages are to appear in the navigation bar, and in a custom order.
   for nav_item in $NAV_TREE
@@ -357,9 +354,12 @@ _mk_nav_ng() {
           #   Indentation level: 1 3 5 7…
 
           # When entering a deeper nesting level, open a sub-list.
-          [[ "$sublevel_curr" -gt "$sublevel_prev" ]] && \
-            printf '%s<ul><!-- OPEN sublevel %s -->\n' \
-              "${ind_base}${ind_sublevel}" "$sublevel_curr"
+          if [[ "$sublevel_curr" -gt "$sublevel_prev" ]]
+          then
+            printf '%s<ul>'  "${ind_base}${ind_sublevel}"
+#            printf '<!-- OPEN sublevel %s -->' "$sublevel_curr"  # DEBUG
+            printf '\n'
+          fi
 
           # When entering a nesting level less deep, close a sub-list.
           # This happens/needs to be done when any parent page has siblings that
@@ -370,22 +370,20 @@ _mk_nav_ng() {
 
           if [[ "$sublevel_curr" -lt "$sublevel_prev" ]]
           then
-#            ind_sublevel="$(_mk_indent \
-#              "$((sublevel_prev + (sublevel_prev - 1)))")"
-
             local sp="$sublevel_prev"
             while [[ "$sp" -gt "$sublevel_curr" ]]
             do
-            sublevels_preclosed="$((sublevels_preclosed + 1))"
-            ind_sublevel="$(_mk_indent \
-              "$((sp + (sp - 1)))")"
+              sublevels_preclosed="$((sublevels_preclosed + 1))"
+              ind_sublevel="$(_mk_indent "$((sp + (sp - 1)))")"
 
-            printf '%s</ul><!-- PRE-CLOSE sublevel %s -->\n' \
-              "${ind_base}${ind_sublevel}" "$sp"
-            printf '%s</li><!-- close item -->\n' "${ind_base}${ind_sublevel%"$IND1"}"
+              printf '%s</ul>' "${ind_base}${ind_sublevel}"
+#              printf '<!-- PRE-CLOSE sublevel %s -->' "$sp"  # DEBUG
+              printf '\n'
+              printf '%s</li>' "${ind_base}${ind_sublevel%"$IND1"}"
+#              printf '<!-- close item -->'  # DEBUG
+              printf '\n'
 
-            sp="$((sp - 1))"
-            
+              sp="$((sp - 1))"
             done
 
             # Reset indentation level to current sub-level
@@ -399,8 +397,9 @@ _mk_nav_ng() {
 
           if [[ "$item" = "$nav_item" ]]
           then
-            printf '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div><!--PING-->' \
+            printf '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
               "${ind_base}${ind_sublevel}$IND1" "$nav_path" "$nav_label"
+#            printf '<!-- BEGIN sub-pages -->'  # DEBUG
 
             _has_subpages "$item" && \
               _mk_nav_subpages "$item" "${ind_base}${ind_sublevel}$IND2" && \
@@ -408,7 +407,9 @@ _mk_nav_ng() {
                 # I.e., only indent the closing </li> if there are sub-pages and
                 # it will thus be one a line of its own.
 
-            printf '</li><!--PONG-->\n'
+            printf '</li>'
+#            printf '<!-- END sub-pages -->'  # DEBUG
+            printf '\n'
           # Other pages in $nav_item's path:
           elif printf '%s' "$item" | grep -q "^${nav_item%%/*}" 
           then
@@ -461,17 +462,22 @@ _mk_nav_ng() {
         for ((i=sublevel_curr; i>0; i--))
         do
           ind_sublevel="$(_mk_indent "$((i + (i - 1)))")"
-          printf \
-            '%s</ul><!-- CLOSE sublevel %s -->\n%s</li><!-- close item -->\n' \
-              "${ind_base}${ind_sublevel}" "$i" "${ind_base}${ind_sublevel%"$IND1"}"
-              # ${ind_sublevel%  } reduces indentation to the previous
-              # sub-level, as is appropriate for the closing tag of the
-              # <li></li> container.
+          printf '%s</ul>' "${ind_base}${ind_sublevel}"
+#          printf '<!-- CLOSE sublevel %s -->' "$i"  # DEBUG
+          printf '\n'
+          printf '%s</li>' "${ind_base}${ind_sublevel%"$IND1"}"
+#          printf '<!-- close item -->'  # DEBUG
+          printf '\n'
+
+          # ${ind_sublevel%"$IND1"} reduces indentation to the previous
+          # sub-level, as is appropriate for the closing tag of the <li></li>
+          # container.
         done      
       else  # $nav_item matches the current page but is not a sub-page.
         printf \
-          '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div><!--PING-->' \
+          '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
             "${ind_base}" "$nav_path" "$nav_label"
+#        printf '<!-- BEGIN sub-pages -->'  # DEBUG
 
         # Create entries for immediate sub-pages as needed
         _has_subpages "$nav_item" && \
@@ -480,7 +486,9 @@ _mk_nav_ng() {
             # I.e., only indent the closing </li> if there are sub-pages and
             # it will thus be one a line of its own.
 
-        printf '</li><!--PONG-->\n'
+        printf '</li>'
+#        printf '<!-- END sub-pages -->'  # DEBUG
+        printf '\n'
       fi
     else  # $nav_item is not the current page.
       # Only show items for top-level pages, i.e., if $nav_item represents a
@@ -499,9 +507,6 @@ _mk_nav_ng() {
     fi
   done
 
-  printf '\n%s\n\n' \
-    '<!-- ================================================================= -->'
-     
   printf '%s</ul>\n' "$IND3"
   printf '%s</div> <!-- close site_nav -->\n' "$IND2"
   printf '%s<div class="main" role="main">\n' "$IND2"
