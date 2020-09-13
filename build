@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 #
 # build
 #
@@ -21,48 +21,72 @@
 # limitations under the License. 
 
 
-#### "CONSTANTS" ####
+#### CONSTANTS ####
 
-PROGNAME=build
-TOOLS='cmp cut grep mkdir sed sort rm rsync wc'
-GNU_TOOLS='find stat'
+declare -r PROGNAME=build
+declare -r TOOLS='cmp cut grep mkdir sed sort rm rsync wc'
+declare -r GNU_TOOLS='find stat'
 
 ## Source directories and files
-SOURCE_DIR=source
-COMMON_DIR="$SOURCE_DIR"/common
-PAGES_DIR="$SOURCE_DIR"/pages
-PAGES_DIR_MASTER="$PAGES_DIR"/en
-TMP_DIR="$SOURCE_DIR"/tmp
-FOOTER_PARAMS=footer_params
-HEADER_PARAMS=header_params
-INDEX_PAGE=index.html.in
+declare -r SOURCE_DIR=source
+declare -r COMMON_DIR="$SOURCE_DIR"/common
+declare -r PAGES_DIR="$SOURCE_DIR"/pages
+declare -r PAGES_DIR_MASTER="$PAGES_DIR"/en
+declare -r TMP_DIR="$SOURCE_DIR"/tmp
+declare -r FOOTER_PARAMS=footer_params
+declare -r HEADER_PARAMS=header_params
+declare -r INDEX_PAGE=index.html.in
 
 ## Common directories and files
-CSS_DIR=css
-STYLESHEET=main.css
-STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
-IMG_DIR=img
-FAVICON=dragora.ico
-FAVICON_PATH="$IMG_DIR/$FAVICON"
-LOGO=dragora_logo.png
-LOGO_PATH="$IMG_DIR/$LOGO"
+declare -r CSS_DIR=css
+declare -r STYLESHEET=main.css
+declare -r STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
+declare -r IMG_DIR=img
+declare -r FAVICON=dragora.ico
+declare -r FAVICON_PATH="$IMG_DIR/$FAVICON"
+declare -r LOGO=dragora_logo.png
+declare -r LOGO_PATH="$IMG_DIR/$LOGO"
 
 ## Output directory
-OUTPUT_DIR=output
+declare -r OUTPUT_DIR=output
 
 ## HTML output indentation
-IND1='  '  # One level equals two spaces.
-IND2="${IND1}${IND1}"
-IND3="${IND2}${IND1}"
-#IND4="${IND3}${IND1}"
+declare -r IND1='  '  # One level equals two spaces.
+declare -r IND2="${IND1}${IND1}"
+declare -r IND3="${IND2}${IND1}"
+declare -r IND4="${IND3}${IND1}"
 
 ## Misc
-COPYRIGHT_HOLDERS='The Dragora Team'
-COPYRIGHT_YEARS='2019, 2020'
-DIR_UP='../'
-SEPARATOR='|'  # Used in <title></title>.
-SITE_TITLE=Dragora
-TZ=UTC
+declare -r COPYRIGHT_HOLDERS='The Dragora Team'
+declare -r COPYRIGHT_YEARS='2019, 2020'
+declare -r DIR_UP='../'
+declare -r SEPARATOR='|'  # Used in <title></title>.
+declare -r SITE_TITLE=Dragora
+declare -r TIMEZONE=UTC
+
+## Navigation layout
+declare -r NAV_TREE="/ \
+news/ \
+get/ \
+get/mirrors/ \
+doc/ \
+contribute/ \
+contribute/donate/ \
+community/ \
+report_bug/ \
+devel/ \
+testbed/ \
+testbed/tea/ \
+testbed/tea/black/ \
+testbed/tea/black/assam/ \
+testbed/tea/black/darjeeling/ \
+testbed/tea/green/ \
+testbed/tea/green/sencha/ \
+testbed/tea/green/matcha/ \
+testbed/icecream/ \
+testbed/icecream/strawberry/
+testbed/icecream/vanilla/
+testbed/icecream/vanilla/deep/"
 
 
 #### GLOBAL VARIABLES ####  
@@ -78,7 +102,6 @@ page_title=
 pg=
 pg_basename_in=
 pg_basename_out=
-pg_branch=
 pg_path_in=
 pg_path_out=
 sublevel=
@@ -122,6 +145,26 @@ _get_regular_pages() {
     -type f -name '*.html.in' -print
 }
 
+_has_subpages() {
+  ## Tell whether a page has sub-pages
+
+  arg="$1"
+
+  for i in $NAV_TREE
+  do
+    printf '%s' "$i" | grep -q "^${arg}..*" && { unset arg i; return 0; }
+  done
+  unset arg i
+  return 1
+}
+
+_is_subpage() {
+  ## Tell whether a page is a sub-page
+
+  printf '%s' "$1" | grep -q '/..*/' && return 0
+  return 1
+}
+
 _mk_clean() {
   ## Remove page directories from $OUTPUT_DIR
 
@@ -160,55 +203,313 @@ _mk_header() {
   printf '%s<div class="torso">\n' "$IND1"
 }
 
+_mk_indent() {
+  ## Create an indentation string for a given level
+
+  local i=
+  local ind=
+  local level="$1"
+  
+  for ((i=0; i<level; i++))
+  do
+    ind="${ind}${IND1}"
+  done
+  
+  printf '%s' "$ind"
+}
+
+_mk_nav_subpages() {
+  ## Create entries for immediate sub-pages of a given page in the site
+  ## navigation
+
+  local ind="$2"
+  local parent="$1"
+  local sub_item=
+  local sub_item_path=
+  local sub_item_label=
+
+  printf '\n%s<ul>\n' "$ind"
+
+  # Print entries for immediate sub-pages in $NAV_TREE order.
+  for sub_item in $NAV_TREE
+  do
+    # If $i with the trailing slash removed starts like $parent and then
+    # contains additional characters but no addititonal slash, i.e., is an
+    # immediate sub-page to $parent…
+    if printf '%s' "${sub_item%/}" | grep -q "^${parent}[^/][^/]*\$"  # \ before $ necessary?
+    then
+      sub_item_path="${backpath}${sub_item}"
+      sub_item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${sub_item}/index.html.in")"
+      printf \
+        '%s<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
+        "${ind}${IND1}" "$sub_item_path" "$sub_item_label"
+    fi
+  done
+  printf '%s</ul>\n' "$ind"
+}
+
+_mk_nav_matchlevel() {
+  ## Count up to which field two paths match
+
+  local path1="$1" 
+  local path2="$2"
+  local fx=
+  local fy=
+  local field=1
+  local match_level=0
+  
+  while true
+  do
+    fx="$(printf '%s' "${path1%/}" | cut -d '/' -f "$field")"
+    fy="$(printf '%s' "${path2%/}" | cut -d '/' -f "$field")"
+    if [[ -z "$fx" ]] || [[ -z "$fy" ]]
+    then
+      break
+    fi
+    if [[ "$fx" = "$fy" ]]
+    then
+      match_level="$((match_level + 1))"
+    else
+      break
+    fi
+    field="$((field + 1))"
+  done
+  
+  printf '%d' "$match_level"
+}
+
 _mk_nav() {
   ## Compile HTML navigation menu
-  
-  printf '      <div class="site_nav" role="navigation">\n'
-  printf '        <ul>\n'
-  printf '          <li><div class="site_nav_item"><a href="%s/">%s</a></div></li>\n' "${DIR_UP}${backpath}${lang}"  "$(_get_page_title "${PAGES_DIR}/${lang}/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%snews/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/news/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%sget/">%s</a></div>' "${backpath%}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/index.html.in")"
-  if [ "$pg_branch" = get ]
-  then
-    printf '\n'
-    printf '            <ul>\n'
-    printf '              <li><div class="site_nav_item"><a href="%sget/mirrors/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/get/mirrors/index.html.in")"
-    printf '            </ul>\n'
-    printf '          </li>\n'
-  else
-    printf '</li>\n'
-  fi
-  printf '          <li><div class="site_nav_item"><a href="%sdoc/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/doc/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%scontribute/">%s</a></div>' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/index.html.in")"
-  if [ "$pg_branch" = contribute ]
-  then
-    printf '\n'
-    printf '            <ul>\n'
-    printf '              <li><div class="site_nav_item"><a href="%scontribute/donate/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/contribute/donate/index.html.in")"
-    printf '            </ul>\n'
-    printf '          </li>\n'
-  else
-    printf '</li>\n'
-  fi
-  printf '          <li><div class="site_nav_item"><a href="%scommunity/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/community/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%sreport_bug/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/report_bug/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%sdevel/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/devel/index.html.in")"
-  printf '          <li><div class="site_nav_item"><a href="%stestbed/">%s</a></div>' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/index.html.in")"
-  if [ "$pg_branch" = testbed ]
-  then
-    printf '\n'
-    printf '            <ul>\n'
-    printf '              <li><div class="site_nav_item"><a href="%stestbed/coffee/">%s</a></div></li>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/coffee/index.html.in")"
-    printf '              <li><div class="site_nav_item"><a href="%stestbed/icecream/">%s</a></div>\n' "${backpath}" "$(_get_page_title "${PAGES_DIR}/${lang}/testbed/icecream/index.html.in")"
-    printf '              </li>\n'
-    printf '            </ul>\n'
-    printf '          </li>\n'
-  else
-    printf '</li>\n'
-  fi
-  printf '        </ul>\n'
-  printf '      </div> <!-- close site_nav -->\n'
-  printf '      <div class="main" role="main">\n'
+
+  local current_pg="${pg_path_out#*/}"
+  local ind_base="$IND4"
+  local ind_sublevel=
+  local item=
+  local item_label=
+  local item_path=
+  local nav_item=
+  local nav_label=
+  local nav_path=
+  local sublevels_preclosed=0
+  local sublevel_prev=0
+  local sublevel_curr=
+  local sublevel_self=
+
+  printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
+  printf '%s<ul>\n' "$IND3"
+
+  # Looping on predefined targets in a predefined order because only certain
+  # pages are to appear in the navigation bar, and in a custom order.
+  for nav_item in $NAV_TREE
+  do
+    ind_sublevel="${ind_base}"
+    
+    if [[ "$nav_item" =  '/' ]]
+    then
+      nav_path="${DIR_UP}${backpath}${lang}/"
+      # This is for the Home page. This page doesn't reside in a dedicated
+      # directory like the other pages do. Instead, it resides one level above
+      # them, directly in "${PAGES_DIR}/${lang}". This is why it needs an
+      # additonal "$DIR_UP" added to its backpath and its $nav_path merely
+      # consists of dots and slashes.
+    else
+      nav_path="${backpath}${nav_item}"
+    fi
+    nav_label="$(_get_page_title \
+      "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
+
+    if [[ "${nav_item%/}" = "$current_pg" ]] || \
+      [[ "$nav_item" = '/' && "$current_pg" = "$lang" ]] 
+    then
+      if _is_subpage "$nav_item"
+      then
+        sublevel_self="$(printf '%s' "${nav_item%/}" | tr -dc '/' | wc -c)"
+
+        # Make entries for parent pages in $nav_item's path – excluding the
+        # top-level page – as well as an entry for $nav_item itself, including
+        # its immediate sub-pages.
+        for item in $NAV_TREE
+        do
+          sublevel_curr="$(printf '%s' "${item%/}" | tr -dc '/' | wc -c)"
+
+          # Ignore the top-level page in $nav_item's path
+          [[ "$sublevel_curr" =  0 ]] && continue
+
+          # Ignore anything that is a sub-page to $nav_item or its siblings
+          [[ "$sublevel_curr" -gt "$sublevel_self" ]] && continue
+
+          # Ignore "non-linear" sub-pages in $nav_item's path:
+          # Determine a path match level between $nav_item and $item.
+          # E.g., for testbed/tea* and testbed/icecream*, it would be 1.
+          # Pages for which the sublevel is bigger than the match level shall
+          # be ignored.
+          match_level="$(_mk_nav_matchlevel "$nav_item" "$item")"
+          [[ "$sublevel_curr" -gt "$match_level" ]] && continue
+
+          ind_sublevel="$(_mk_indent \
+            "$((sublevel_curr + (sublevel_curr - 1)))")"
+          # Sub-levels of pages and required indentation levels relate as
+          # follows:
+          #   Sub-level:         1 2 3 4…
+          #   Indentation level: 1 3 5 7…
+
+          # When entering a deeper nesting level, open a sub-list.
+          if [[ "$sublevel_curr" -gt "$sublevel_prev" ]]
+          then
+            printf '%s<ul>'  "${ind_base}${ind_sublevel}"
+#            printf '<!-- OPEN sublevel %s -->' "$sublevel_curr"  # DEBUG
+            printf '\n'
+          fi
+
+          # When entering a nesting level less deep, close a sub-list.
+          # This happens/needs to be done when any parent page has siblings that
+          # come after the current page in $NAV_TREE.
+          # This affects closing sub-lists at the end. Thus, pre-closed
+          # sub-levels are later substracted from the final sub-level used for
+          # bulk-closing open sub-lists.
+
+          if [[ "$sublevel_curr" -lt "$sublevel_prev" ]]
+          then
+            local sp="$sublevel_prev"
+            while [[ "$sp" -gt "$sublevel_curr" ]]
+            do
+              sublevels_preclosed="$((sublevels_preclosed + 1))"
+              ind_sublevel="$(_mk_indent "$((sp + (sp - 1)))")"
+
+              printf '%s</ul>' "${ind_base}${ind_sublevel}"
+#              printf '<!-- PRE-CLOSE sublevel %s -->' "$sp"  # DEBUG
+              printf '\n'
+              printf '%s</li>' "${ind_base}${ind_sublevel%"$IND1"}"
+#              printf '<!-- close item -->'  # DEBUG
+              printf '\n'
+
+              sp="$((sp - 1))"
+            done
+
+            # Reset indentation level to current sub-level
+            ind_sublevel="$(_mk_indent \
+              "$((sublevel_curr + (sublevel_curr - 1)))")"
+            # Thid comes out at the same indentation level as the closing </li>
+            # above because <li> always gets an additional $IND1 infront of it.
+            # The next <li> at $sublevel_curr is printed within the same
+            # iteration as the closing </li> above.
+          fi
+
+          if [[ "$item" = "$nav_item" ]]
+          then
+            printf '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
+              "${ind_base}${ind_sublevel}$IND1" "$nav_path" "$nav_label"
+#            printf '<!-- BEGIN sub-pages -->'  # DEBUG
+
+            _has_subpages "$item" && \
+              _mk_nav_subpages "$item" "${ind_base}${ind_sublevel}$IND2" && \
+                printf "${ind_base}${ind_sublevel}$IND1"
+                # I.e., only indent the closing </li> if there are sub-pages and
+                # it will thus be one a line of its own.
+
+            printf '</li>'
+#            printf '<!-- END sub-pages -->'  # DEBUG
+            printf '\n'
+          # Other pages in $nav_item's path:
+          elif printf '%s' "$item" | grep -q "^${nav_item%%/*}" 
+          then
+            item_path="${backpath}${item}"
+            item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
+
+            if [[ "$sublevel_curr" -eq "$sublevel_self" ]]  # Handle siblings
+            then
+              printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
+                "${ind_base}${ind_sublevel}$IND1" "$item_path" "$item_label"
+            elif [[ "$sublevel_curr" -lt "$sublevel_self" ]]  # Handle parents
+            then
+              printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div>' \
+                "${ind_base}${ind_sublevel}$IND1" "$item_path" "$item_label"
+              
+              # Close list item immediately for parents for which no sub-pages
+              # shall be printed (i.e., siblings at a lower sub-level, where
+              # sub-pages would be "non-linear" pages.).
+              [[ "$sublevel_curr" -eq "$match_level" ]] && printf '</li>'
+              printf '\n'
+            fi
+          fi
+          sublevel_prev="$sublevel_curr"
+        done
+
+        # Close all open sub-lists
+        #
+        # The problems here are:
+        # 
+        # A) sublevel_curr might well be one of an ignored $item that has deeper
+        #    nesting than the last $item that wasn't ignored! We need to
+        #    prevent those deeper nesting levels from leaking through.
+        # 
+        # B) Sub-levels that have been pre-closed (see above) need to be counted
+        #    out before bulk-closing open sub-lists.
+        #
+        # In the current context, there the deepest meaningful sublevel is
+        # $sublevel_self. If $sublevel_curr is greater than $sublevel_self,
+        # we're getting $sublevel_curr from an ignored page at a deeper nesting
+        # level. In this case $sublevel_curr will be reset to $sublevel_self.
+        #
+        # In order to determine the curroce amount of list closings needed, the
+        # number of occasions on which sub-lists were pre-closed (which has been
+        # recorded) will be substracted from $sublevel_curr.
+        
+        local i=
+        [[ "$sublevel_curr" -gt "$sublevel_self" ]] \
+          && sublevel_curr="$sublevel_self"
+        sublevel_curr="$((sublevel_curr - sublevels_preclosed))"
+        for ((i=sublevel_curr; i>0; i--))
+        do
+          ind_sublevel="$(_mk_indent "$((i + (i - 1)))")"
+          printf '%s</ul>' "${ind_base}${ind_sublevel}"
+#          printf '<!-- CLOSE sublevel %s -->' "$i"  # DEBUG
+          printf '\n'
+          printf '%s</li>' "${ind_base}${ind_sublevel%"$IND1"}"
+#          printf '<!-- close item -->'  # DEBUG
+          printf '\n'
+
+          # ${ind_sublevel%"$IND1"} reduces indentation to the previous
+          # sub-level, as is appropriate for the closing tag of the <li></li>
+          # container.
+        done      
+      else  # $nav_item matches the current page but is not a sub-page.
+        printf \
+          '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
+            "${ind_base}" "$nav_path" "$nav_label"
+#        printf '<!-- BEGIN sub-pages -->'  # DEBUG
+
+        # Create entries for immediate sub-pages as needed
+        _has_subpages "$nav_item" && \
+          _mk_nav_subpages "$nav_item" "${ind_base}$IND1" && \
+            printf "${ind_base}"
+            # I.e., only indent the closing </li> if there are sub-pages and
+            # it will thus be one a line of its own.
+
+        printf '</li>'
+#        printf '<!-- END sub-pages -->'  # DEBUG
+        printf '\n'
+      fi
+    else  # $nav_item is not the current page.
+      # Only show items for top-level pages, i.e., if $nav_item represents a
+      # sub-page (of any kind), ignore it.
+      _is_subpage "$nav_item" && continue
+      
+      printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div>' \
+        "${ind_base}" "$nav_path" "$nav_label"
+        
+      # If $current_pg and $nav_item have a match_level of 1, i.e., this is
+      # the top-level page in $nav_item's path, don't close the list item
+      # here.
+      match_level="$(_mk_nav_matchlevel "$nav_item" "$current_pg")"
+      [[ "$match_level" -eq 1 ]] || printf '</li>'
+      printf '\n'
+    fi
+  done
+
+  printf '%s</ul>\n' "$IND3"
+  printf '%s</div> <!-- close site_nav -->\n' "$IND2"
+  printf '%s<div class="main" role="main">\n' "$IND2"
 }
 
 _mk_footer() {
@@ -393,9 +694,8 @@ _set_backpath() {
 ## Environment checks
 
 _probe_toolbox || _abort
-_probe_dirs_files || { _cleanup; _abort; }
-
 mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || _abort
+_probe_dirs_files || { _cleanup; _abort; }
 
 
 ## Remove page directories from $OUTPUT_DIR, then rsync static files
@@ -423,22 +723,13 @@ do
 
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
-    pg_branch="$(printf '%s' "$pg_path_in" | \
-      sed -e "s,${PAGES_DIR}/${lang}/*,," -e 's,/[^/][^/]*$,,')"
-    # The language-specific index page is not in any branch (i.e., $pg_path_in
-    # has no trailing slash in this case). The `sed' command above ensures that
-    # $pg_branch will be empty for the index page but have a meaningful value
-    # otherwise.
-    # The second expression removes everything from the last slash until the end
-    # of the string. This is to allow for an arbitrary level of sub-branches.
-    # Branch here is defined as the directory path leading to a certain
-    # index.html.in file, with the last directory in that path removed.
+#    echo "$pg_path_out"  # DEBUG
 
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
     sublevel="$(printf '%s' "$pg_path_out" | sed 's/[^\/]//g' | wc -m)"
-    _set_backpath
+    _set_backpath  # makes use of $sublevel
 
     # these should, maybe, be 'local' to _mk_header
     css_path="${DIR_UP}${backpath}${STYLESHEET_PATH}"
@@ -453,13 +744,13 @@ do
 
     # Determine modification date (requires GNU version of `stat')
 
-    mod_date="$(TZ="$TZ" stat -c '%y' "$pg" | cut -d '.' -f 1) $TZ"
+    mod_date="$(TZ="$TIMEZONE" stat -c '%y' "$pg" | cut -d '.' -f 1) $TIMEZONE"
 
     # Action
     
     mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
-    { _mk_header && _mk_nav "$pg_path_in" && _mk_pretty "$pg" && _mk_footer; } \
+    { _mk_header && _mk_nav && _mk_pretty "$pg" && _mk_footer; } \
       > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
   done
 done

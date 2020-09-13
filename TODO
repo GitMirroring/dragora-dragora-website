@@ -1,0 +1,12 @@
+Dragora website TODO
+====================
+
+post-merge
+----------
+
+  * Bash-ify the rest of the script.
+  * Make building test pages ("testbed") optional.
+  * Get the class for selected items (i.e., the current page) right in the
+    stylesheet. Then use it in the build script instead of specifying the
+    style inline.
+  * Re-assess the HTML document type.
