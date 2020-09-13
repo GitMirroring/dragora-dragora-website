@@ -153,7 +153,11 @@ _has_subpages() {
 
   for item in $NAV_TREE
   do
-    [[ "$item" =~ ^${pg}..* ]] && return 0
+    [[ "$item" =~ ^"${pg}"..* ]] && return 0
+    # Quote the variable substitution is not actually necessary because
+    # substitutions occur before the comparison. Still, quoting serves as a
+    # nice reminder that the substitution is not part of the actual regex.
+    # (Quotes will be stripped on substitution.)
   done
   return 1
 }
@@ -237,7 +241,7 @@ _mk_nav_subpages() {
     # If $sub_item with the trailing slash removed starts like $parent and then
     # contains additional characters but no addititonal slash, i.e., is an
     # immediate sub-page to $parent…
-    if [[ "${sub_item%/}" =~ ^${parent}[^/][^/]*$ ]]
+    if [[ "${sub_item%/}" =~ ^"${parent}"[^/][^/]*$ ]]
     then
       sub_item_path="${backpath}${sub_item}"
       sub_item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${sub_item}/index.html.in")"
@@ -412,7 +416,7 @@ _mk_nav() {
 #            printf '<!-- END sub-pages -->'  # DEBUG
             printf '\n'
           # Other pages in $nav_item's path:
-          elif printf '%s' "$item" | grep -q "^${nav_item%%/*}" 
+          elif [[ "$item" =~ ^"${nav_item%%/*}" ]] 
           then
             item_path="${backpath}${item}"
             item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
