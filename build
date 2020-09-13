@@ -234,10 +234,10 @@ _mk_nav_subpages() {
   # Print entries for immediate sub-pages in $NAV_TREE order.
   for sub_item in $NAV_TREE
   do
-    # If $i with the trailing slash removed starts like $parent and then
+    # If $sub_item with the trailing slash removed starts like $parent and then
     # contains additional characters but no addititonal slash, i.e., is an
     # immediate sub-page to $parent…
-    if printf '%s' "${sub_item%/}" | grep -q "^${parent}[^/][^/]*\$"  # \ before $ necessary?
+    if [[ "${sub_item%/}" =~ ^${parent}[^/][^/]*$ ]]
     then
       sub_item_path="${backpath}${sub_item}"
       sub_item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${sub_item}/index.html.in")"
