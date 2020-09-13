@@ -728,7 +728,8 @@ do
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
-    sublevel="$(printf '%s' "$pg_path_out" | sed 's/[^\/]//g' | wc -m)"
+    sublevel="$(printf '%s' "$pg_path_out" | tr -dc '/' | wc -c)"
+
     _set_backpath  # makes use of $sublevel
 
     # these should, maybe, be 'local' to _mk_header
@@ -739,7 +740,6 @@ do
     # Determine page title
       
     page_title="$(_get_page_title "$pg")"
-    
     title="$SITE_TITLE $SEPARATOR $page_title"
 
     # Determine modification date (requires GNU version of `stat')
