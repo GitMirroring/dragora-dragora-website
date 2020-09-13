@@ -168,12 +168,13 @@ _is_subpage() {
 _mk_clean() {
   ## Remove page directories from $OUTPUT_DIR
 
-  for d in $(_get_lang_dirs)
+  local dir=
+
+  for dir in $(_get_lang_dirs)
   do
-    rm -rf "${OUTPUT_DIR:?}/$d" || \
-      { _perr "cannot remove directory -- '$OUTPUT_DIR/$d'"; return 1; } 
+    rm -rf "${OUTPUT_DIR:?}/$dir" || \
+      { _perr "cannot remove directory -- '$OUTPUT_DIR/$dir'"; return 1; } 
   done
-  unset d
 }
 
 _mk_header() {
