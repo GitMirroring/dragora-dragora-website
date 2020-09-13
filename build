@@ -148,13 +148,13 @@ _get_regular_pages() {
 _has_subpages() {
   ## Tell whether a page has sub-pages
 
-  arg="$1"
+  local item=
+  local pg="$1"
 
-  for i in $NAV_TREE
+  for item in $NAV_TREE
   do
-    printf '%s' "$i" | grep -q "^${arg}..*" && { unset arg i; return 0; }
+    [[ "$item" =~ ^${pg}..* ]] && return 0
   done
-  unset arg i
   return 1
 }
 
