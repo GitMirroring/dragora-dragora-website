@@ -161,7 +161,7 @@ _has_subpages() {
 _is_subpage() {
   ## Tell whether a page is a sub-page
 
-  printf '%s' "$1" | grep -q '/..*/' && return 0
+  [[ "$1" =~ /..*/ ]] && return 0
   return 1
 }
 
