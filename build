@@ -553,13 +553,14 @@ _probe_dirs_files() {
   # Printing error messages right away and only returning at the end because we
   # want to catch all missing files and directories at once.
 
-  # Local variables
-  d=
-  sd=
-  err=0
+  local d=
+  local f=
+  local pd=
+  local sd=
+  local err=0
 
   # Probe for top-level source directory
-  if [ ! -d "$SOURCE_DIR" ]
+  if [[ ! -d "$SOURCE_DIR" ]]
   then
      _perr "directory not found -- '$SOURCE_DIR'"
      err=1
@@ -567,7 +568,7 @@ _probe_dirs_files() {
     # Probe for sub-directories and files
     for d in "$COMMON_DIR" "$PAGES_DIR"
     do
-      if [ ! -d "$d" ]
+      if [[ ! -d "$d" ]]
       then
         _perr "directory not found -- '$d'"
         err=1
@@ -577,7 +578,7 @@ _probe_dirs_files() {
         "$COMMON_DIR")
           for sd in "$d/$CSS_DIR" "$d/$IMG_DIR"
           do
-            if [ ! -d "$sd" ]
+            if [[ ! -d "$sd" ]]
             then
               _perr "directory not found -- '$sd'"
               err=1
@@ -586,22 +587,22 @@ _probe_dirs_files() {
             case "$sd" in
               "$d/$CSS_DIR")
                 f="$d/$CSS_DIR/$STYLESHEET"
-                [ -f "$f" ] || { _perr "stylesheet not found -- '$f'"; err=1; }
+                [[ -f "$f" ]] || { _perr "stylesheet not found -- '$f'"; err=1; }
               ;;
               "$d/$IMG_DIR")
                 f="$d/$IMG_DIR/$FAVICON"
-                [ -f "$f" ] || { _perr "favicon not found -- '$f'"; err=1; }
+                [[ -f "$f" ]] || { _perr "favicon not found -- '$f'"; err=1; }
   
                 f="$d/$IMG_DIR/$LOGO"
-                [ -f "$f" ] || { _perr "logo not found -- '$f'"; err=1; }
+                [[ -f "$f" ]] || { _perr "logo not found -- '$f'"; err=1; }
               ;;
             esac
           done
         ;;
         "$PAGES_DIR")
-          [ -z "$(find "$PAGES_DIR" -mindepth 1 -maxdepth 1)" ] && \
+          [[ -z "$(find "$PAGES_DIR" -mindepth 1 -maxdepth 1)" ]] && \
             { _perr "directory must not be empty -- '$PAGES_DIR'"; err=1; }
-          if [ ! -d "$PAGES_DIR_MASTER" ]
+          if [[ ! -d "$PAGES_DIR_MASTER" ]]
           then
             _perr "master page directory not found -- '$PAGES_DIR_MASTER'"
             err=1
@@ -610,7 +611,7 @@ _probe_dirs_files() {
             for f in "$HEADER_PARAMS" "$FOOTER_PARAMS" "$INDEX_PAGE"
             do
               f="$PAGES_DIR_MASTER/$f"
-              [ -f "$f" ] || { _perr "file not found -- '$f'"; err=1; }
+              [[ -f "$f" ]] || { _perr "file not found -- '$f'"; err=1; }
               # Improve error message. 
             done
             # Determine if subtrees of all page directories are identical to
@@ -632,8 +633,7 @@ _probe_dirs_files() {
     done
   fi
     
-  [ "$err" -gt 0 ] && { unset d sd f pd err; return 1; }
-  unset d sd f pd err
+  [[ "$err" -gt 0 ]] && return 1
   return 0
 }
 
