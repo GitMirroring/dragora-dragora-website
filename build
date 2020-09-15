@@ -24,7 +24,7 @@
 #### CONSTANTS ####
 
 declare -r PROGNAME=build
-declare -r TOOLS='cmp cut grep mkdir sed sort rm rsync wc'
+declare -r TOOLS='cmp cut grep mkdir rm rsync sed sort tr wc'
 declare -r GNU_TOOLS='find stat'
 
 ## Source directories and files
@@ -640,15 +640,15 @@ _probe_dirs_files() {
 _probe_toolbox() {
   ## Probe for external commands
 
-  cmd=
-  err=0
-  gnu_version=
+  local cmd=
+  local err=0
+  local gnu_version=
 
   for cmd in $TOOLS $GNU_TOOLS
   do
     command -v "$cmd" >/dev/null || \
       { _perr "command not found -- '$cmd'"; err=1; }
-    [ -x "$(command -v "$cmd")" ] || \
+    [[ -x "$(command -v "$cmd")" ]] || \
         { _perr "command not executable -- '$(command -v "$cmd")'"; err=1; }
   done
   
@@ -667,16 +667,8 @@ _probe_toolbox() {
       { _perr "GNU version of command required -- '$cmd'"; err=1; }
   done
 
-  unset cmd gnu_version
-  
-  if [ "$err" -ne 0 ]
-  then
-    unset err
-    return 1
-  else
-    unset err
-    return 0
-  fi
+  [[ "$err" -ne 0 ]] && return 1
+  return 0
 }
 
 _set_backpath() {
