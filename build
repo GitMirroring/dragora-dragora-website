@@ -675,7 +675,7 @@ _set_backpath() {
 
   backpath=  # If you don't, the string will grow with every invocation.
 
-  while [ "$sublevel" -gt 0 ]
+  while [[ "$sublevel" -gt 0 ]]
   do
     backpath="${backpath}$DIR_UP"
     sublevel="$((sublevel-1))"
