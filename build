@@ -267,7 +267,7 @@ _mk_nav_matchlevel() {
   do
     fx="$(printf '%s' "${path1%/}" | cut -d '/' -f "$field")"
     fy="$(printf '%s' "${path2%/}" | cut -d '/' -f "$field")"
-    if [[ -z "$fx" ]] || [[ -z "$fy" ]]
+    if [[ -z "$fx" || -z "$fy" ]]
     then
       break
     fi
