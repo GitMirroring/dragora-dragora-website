@@ -338,7 +338,7 @@ _mk_nav() {
           sublevel_curr="$(printf '%s' "${item%/}" | tr -dc '/' | wc -c)"
 
           # Ignore the top-level page in $nav_item's path
-          [[ "$sublevel_curr" =  0 ]] && continue
+          [[ "$sublevel_curr" -eq 0 ]] && continue
 
           # Ignore anything that is a sub-page to $nav_item or its siblings
           [[ "$sublevel_curr" -gt "$sublevel_self" ]] && continue
