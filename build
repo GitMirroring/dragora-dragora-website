@@ -70,9 +70,9 @@ news/ \
 get/ \
 get/mirrors/ \
 doc/ \
+community/ \
 contribute/ \
 contribute/donate/ \
-community/ \
 report_bug/ \
 devel/ \
 testbed/ \
