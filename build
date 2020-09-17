@@ -65,28 +65,30 @@ declare -r SITE_TITLE=Dragora
 declare -r TIMEZONE=UTC
 
 ## Navigation layout
-declare -r NAV_TREE="/ \
-news/ \
-get/ \
-get/mirrors/ \
-doc/ \
-community/ \
-contribute/ \
-contribute/donate/ \
-report_bug/ \
-devel/ \
-testbed/ \
-testbed/tea/ \
-testbed/tea/black/ \
-testbed/tea/black/assam/ \
-testbed/tea/black/darjeeling/ \
-testbed/tea/green/ \
-testbed/tea/green/sencha/ \
-testbed/tea/green/matcha/ \
-testbed/icecream/ \
+declare -r NAV_TREE=(
+/
+news/
+get/
+get/mirrors/
+doc/
+community/
+contribute/
+contribute/donate/
+report_bug/
+devel/
+testbed/
+testbed/tea/
+testbed/tea/black/
+testbed/tea/black/assam/
+testbed/tea/black/darjeeling/
+testbed/tea/green/
+testbed/tea/green/sencha/
+testbed/tea/green/matcha/
+testbed/icecream/
 testbed/icecream/strawberry/
 testbed/icecream/vanilla/
-testbed/icecream/vanilla/deep/"
+testbed/icecream/vanilla/deep/
+)
 
 
 #### GLOBAL VARIABLES ####  
@@ -151,7 +153,7 @@ _has_subpages() {
   local item=
   local pg="$1"
 
-  for item in $NAV_TREE
+  for item in "${NAV_TREE[@]}"
   do
     [[ "$item" =~ ^"${pg}"..* ]] && return 0
     # Quoting the variable substitution is not actually necessary because
@@ -236,7 +238,7 @@ _mk_nav_subpages() {
   printf '\n%s<ul>\n' "$ind"
 
   # Print entries for immediate sub-pages in $NAV_TREE order.
-  for sub_item in $NAV_TREE
+  for sub_item in "${NAV_TREE[@]}"
   do
     # If $sub_item with the trailing slash removed starts like $parent and then
     # contains additional characters but no addititonal slash, i.e., is an
@@ -305,7 +307,7 @@ _mk_nav() {
 
   # Looping on predefined targets in a predefined order because only certain
   # pages are to appear in the navigation bar, and in a custom order.
-  for nav_item in $NAV_TREE
+  for nav_item in "${NAV_TREE[@]}"
   do
     ind_sublevel="${ind_base}"
     
@@ -333,7 +335,7 @@ _mk_nav() {
         # Make entries for parent pages in $nav_item's path – excluding the
         # top-level page – as well as an entry for $nav_item itself, including
         # its immediate sub-pages.
-        for item in $NAV_TREE
+        for item in "${NAV_TREE[@]}"
         do
           sublevel_curr="$(printf '%s' "${item%/}" | tr -dc '/' | wc -c)"
 
