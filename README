@@ -1,0 +1,44 @@
+Dragora website
+===============
+
+[Description/Abstract/Short summary]
+
+Contents
+--------
+
+  1. Prerequisites
+  2. Usage
+    2.1 Building the site
+    2.2 Adding pages
+    2.3 Removing pages
+    2.4 Posting news items
+  3. How it all works
+    3.1 Directory structure
+    3.2 How the scripts work
+  4. Contributing
+  5. Authors
+  6. Acknowledgments
+
+
+2. Usage
+--------
+
+2.1 Building the site
+--------------------
+
+To build the site, simply run
+
+  ./build
+  
+To include test pages in the build, run
+
+  ./build -t
+
+
+2.2 Adding pages
+----------------
+
+
+2.3 Removing pages
+------------------
+
