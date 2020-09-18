@@ -1,7 +1,6 @@
 Dragora website TODO
 ====================
 
-  * Make building test pages ("testbed") optional.
   * Get the class for selected items (i.e., the current page) right in the
     stylesheet. Then use it in the build script instead of specifying the
     style inline.
