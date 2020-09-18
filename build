@@ -94,6 +94,7 @@ testbed/icecream/vanilla/deep/
 #### GLOBAL VARIABLES ####  
 
 backpath=
+build_testbed=0
 css_path=
 err_msg=  # Try to do without that. It's currently ununsed.
 favicon_path=
@@ -690,11 +691,16 @@ _set_backpath() {
 # TODO: implement traps
 
 
-## Environment checks
+## Perform environment checks
 
 _probe_toolbox || _abort
 mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || _abort
 _probe_dirs_files || { _cleanup; _abort; }
+
+
+## Parse command-line arguments
+
+[[ "$1" = '-t' ]] && build_testbed=1 
 
 
 ## Remove page directories from $OUTPUT_DIR, then rsync static files
@@ -723,9 +729,15 @@ do
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
 #    echo "$pg_path_out"  # DEBUG
-
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
+
+    if [[ "$build_testbed" -eq 0 ]]
+    then
+      # Skip testbed pages
+      [[ "$(printf '%s' "$pg_path_out" | cut -d '/' -f 2)" = testbed ]] && \
+        continue
+    fi
 
     sublevel="$(printf '%s' "$pg_path_out" | tr -dc '/' | wc -c)"
 
