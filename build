@@ -7,18 +7,18 @@
 #
 #
 # Copyright (C) 2020 Michael Siegel
-#      
+#
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
-#     
+#
 #   http://www.apache.org/licenses/LICENSE-2.0
-#              
+#
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
-# limitations under the License. 
+# limitations under the License.
 
 
 #### CONSTANTS ####
@@ -91,7 +91,7 @@ testbed/icecream/vanilla/deep/
 )
 
 
-#### GLOBAL VARIABLES ####  
+#### GLOBAL VARIABLES ####
 
 backpath=
 build_testbed=0
@@ -180,7 +180,7 @@ _mk_clean() {
   for dir in $(_get_lang_dirs)
   do
     rm -rf "${OUTPUT_DIR:?}/$dir" || \
-      { _perr "cannot remove directory -- '$OUTPUT_DIR/$dir'"; return 1; } 
+      { _perr "cannot remove directory -- '$OUTPUT_DIR/$dir'"; return 1; }
   done
 }
 
@@ -217,12 +217,12 @@ _mk_indent() {
   local i=
   local ind=
   local level="$1"
-  
+
   for ((i=0; i<level; i++))
   do
     ind="${ind}${IND1}"
   done
-  
+
   printf '%s' "$ind"
 }
 
@@ -259,13 +259,13 @@ _mk_nav_subpages() {
 _mk_nav_matchlevel() {
   ## Count up to which field two paths match
 
-  local path1="$1" 
+  local path1="$1"
   local path2="$2"
   local fx=
   local fy=
   local field=1
   local match_level=0
-  
+
   while true
   do
     fx="$(printf '%s' "${path1%/}" | cut -d '/' -f "$field")"
@@ -282,7 +282,7 @@ _mk_nav_matchlevel() {
     fi
     field="$((field + 1))"
   done
-  
+
   printf '%d' "$match_level"
 }
 
@@ -313,7 +313,7 @@ _mk_nav() {
     [[ "$build_testbed" -eq 0 ]] && [[ "$nav_item" = testbed/* ]] && continue
 
     ind_sublevel="${ind_base}"
-    
+
     if [[ "$nav_item" =  '/' ]]
     then
       nav_path="${DIR_UP}${backpath}${lang}/"
@@ -329,7 +329,7 @@ _mk_nav() {
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
     if [[ "${nav_item%/}" = "$current_pg" ]] || \
-      [[ "$nav_item" = '/' && "$current_pg" = "$lang" ]] 
+      [[ "$nav_item" = '/' && "$current_pg" = "$lang" ]]
     then
       if _is_subpage "$nav_item"
       then
@@ -421,7 +421,7 @@ _mk_nav() {
 #            printf '<!-- END sub-pages -->'  # DEBUG
             printf '\n'
           # Other pages in $nav_item's path:
-          elif [[ "$item" =~ ^"${nav_item%%/*}" ]] 
+          elif [[ "$item" =~ ^"${nav_item%%/*}" ]]
           then
             item_path="${backpath}${item}"
             item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
@@ -434,7 +434,7 @@ _mk_nav() {
             then
               printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div>' \
                 "${ind_base}${ind_sublevel}$IND1" "$item_path" "$item_label"
-              
+
               # Close list item immediately for parents for which no sub-pages
               # shall be printed (i.e., siblings at a lower sub-level, where
               # sub-pages would be "non-linear" pages.).
@@ -448,11 +448,11 @@ _mk_nav() {
         # Close all open sub-lists
         #
         # The problems here are:
-        # 
+        #
         # A) sublevel_curr might well be one of an ignored $item that has deeper
         #    nesting than the last $item that wasn't ignored! We need to
         #    prevent those deeper nesting levels from leaking through.
-        # 
+        #
         # B) Sub-levels that have been pre-closed (see above) need to be counted
         #    out before bulk-closing open sub-lists.
         #
@@ -464,7 +464,7 @@ _mk_nav() {
         # In order to determine the curroce amount of list closings needed, the
         # number of occasions on which sub-lists were pre-closed (which has been
         # recorded) will be substracted from $sublevel_curr.
-        
+
         local i=
         [[ "$sublevel_curr" -gt "$sublevel_self" ]] \
           && sublevel_curr="$sublevel_self"
@@ -482,7 +482,7 @@ _mk_nav() {
           # ${ind_sublevel%"$IND1"} reduces indentation to the previous
           # sub-level, as is appropriate for the closing tag of the <li></li>
           # container.
-        done      
+        done
       else  # $nav_item matches the current page but is not a sub-page.
         printf \
           '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
@@ -504,10 +504,10 @@ _mk_nav() {
       # Only show items for top-level pages, i.e., if $nav_item represents a
       # sub-page (of any kind), ignore it.
       _is_subpage "$nav_item" && continue
-      
+
       printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div>' \
         "${ind_base}" "$nav_path" "$nav_label"
-        
+
       # If $current_pg and $nav_item have a match_level of 1, i.e., this is
       # the top-level page in $nav_item's path, don't close the list item
       # here.
@@ -542,8 +542,8 @@ _mk_footer() {
 
 _mk_pretty() {
   ## Remove meta comments from page source
-  
-  sed  '/^<!--PAGETITLE:.*-->$/ d' "$1" 
+
+  sed  '/^<!--PAGETITLE:.*-->$/ d' "$1"
 }
 
 _perr() {
@@ -597,7 +597,7 @@ _probe_dirs_files() {
               "$d/$IMG_DIR")
                 f="$d/$IMG_DIR/$FAVICON"
                 [[ -f "$f" ]] || { _perr "favicon not found -- '$f'"; err=1; }
-  
+
                 f="$d/$IMG_DIR/$LOGO"
                 [[ -f "$f" ]] || { _perr "logo not found -- '$f'"; err=1; }
               ;;
@@ -617,7 +617,7 @@ _probe_dirs_files() {
             do
               f="$PAGES_DIR_MASTER/$f"
               [[ -f "$f" ]] || { _perr "file not found -- '$f'"; err=1; }
-              # Improve error message. 
+              # Improve error message.
             done
             # Determine if subtrees of all page directories are identical to
             # master subtree.
@@ -637,7 +637,7 @@ _probe_dirs_files() {
       esac
     done
   fi
-    
+
   [[ "$err" -gt 0 ]] && return 1
   return 0
 }
@@ -656,7 +656,7 @@ _probe_toolbox() {
     [[ -x "$(command -v "$cmd")" ]] || \
         { _perr "command not executable -- '$(command -v "$cmd")'"; err=1; }
   done
-  
+
   for cmd in $GNU_TOOLS
   do
     case "$cmd" in
@@ -702,14 +702,14 @@ _probe_dirs_files || { _cleanup; _abort; }
 
 ## Parse command-line arguments
 
-[[ "$1" = '-t' ]] && build_testbed=1 
+[[ "$1" = '-t' ]] && build_testbed=1
 
 
 ## Remove page directories from $OUTPUT_DIR, then rsync static files
 ## Order matters!
 
 _mk_clean || _abort
-rsync -av --delete "$COMMON_DIR"/ "$OUTPUT_DIR" || _abort 
+rsync -av --delete "$COMMON_DIR"/ "$OUTPUT_DIR" || _abort
 
 
 # Compile pages
@@ -751,7 +751,7 @@ do
     logo_path="${DIR_UP}${backpath}${LOGO_PATH}"
 
     # Determine page title
-      
+
     page_title="$(_get_page_title "$pg")"
     title="$SITE_TITLE $SEPARATOR $page_title"
 
@@ -760,7 +760,7 @@ do
     mod_date="$(TZ="$TIMEZONE" stat -c '%y' "$pg" | cut -d '.' -f 1) $TIMEZONE"
 
     # Action
-    
+
     mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
     { _mk_header && _mk_nav && _mk_pretty "$pg" && _mk_footer; } \
