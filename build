@@ -407,7 +407,7 @@ _mk_nav() {
 
           if [[ "$item" = "$nav_item" ]]
           then
-            printf '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
+            printf '%s<li><div class="site_nav_item selected"><a href="%s">%s</a></div>' \
               "${ind_base}${ind_sublevel}$IND1" "$nav_path" "$nav_label"
 #            printf '<!-- BEGIN sub-pages -->'  # DEBUG
 
@@ -485,9 +485,10 @@ _mk_nav() {
         done
       else  # $nav_item matches the current page but is not a sub-page.
         printf \
-          '%s<li><div class="site_nav_item" style="background-color:#ffffcc"><a href="%s">%s</a></div>' \
+          '%s<li><div class="site_nav_item selected"><a href="%s">%s</a></div>' \
             "${ind_base}" "$nav_path" "$nav_label"
-#        printf '<!-- BEGIN sub-pages -->'  # DEBUG
+
+##        printf '<!-- BEGIN sub-pages -->'  # DEBUG
 
         # Create entries for immediate sub-pages as needed
         _has_subpages "$nav_item" && \
