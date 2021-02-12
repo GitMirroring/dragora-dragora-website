@@ -295,7 +295,7 @@
              to the li directly would lead to sub-items appearing encapsulated
              by their parents, i.e., exactly as they are in the markup. */
 
-          .site_nav ul li .site_nav_item .selected {
+          .site_nav ul li .site_nav_item.selected {
             background-color:#badfad; /* Just proof of concept. */
           }
 
