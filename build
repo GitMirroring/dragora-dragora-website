@@ -58,7 +58,7 @@ declare -r IND4="${IND3}${IND1}"
 
 ## Misc
 declare -r COPYRIGHT_HOLDERS='The Dragora Team'
-declare -r COPYRIGHT_YEARS='2019, 2020'
+declare -r COPYRIGHT_YEARS='2019–2021'
 declare -r DIR_UP='../'
 declare -r SEPARATOR='|'  # Used in <title></title>.
 declare -r SITE_TITLE=Dragora
