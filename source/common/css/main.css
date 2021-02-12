@@ -1,5 +1,4 @@
 /*
-*
 * main.css
 * CSS stylesheet for the Dragora GNU/Linux-Libre website
 * (https://www.dragora.org)
@@ -20,7 +19,6 @@
 * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 * See the License for the specific language governing permissions and
 * limitations under the License.
-*
 */
 
 
@@ -290,10 +288,13 @@
 
             background-color: #fafffa;
           }
-          /* Rationale for the above: To achieve the wanted styling, there needs
-             to be another block-level element inside the li. Applying the style
-             to the li directly would lead to sub-items appearing encapsulated
-             by their parents, i.e., exactly as they are in the markup. */
+          /*
+           * Rationale for the above: To achieve the wanted styling, there
+           * needs to be another block-level element inside the li. Applying
+           * the style to the li directly would lead to sub-items appearing
+           * encapsulated by their parents, i.e., exactly as they are in the
+           * markup.
+           */
 
           .site_nav ul li .site_nav_item.selected {
 /*            background-color:#badfad;*/ /* Also nice. */
@@ -342,8 +343,10 @@
           text-align:right;
           font-size:.83rem;
         }
-        /* A class name of ".back_to_top" will lead to the element being omitted
-         when the page is rendered. Investigate. */
+        /*
+         * A class name of ".back_to_top" will lead to the element being
+         * omitted when the page is rendered. Investigate.
+         */
 
       .main blockquote {
         margin-left:2rem;  /* p adds 1rem to that */ 
@@ -413,10 +416,10 @@
       padding:0 2rem;
       padding-top:1.5rem;  /* instead of margin-top */
       /* 
-        Can't rely on margin-top here because if .main has a smaller height than
-        .nav, the height of .torso will be reduced to the height of .main
-        instead of that of .nav since .nav is a floated element.
-      */
+       * Can't rely on margin-top here because if .main has a smaller height
+       * than .nav, the height of .torso will be reduced to the height of .main
+       * instead of that of .nav since .nav is a floated element.
+       */
 
       text-align:center;
       font-size:.83rem;
