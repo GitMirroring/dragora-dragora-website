@@ -1,8 +1,5 @@
 Dragora website TODO
 ====================
 
-  * Get the class for selected items (i.e., the current page) right in the
-    stylesheet. Then use it in the build script instead of specifying the
-    style inline.
   * Re-assess the HTML document type.
   * Put together a README file documenting how all of this works.
