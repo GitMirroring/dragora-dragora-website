@@ -132,6 +132,7 @@ _get_lang_dirs() {
 
   find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
     sed 's/^.*\///'
+  # `-not` is not POSIX, but widely supported.
 }
 
 _get_page_title() {
