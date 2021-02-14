@@ -157,7 +157,7 @@ _has_subpages() {
 
   for item in "${NAV_TREE[@]}"
   do
-    [[ "$item" =~ ^"${pg}"..* ]] && return 0
+    [[ "$item" =~ ^"${pg}".+ ]] && return 0
     # Quoting the variable substitution is not actually necessary because
     # substitutions occur before the comparison. Still, quoting serves as a
     # nice reminder that the substitution is not part of the actual regex.
