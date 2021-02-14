@@ -65,30 +65,16 @@ declare -r SITE_TITLE=Dragora
 declare -r TIMEZONE=UTC
 
 ## Navigation layout
-declare -r NAV_TREE=(
-/
-news/
-get/
-get/mirrors/
-doc/
-community/
-contribute/
-contribute/donate/
-report_bug/
-devel/
-testbed/
-testbed/tea/
-testbed/tea/black/
-testbed/tea/black/assam/
-testbed/tea/black/darjeeling/
-testbed/tea/green/
-testbed/tea/green/sencha/
-testbed/tea/green/matcha/
-testbed/icecream/
-testbed/icecream/strawberry/
-testbed/icecream/vanilla/
-testbed/icecream/vanilla/deep/
-)
+
+NAV_TREE=()
+
+while read -r line
+do
+  [[ "$line" =~ ^# || "$line" =~ ^[[:space:]]*$ ]] || NAV_TREE+=("$line")
+done < source/common/navtree
+unset line
+
+declare -r NAV_TREE
 
 
 #### GLOBAL VARIABLES ####
