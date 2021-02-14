@@ -1,4 +1,12 @@
 # Site navigation structure
+#
+# If you edit this file manually, beware that
+#   * each path must be placed on a line of its own
+#   * each comment must be placed on a line of its own
+#   * items will appear in the site navigation in exactly the same order in
+#     which they are specified here
+#   * empty lines or lines containing only whitespace will be ignored by the
+#     build script
 
 /
 news/
