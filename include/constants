@@ -44,23 +44,6 @@ declare -r FAVICON_PATH="$IMG_DIR/$FAVICON"
 declare -r LOGO=dragora_logo.png
 declare -r LOGO_PATH="$IMG_DIR/$LOGO"
 
-## Output directory
-declare -r OUTPUT_DIR=output
-
-## HTML output indentation
-declare -r IND1='  '  # One level equals two spaces.
-declare -r IND2="${IND1}${IND1}"
-declare -r IND3="${IND2}${IND1}"
-declare -r IND4="${IND3}${IND1}"
-
-## Misc
-declare -r COPYRIGHT_HOLDERS='The Dragora Team'
-declare -r COPYRIGHT_YEARS='2019–2021'
-declare -r DIR_UP='../'
-declare -r SEPARATOR='|'  # Used in <title></title>.
-declare -r SITE_TITLE=Dragora
-declare -r TIMEZONE=UTC
-
 ## Navigation layout
 NAV_TREE=()
 
@@ -71,3 +54,20 @@ done < "$NAVTREE_FILE"
 unset line
 
 declare -r NAV_TREE
+
+## HTML output indentation
+declare -r IND1='  '  # One level equals two spaces.
+declare -r IND2="${IND1}${IND1}"
+declare -r IND3="${IND2}${IND1}"
+declare -r IND4="${IND3}${IND1}"
+
+## Output directory
+declare -r OUTPUT_DIR=output
+
+## Misc
+declare -r COPYRIGHT_HOLDERS='The Dragora Team'
+declare -r COPYRIGHT_YEARS='2019–2021'
+declare -r DIR_UP='../'
+declare -r SEPARATOR='|'  # Used in <title></title>.
+declare -r SITE_TITLE=Dragora
+declare -r TIMEZONE=UTC
