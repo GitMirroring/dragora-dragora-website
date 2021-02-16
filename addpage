@@ -142,8 +142,9 @@ _ask_user_path() {
 
   while true
   do
+    printf '%s\n' "Where do you want the new page to be placed?"
     _show_pagetree
-    read -p "Where do you want the new page to be placed? (<n>) " tree_place
+    read -p "(<n>) " tree_place
 
     if [[ -z "$tree_place" || ! "$tree_place" =~ ^[0123456789]+$ ]]
     then
