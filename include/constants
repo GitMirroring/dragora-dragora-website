@@ -34,7 +34,7 @@ declare -r INDEX_PAGE=index.html.in
 declare -r NAVTREE_FILE="$COMMON_DIR"/navtree
 declare -r PAGE_FILENAME=index.html.in
 
-## Common directories and files
+## Common directories and files (common among $SOURCE_DIR and $OUTPUT_DIR)
 declare -r CSS_DIR=css
 declare -r STYLESHEET=main.css
 declare -r STYLESHEET_PATH="$CSS_DIR/$STYLESHEET"
@@ -44,7 +44,7 @@ declare -r FAVICON_PATH="$IMG_DIR/$FAVICON"
 declare -r LOGO=dragora_logo.png
 declare -r LOGO_PATH="$IMG_DIR/$LOGO"
 
-## Navigation layout
+## Site navigation layout
 NAV_TREE=()
 
 while read -r line
