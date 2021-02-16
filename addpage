@@ -24,15 +24,8 @@
 #### CONSTANTS ####
 
 declare -r PROGNAME="${0##*/}"
-declare -r TOOLS='cmp cut grep mkdir rm rsync sed sort tr wc'
-declare -r GNU_TOOLS='find stat'
 
-## Source directories and files
-declare -r SOURCE_DIR=source
-declare -r PAGES_DIR="$SOURCE_DIR"/pages
-declare -r PAGES_DIR_MASTER="$PAGES_DIR"/en
-declare -r TMP_DIR="$SOURCE_DIR"/tmp
-declare -r NAVTREE_FILE="$COMMON_DIR"/navtree
+. include/constants  ## TODO: error handling
 
 ## Page tree
 PAGE_TREE=()
@@ -45,17 +38,6 @@ done < <(find "$PAGES_DIR_MASTER" -type d | sort | \
 unset dir
 
 declare -r PAGE_TREE
-
-## Navigation layout
-NAV_TREE=()
-
-while read -r line
-do
-  [[ "$line" =~ ^# || "$line" =~ ^[[:space:]]*$ ]] || NAV_TREE+=("$line")
-done < "$NAVTREE_FILE"
-unset line
-
-declare -r NAV_TREE
 
 
 #### GLOBAL PARAMETERS ####
@@ -217,10 +199,8 @@ _ask_user_navplacement() {
 
 ## Actions
 
-_put_page() {
+#_put_page() { }
 
-
-}
 
 #### MAIN ####
 
