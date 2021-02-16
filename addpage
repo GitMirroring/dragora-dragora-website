@@ -21,6 +21,11 @@
 # limitations under the License.
 
 
+#### INCLUDES ####
+
+. include/constants || exit 1
+
+
 #### CONSTANTS ####
 
 declare -r PROGNAME="${0##*/}"
@@ -38,16 +43,10 @@ unset dir
 declare -r PAGE_TREE
 
 
-#### INCLUDES ####
-
-. include/constants || exit 1
-
-
 #### GLOBAL PARAMETERS ####
 
 pg_basedir=
 pg_dir=
-pg_filename='index.html.in'  # That's a constant, actually.
 pg_title=
 
 in_nav=
@@ -137,7 +136,7 @@ _ask_user_title() {
   # space.
 }
 
-_ask_user_placement() {
+_ask_user_path() {
 
   local tree_place
 
@@ -202,17 +201,23 @@ _ask_user_navplacement() {
 
 ## Actions
 
-#_put_page() { }
+_put_page() {
+:
+# use global constant PAGE_FILENAME as the file name
+}
 
 
 #### MAIN ####
 
 case "$PROGNAME" in
   addpage)
-    echo "run page addition routine"
+    _ask_user_basedir
+    _ask_user_title
+    _ask_user_path
+    _ask_user_navplacement
     ;;
   delpage)
-    echo "run page deletion routine"
+    echo "Would run page deletion routine."
     ;;
 esac
 
