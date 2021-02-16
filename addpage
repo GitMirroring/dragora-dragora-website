@@ -1,0 +1,235 @@
+#!/bin/bash
+#
+# addpage
+#
+# Page addition/deletion helper for the Dragora GNU/Linux-Libre website
+# (https://www.dragora.org)
+#
+#
+# Copyright (C) 2021 Michael Siegel
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+
+#### CONSTANTS ####
+
+declare -r PROGNAME="${0##*/}"
+declare -r TOOLS='cmp cut grep mkdir rm rsync sed sort tr wc'
+declare -r GNU_TOOLS='find stat'
+
+## Source directories and files
+declare -r SOURCE_DIR=source
+declare -r PAGES_DIR="$SOURCE_DIR"/pages
+declare -r PAGES_DIR_MASTER="$PAGES_DIR"/en
+declare -r TMP_DIR="$SOURCE_DIR"/tmp
+declare -r NAVTREE_FILE="$COMMON_DIR"/navtree
+
+## Page tree
+PAGE_TREE=()
+
+while read -r dir
+do
+  PAGE_TREE+=("$dir")
+done < <(find "$PAGES_DIR_MASTER" -type d | sort | \
+          sed -e "s,${PAGES_DIR_MASTER}/*,," -e '/^doc\/handbook/ d')
+unset dir
+
+declare -r PAGE_TREE
+
+## Navigation layout
+NAV_TREE=()
+
+while read -r line
+do
+  [[ "$line" =~ ^# || "$line" =~ ^[[:space:]]*$ ]] || NAV_TREE+=("$line")
+done < "$NAVTREE_FILE"
+unset line
+
+declare -r NAV_TREE
+
+
+#### GLOBAL PARAMETERS ####
+
+pg_basedir=
+pg_dir=
+pg_filename='index.html.in'  # That's a constant, actually.
+pg_title=
+
+in_nav=
+nav_slot=
+nav_direction=
+  
+#### FUNCTIONS ####
+
+## Error handling
+
+_perr() {
+  ## Print a message to stderr
+
+  printf '%s\n' "$PROGNAME: $1" >&2
+}
+
+## Retrievers
+
+_show_pagetree() {
+
+  local inum=0
+  local pg=
+
+  for pg in "${PAGE_TREE[@]}"
+  do
+    printf '%3s  %s' "$inum" "${PAGE_TREE[$inum]}"
+    [[ "$inum" -eq 0 ]] && printf '[new top-level page]'
+    printf '\n'
+    ((inum++))
+  done
+}
+
+_show_navtree() {
+
+  local inum=0
+  local item=
+
+  for item in "${NAV_TREE[@]}"
+  do
+    printf '%3s %s' "$inum" "${NAV_TREE[$inum]}"
+    [[ "$inum" -eq 0 ]] && printf '  [home page]'
+    printf '\n'
+    ((inum++))
+  done
+}
+
+## User queries and input parsers
+
+_ask_user_basedir() {
+
+  local errmsg=
+
+  while true
+  do
+    read -p "Please provide a directory name for the new page: " pg_basedir
+
+    if [[ -z "$pg_basedir" ]]
+    then
+      continue 
+    elif [[ ! "$pg_basedir" =~ ^[abcdefghijklmnopqrstuvwxyz0123456789_]+$ ]]
+    then
+      errmsg="page directory names may only contain lowercase ASCII letters"
+      errmsg="$errmsg (a-z), ASCII digits (0-9), and the underscore (_)."
+      _perr "$errmsg"
+    else
+      break
+    fi
+  done
+}
+
+_ask_user_title() {
+
+  while true
+  do
+    read -p "Please provide a title for the new page: " pg_title
+
+    if [[ -z "$pg_title" ]]
+    then
+      continue 
+    else
+      break
+    fi
+  done
+
+  # Currently, $pg_title may contain anything but a newline.
+  # Apply further restrictions: The only whitespace character allowed shall be
+  # space.
+}
+
+_ask_user_placement() {
+
+  local tree_place
+
+  while true
+  do
+    _show_pagetree
+    read -p "Where do you want the new page to be placed? (<n>) " tree_place
+
+    if [[ -z "$tree_place" || ! "$tree_place" =~ ^[0123456789]+$ ]]
+    then
+      continue
+    else
+      break
+    fi 
+  done
+
+  if [[ "$tree_place" -eq 0 ]]
+  then
+    pg_dir="${PAGES_DIR_MASTER}/$pg_basedir"
+  else
+    pg_dir="${PAGES_DIR_MASTER}/${PAGE_TREE["$tree_place"]}/$pg_basedir"
+  fi
+}
+
+_ask_user_navplacement() {
+
+  local nav_place=
+
+  while true
+  do
+    read -p \
+      "Do you want the new page to appear in the site navigation? [y/n] " \
+        in_nav
+    if [[ ! "$in_nav" =~ ^y|n$ ]]
+    then
+      continue
+    else
+      break
+    fi
+  done
+
+  if [[ "$in_nav" = y ]]
+  then
+    while true
+    do
+      _show_navtree
+      read -p "Where do you want the new page to be placed? (b|a <n>) " \
+        nav_place
+
+      if [[ "${#nav_place}" -lt 2 || ! "$nav_place" =~ ^b|a[0-9]+$ ]]
+      then
+        continue
+      else
+        break
+      fi 
+    done
+  fi
+
+  nav_slot="${nav_place:1}"  # just the number
+  nav_direction="${nav_place:0:1}"  # just the letter
+}
+
+## Actions
+
+_put_page() {
+
+
+}
+
+#### MAIN ####
+
+case "$PROGNAME" in
+  addpage)
+    echo "run page addition routine"
+    ;;
+  delpage)
+    echo "run page deletion routine"
+    ;;
+esac
+
