@@ -263,7 +263,7 @@ _put_page() {
 
   local path="$pg_prefixdir/$pg_basedir"
   echo "mkdir $path"
-  echo "touch $path/$PAGE_FILENAME"
+  echo "touch $path/$SOURCE_PAGE_FILENAME"
   echo "insert base structure"
   echo "rsync page to all lang dirs"  # use _get_lang_dirs from `build`
 }
