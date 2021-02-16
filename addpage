@@ -99,9 +99,9 @@ _show_navtree() {
 
 ## User queries and input parsers
 
-_ask_user_basedir() {
+_prompt_basedir() {
 
-  local funcname='_ask_user_basedir'
+  local funcname='_prompt_basedir'
   local input=
 
   while true
@@ -127,9 +127,9 @@ _ask_user_basedir() {
   pg_basedir="$input"
 }
 
-_ask_user_title() {
+_prompt_title() {
 
-  local funcname='_ask_user_title'
+  local funcname='_prompt_title'
   local input=
 
   while true
@@ -156,9 +156,9 @@ _ask_user_title() {
   pg_title="$input"
 }
 
-_ask_user_path() {
+_prompt_path() {
 
-  local funcname='_ask_user_path'
+  local funcname='_prompt_path'
   local input=
 
   while true
@@ -190,9 +190,9 @@ _ask_user_path() {
   fi
 }
 
-_ask_user_putnav() {
+_prompt_putnav() {
 
-  local funcname='_ask_user_putnav'
+  local funcname='_prompt_putnav'
   local input=
 
   while true
@@ -226,9 +226,9 @@ _ask_user_putnav() {
   esac
 }
 
-_ask_user_navplace() {
+_prompt_navplace() {
 
-  local funcname='_ask_user_navplace'
+  local funcname='_prompt_navplace'
   local input=
 
   while true
@@ -276,19 +276,19 @@ _put_nav() {
 _show_help() {
 
   case "$1" in
-    _ask_user_basedir)
+    _prompt_basedir)
       printf '%s %s\n' 'Page directory names may only contain lowercase' \
         'ASCII letters (a-z), ASCII digits (0-9), and the underscore (_).'
     ;;
-    _ask_user_path)
+    _prompt_path)
       printf '%s %s %s\n' 'Simply enter the number corresponding to the path' \
         'into which you want the new page to be placed, or `0` to create a' \
         'new top-level page.'
     ;;
-#    _ask_user_putnav)
+#    _prompt_putnav)
 #    :
 #    ;;
-    _ask_user_navplace)
+    _prompt_navplace)
       printf '%s %s %s %s\n' \
         'Please select the desired slot number and indicate whether the new' \
         'page shall be insterted before or after the chosen slot, by putting' \
@@ -306,11 +306,11 @@ _show_help() {
 
 case "$PROGNAME" in
   addpage)
-    _ask_user_basedir
-    _ask_user_title
-    _ask_user_path
-    _ask_user_putnav
-    [[ "$in_nav -eq 1 ]] && _ask_user_navplace
+    _prompt_basedir
+    _prompt_title
+    _prompt_path
+    _prompt_putnav
+    [[ "$in_nav -eq 1 ]] && _prompt_navplace
     _put_page
     [[ "$in_nav" -eq 1 ]] && _put_nav
     ;;
