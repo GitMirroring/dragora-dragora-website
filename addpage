@@ -218,10 +218,10 @@ _prompt_putnav() {
 
   case "$input" in
     y)
-      in_nav=0
+      in_nav=1
     ;;
     n)
-      in_nav=1
+      in_nav=0
     ;;
   esac
 }
