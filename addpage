@@ -25,7 +25,7 @@
 
 declare -r PROGNAME="${0##*/}"
 
-. include/constants  ## TODO: error handling
+. include/constants || exit 1
 
 ## Page tree
 PAGE_TREE=()
