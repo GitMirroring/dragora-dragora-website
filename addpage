@@ -184,7 +184,7 @@ _ask_user_navplacement() {
     while true
     do
       printf '%s %s\n' "Where in the site navigation do you want the new" \
-        "page to be placed?"
+        "page to appear?"
       _show_navtree
       read -p "[(b|a)<n>] " nav_place
 
