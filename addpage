@@ -49,7 +49,7 @@ declare -r PAGE_TREE
 #### GLOBAL PARAMETERS ####
 
 pg_basedir=
-pg_dir=
+pg_prefixdir=
 pg_title=
 
 in_nav=
@@ -184,9 +184,9 @@ _ask_user_path() {
 
   if [[ "$input" -eq 0 ]]
   then
-    pg_dir="${PAGES_DIR_MASTER}"
+    pg_prefixdir="${PAGES_DIR_MASTER}"
   else
-    pg_dir="${PAGES_DIR_MASTER}/${PAGE_TREE["$input"]}"
+    pg_prefixdir="${PAGES_DIR_MASTER}/${PAGE_TREE["$input"]}"
   fi
 }
 
