@@ -260,8 +260,17 @@ _ask_user_navplace() {
 ## Actions
 
 _put_page() {
+
+  local path="$pg_prefixdir/$pg_basedir"
+  echo "mkdir $path"
+  echo "touch $path/$PAGE_FILENAME"
+  echo "insert base structure"
+  echo "rsync page to all lang dirs"  # use _get_lang_dirs from `build`
+}
+
+_put_nav() {
+
 :
-# use global constant PAGE_FILENAME as the file name
 }
 
 _show_help() {
@@ -300,7 +309,10 @@ case "$PROGNAME" in
     _ask_user_basedir
     _ask_user_title
     _ask_user_path
-    _ask_user_putnav && _ask_user_navplace
+    _ask_user_putnav
+    [[ "$in_nav -eq 1 ]] && _ask_user_navplace
+    _put_page
+    [[ "$in_nav" -eq 1 ]] && _put_nav
     ;;
   delpage)
     echo "Would run page deletion routine."
