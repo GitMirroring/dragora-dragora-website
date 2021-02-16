@@ -277,29 +277,32 @@ _show_help() {
 
   case "$1" in
     _prompt_basedir)
-      printf '%s %s\n' 'Page directory names may only contain lowercase' \
-        'ASCII letters (a-z), ASCII digits (0-9), and the underscore (_).'
+cat <<'EOF'
+Page directory names may only contain lowercase ASCII letters (a-z), ASCII
+digits (0-9), and the underscore (_).
+EOF
     ;;
     _prompt_prefixdir)
-      printf '%s %s %s\n' 'Simply enter the number corresponding to the path' \
-        'into which you want the new page to be placed, or `0` to create a' \
-        'new top-level page.'
+cat <<'EOF'
+Simply enter the number corresponding to the path into which you want the new
+page to be placed, or `0` to create a new top-level page.
+EOF
     ;;
 #    _prompt_putnav)
 #    :
 #    ;;
     _prompt_navplace)
-      printf '%s %s %s %s\n' \
-        'Please select the desired slot number and indicate whether the new' \
-        'page shall be insterted before or after the chosen slot, by putting' \
-        'either `b` (before) or `a` (after) infront of the slot number --' \
-        'e.g., `a2`, to insert after the second slot.'
+cat <<'EOF'
+Please select the desired slot number and indicate whether the new page shall
+be insterted before or after the chosen slot, by putting either `b` (before) or
+`a` (after) infront of the slot number -- e.g., `a2`, to insert after the
+second slot.
+EOF
     ;;
     *)
       printf '%s\n' "Sorry, no help text available."
     ;;
   esac
-
 }
 
 #### MAIN ####
@@ -310,7 +313,7 @@ case "$PROGNAME" in
     _prompt_title
     _prompt_prefixdir
     _prompt_putnav
-    [[ "$in_nav -eq 1 ]] && _prompt_navplace
+    [[ "$in_nav" -eq 1 ]] && _prompt_navplace
     _put_page
     [[ "$in_nav" -eq 1 ]] && _put_nav
     ;;
