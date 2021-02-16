@@ -184,9 +184,9 @@ _ask_user_path() {
 
   if [[ "$input" -eq 0 ]]
   then
-    pg_dir="${PAGES_DIR_MASTER}/$pg_basedir"
+    pg_dir="${PAGES_DIR_MASTER}"
   else
-    pg_dir="${PAGES_DIR_MASTER}/${PAGE_TREE["$input"]}/$pg_basedir"
+    pg_dir="${PAGES_DIR_MASTER}/${PAGE_TREE["$input"]}"
   fi
 }
 
