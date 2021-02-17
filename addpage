@@ -316,7 +316,7 @@ _add_page() {
   done
 }
 
-_put_nav() {
+_add_page_nav() {
 
   echo "put nav item into navtree"
 }
@@ -402,7 +402,7 @@ case "$PROGNAME" in
     _prompt_putnav
     [[ "$in_nav" -eq 1 ]] && _prompt_navplace
     _add_page
-    [[ "$in_nav" -eq 1 ]] && _put_nav
+    [[ "$in_nav" -eq 1 ]] && _add_page_nav
     ;;
   delpage)
     _prompt_del_target
