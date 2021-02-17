@@ -23,8 +23,6 @@
 
 #### CONSTANTS ####
 
-declare -r PROGNAME=build
-
 
 #### INCLUDES ####
 

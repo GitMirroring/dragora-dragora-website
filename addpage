@@ -28,7 +28,6 @@
 
 #### CONSTANTS ####
 
-declare -r PROGNAME="${0##*/}"
 declare -r PROMPT='> '
 declare -r HELP_TIP_INTERACTIVE='(`?` for help)'
 declare -r HELP_COMMAND='?'
