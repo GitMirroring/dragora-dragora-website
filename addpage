@@ -318,7 +318,32 @@ _add_page() {
 
 _add_page_nav() {
 
-  echo "put nav item into navtree"
+  local nav_slot_lnum=0
+  local line=
+  
+  # Find the line number of the path at "$nav_slot" in $NAVTREE_FILE
+  while read -r line
+  do
+    [[ "$line" = "${NAV_TREE[$nav_slot]}" ]] && break
+    ((nav_slot_lnum++))
+  done < "$NAVTREE_FILE"
+  unset line
+
+  cp -a "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
+
+  case "$nav_direction" in
+    b)
+      sed "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
+        > "$TMP_DIR/navtree"
+    ;;
+    a)
+      ((++nav_slot_lnum))
+      sed "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
+        > "$TMP_DIR/navtree"
+    ;;
+  esac
+
+  mv "$TMP_DIR/navtree" "$NAVTREE_FILE"
 }
 
 _del_page() {
