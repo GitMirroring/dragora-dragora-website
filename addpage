@@ -91,7 +91,7 @@ _show_pagetree() {
     printf "  %${inum_width}s  %s" "$inum" "${PAGE_TREE[$inum]}"
     [[ "$inum" -eq 0 ]] && printf '[new top-level page]'
     printf '\n'
-    ((inum++))
+    ((++inum))
   done
 }
 
@@ -107,7 +107,7 @@ _show_navtree() {
     printf "  %${inum_width}s %s" "$inum" "${NAV_TREE[$inum]}"
     [[ "$inum" -eq 0 ]] && printf '  [home page]'
     printf '\n'
-    ((inum++))
+    ((++inum))
   done
 }
 
@@ -325,7 +325,7 @@ _add_page_nav() {
   while read -r line
   do
     [[ "$line" = "${NAV_TREE[$nav_slot]}" ]] && break
-    ((nav_slot_lnum++))
+    ((++nav_slot_lnum))
   done < "$NAVTREE_FILE"
   unset line
 
