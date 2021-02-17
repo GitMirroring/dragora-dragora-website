@@ -87,11 +87,13 @@ _show_pagetree() {
 _show_navtree() {
 
   local inum=0
+  local inum_last="$(("${#NAV_TREE[@]}" - 1))"
+  local inum_width="${#inum_last}"
   local item=
 
   for item in "${NAV_TREE[@]}"
   do
-    printf '%3s %s' "$inum" "${NAV_TREE[$inum]}"
+    printf "  %${inum_width}s %s" "$inum" "${NAV_TREE[$inum]}"
     [[ "$inum" -eq 0 ]] && printf '  [home page]'
     printf '\n'
     ((inum++))
