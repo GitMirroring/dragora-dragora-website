@@ -302,6 +302,7 @@ _add_page() {
   local pg_path="$pg_prefixdir/$pg_basedir"
   local pg_path_full=
   local pg_file="$SOURCE_PAGE_FILENAME"
+  local lang_dir=
   
   for lang_dir in $(_get_lang_dirs)
   do
@@ -318,6 +319,17 @@ _add_page() {
 _put_nav() {
 
   echo "put nav item into navtree"
+}
+
+_del_page() {
+
+  local lang_dir=
+
+  for lang_dir in $(_get_lang_dirs)
+  do
+    echo "rm -rf ${PAGES_DIR:?}/$lang_dir/$del_target"
+    printf '%s\n' "Removed: $PAGES_DIR/$lang_dir/$del_target"
+  done
 }
 
 _show_help() {
@@ -366,6 +378,7 @@ case "$PROGNAME" in
     ;;
   delpage)
     _prompt_del_target
+    _del_page
     ;;
 esac
 
