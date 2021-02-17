@@ -68,6 +68,14 @@ _perr() {
 
 ## Retrievers
 
+_get_lang_dirs() {
+  ## Find all language-specific page directories
+
+  find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
+    sed 's/^.*\///'
+  # `-not` is not POSIX, but widely supported.
+}
+
 _show_pagetree() {
 
   local inum=0
@@ -185,12 +193,7 @@ _prompt_prefixdir() {
     fi 
   done
 
-  if [[ "$input" -eq 0 ]]
-  then
-    pg_prefixdir="${PAGES_DIR_MASTER}"
-  else
-    pg_prefixdir="${PAGES_DIR_MASTER}/${PAGE_TREE["$input"]}"
-  fi
+  [[ "$input" -ne 0 ]] && pg_prefixdir="${PAGE_TREE["$input"]}"
 }
 
 _prompt_putnav() {
@@ -264,16 +267,25 @@ _prompt_navplace() {
 
 _put_page() {
 
-  local path="$pg_prefixdir/$pg_basedir"
-  echo "mkdir $path"
-  echo "touch $path/$SOURCE_PAGE_FILENAME"
-  echo "insert base structure"
-  echo "rsync page to all lang dirs"  # use _get_lang_dirs from `build`
+  local pg_path="$pg_prefixdir/$pg_basedir"
+  local pg_path_full=
+  local pg_file="$SOURCE_PAGE_FILENAME"
+  
+  for lang_dir in $(_get_lang_dirs)
+  do
+    pg_path_full="$PAGES_DIR/$lang_dir/$pg_path"
+    mkdir -p "$pg_path_full" || exit 1
+    printf '%s\n\n%s' \
+      "<!--PAGETITLE:${pg_title}-->" "<h2>$pg_title</h2>" \
+      > "$pg_path_full/$pg_file"
+    printf '%s\n' "Added: $pg_path_full/$pg_file"
+    unset pg_path_full
+  done
 }
 
 _put_nav() {
 
-:
+  echo "put nav item into navtree"
 }
 
 _show_help() {
