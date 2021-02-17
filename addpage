@@ -54,6 +54,9 @@ pg_title=
 in_nav=
 nav_slot=
 nav_direction=
+
+del_target=
+
   
 #### FUNCTIONS ####
 
@@ -263,6 +266,35 @@ _prompt_navplace() {
   nav_direction="${input:0:1}"  # just the letter
 }
 
+_prompt_del_target() {
+
+  local funcname='_prompt_del_target'
+  local input=
+
+  while true
+  do
+    printf '%s\n' 'Please select a page to delete.'
+    _show_pagetree
+    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    read -rp "$PROMPT" input
+
+    if [[ -z "$input" ]]
+    then
+      continue
+    elif [[ "$input" = "$HELP_COMMAND" ]]
+    then
+      _show_help "$funcname"
+    elif [[ ! "$input" =~ ^[0123456789]+$ ]]
+    then
+      _perr "invalid selection -- '$input'"
+    else
+      break
+    fi 
+  done
+
+  del_target="${PAGE_TREE[$input]}"
+}
+
 ## Actions
 
 _add_page() {
@@ -333,7 +365,7 @@ case "$PROGNAME" in
     [[ "$in_nav" -eq 1 ]] && _put_nav
     ;;
   delpage)
-    echo "Would run page deletion routine."
+    _prompt_del_target
     ;;
 esac
 
