@@ -323,13 +323,41 @@ _put_nav() {
 
 _del_page() {
 
+  local funcname='_del_page'
+  local input=
   local lang_dir=
 
-  for lang_dir in $(_get_lang_dirs)
+  while true
   do
-    echo "rm -rf ${PAGES_DIR:?}/$lang_dir/$del_target"
-    printf '%s\n' "Removed: $PAGES_DIR/$lang_dir/$del_target"
+    printf '%s\n' "Going to remove '$del_target'. Are you sure? [y/n]"
+    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    read -rp "$PROMPT" input
+
+    if [[ -z "$input" ]]
+    then
+      continue
+    elif [[ "$input" = "$HELP_COMMAND" ]]
+    then
+      _show_help "$funcname"
+    elif [[ ! "$input" =~ ^y|n$ ]]
+    then
+      _perr "invalid input -- '$input'"
+    else
+      break
+    fi
   done
+
+  if [[ "$input" = y ]]
+  then
+    for lang_dir in $(_get_lang_dirs)
+    do
+      rm -rf ${PAGES_DIR:?}/$lang_dir/$del_target
+      printf '%s\n' "Removed: $PAGES_DIR/$lang_dir/$del_target"
+    done
+  else
+    _perr "aborted"
+    exit 1
+  fi
 }
 
 _show_help() {
@@ -381,4 +409,3 @@ case "$PROGNAME" in
     _del_page
     ;;
 esac
-
