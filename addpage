@@ -106,7 +106,7 @@ _prompt_basedir() {
 
   while true
   do
-    printf '%s\n' 'Please provide a directory name for the new page.'
+    printf '%s\n' 'Please provide a directory name for the new page to add.'
     printf '%s\n' "$HELP_TIP_INTERACTIVE"
     read -rp "$PROMPT" input
 
