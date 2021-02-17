@@ -273,7 +273,7 @@ _prompt_del_target() {
 
   while true
   do
-    printf '%s\n' 'Please select a page to delete.'
+    printf '%s\n' 'Please select a page to delete:'
     _show_pagetree
     printf '%s\n' "$HELP_TIP_INTERACTIVE"
     read -rp "$PROMPT" input
