@@ -24,6 +24,7 @@
 #### INCLUDES ####
 
 . include/constants || exit 1
+. include/subroutines || exit 1
 
 
 #### CONSTANTS ####
@@ -59,15 +60,6 @@ del_target=
 
   
 #### FUNCTIONS ####
-
-## Error handling
-
-_perr() {
-  ## Print a message to stderr
-
-  printf '%s\n' "$PROGNAME: $1" >&2
-  # Don't print PROGNAME for error messages in interactive mode
-}
 
 ## Retrievers
 

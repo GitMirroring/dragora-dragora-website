@@ -24,6 +24,7 @@
 #### INCLUDES ####
 
 . include/constants || exit 1   
+. include/subroutines || exit 1
 
 
 #### CONSTANTS ####
@@ -484,12 +485,6 @@ _mk_pretty() {
   ## Remove meta comments from page source
 
   sed  '/^<!--PAGETITLE:.*-->$/ d' "$1"
-}
-
-_perr() {
-  ## Print a message to stderr
-
-  printf '%s\n' "$PROGNAME: $1" >&2
 }
 
 _probe_dirs_files() {
