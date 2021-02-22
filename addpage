@@ -491,6 +491,12 @@ then
   exit
 fi
 
+## Environment checks
+
+_probe_toolbox || exit 1
+
+## Action
+
 case "$PROGNAME" in
   addpage)
     _prompt_basedir
