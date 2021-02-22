@@ -23,6 +23,7 @@ Contents
 2. Usage
 --------
 
+
 2.1 Building the site
 --------------------
 
@@ -38,7 +39,17 @@ To include test pages in the build, run
 2.2 Adding pages
 ----------------
 
+To add a new page, run the `addpage` script without any arguments. The script
+works interactively and will walk you through the process, providing
+context-specific help for each question (except where it doesn't).
+
 
 2.3 Removing pages
 ------------------
 
+To remove a page, run the `delpage` script without any arguments. The script
+works interactively and will walk you through the process, providing
+context-specific help for each question (except where it doesn't).
+
+If the page selected for removal is visible in the site navigation, the
+corresponding navigation item will be removed as well.
