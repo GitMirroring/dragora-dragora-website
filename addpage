@@ -120,8 +120,12 @@ _prompt_basedir() {
 
   while true
   do
-    printf '%s\n' 'Please provide a directory name for the new page to add.'
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    if [[ -z "$input" ]]
+    then
+      printf '%s\n' 'Please provide a directory name for the new page to add.'
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    fi
+
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -133,6 +137,7 @@ _prompt_basedir() {
     elif [[ ! "$input" =~ ^[abcdefghijklmnopqrstuvwxyz0123456789_]+$ ]]
     then
       _perr "invalid directory name -- '$input'"
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
       break
     fi
@@ -148,8 +153,12 @@ _prompt_title() {
 
   while true
   do
-    printf '%s\n' 'Please provide a title for the new page.'
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    if [[ -z "$input" ]]
+    then
+      printf '%s\n' 'Please provide a title for the new page.'
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    fi
+
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -177,9 +186,13 @@ _prompt_prefixdir() {
 
   while true
   do
-    printf '%s\n' 'Please select where you want the new page to be placed:'
-    _show_pagetree
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    if [[ -z "$input" ]]
+    then
+      printf '%s\n' 'Please select where you want the new page to be placed:'
+      _show_pagetree
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    fi
+
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -191,6 +204,7 @@ _prompt_prefixdir() {
     elif [[ ! "$input" =~ ^[0123456789]+$ ]]
     then
       _perr "invalid selection -- '$input'"
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
       break
     fi 
@@ -206,9 +220,13 @@ _prompt_putnav() {
 
   while true
   do
-    printf '%s\n' \
-      'Do you want the new page to appear in the site navigation? [y/n]'
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    if [[ -z "$input" ]]
+    then
+      printf '%s\n' \
+        'Do you want the new page to appear in the site navigation? [y/n]'
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    fi
+    
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -220,6 +238,7 @@ _prompt_putnav() {
     elif [[ ! "$input" =~ ^y|n$ ]]
     then
       _perr "invalid input -- '$input'"
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
       break
     fi
@@ -242,10 +261,14 @@ _prompt_navplace() {
 
   while true
   do
-    printf '%s\n' \
-      'Where in the site navigation do you want the new page to appear?'
-    _show_navtree
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    if [[ -z "$input" ]]
+    then
+      printf '%s\n' \
+        'Where in the site navigation do you want the new page to appear?'
+      _show_navtree
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    fi
+
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -257,6 +280,7 @@ _prompt_navplace() {
     elif [[ "${#input}" -lt 2 || ! "$input" =~ ^b|a[0-9]+$ ]]
     then
       _perr "invalid selection -- '$input'"
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
       break
     fi 
@@ -273,9 +297,13 @@ _prompt_del_target() {
 
   while true
   do
-    printf '%s\n' 'Please select a page to delete:'
-    _show_pagetree
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    if [[ -z "$input" ]]
+    then
+      printf '%s\n' 'Please select a page to delete:'
+      _show_pagetree
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    fi
+    
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -287,6 +315,7 @@ _prompt_del_target() {
     elif [[ ! "$input" =~ ^[0123456789]+$ ]]
     then
       _perr "invalid selection -- '$input'"
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
       break
     fi 
@@ -418,7 +447,7 @@ EOF
     _prompt_navplace)
 cat <<'EOF'
 Please select the desired slot number and indicate whether the new page shall
-be insterted before or after the chosen slot, by putting either `b` (before) or
+be inserted before or after the chosen slot, by putting either `b` (before) or
 `a` (after) infront of the slot number -- e.g., `a2`, to insert after the
 second slot.
 EOF
