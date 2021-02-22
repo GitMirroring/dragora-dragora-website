@@ -423,13 +423,33 @@ be insterted before or after the chosen slot, by putting either `b` (before) or
 second slot.
 EOF
     ;;
+    global)
+cat <<'EOF'
+Add or remove a page interactively
+
+Usage:
+    addpage
+    delpage
+
+Options:
+    --help
+        Show this help text and exit
+EOF
+    ;;
     *)
       printf '%s\n' "Sorry, no help text available."
     ;;
   esac
 }
 
+
 #### MAIN ####
+
+if [[ "$1" = '--help' ]]
+then
+  _show_help global
+  exit
+fi
 
 case "$PROGNAME" in
   addpage)
