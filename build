@@ -577,40 +577,6 @@ _probe_dirs_files() {
   return 0
 }
 
-_probe_toolbox() {
-  ## Probe for external commands
-
-  local cmd=
-  local err=0
-  local gnu_version=
-
-  for cmd in $TOOLS $GNU_TOOLS
-  do
-    command -v "$cmd" >/dev/null || \
-      { _perr "command not found -- '$cmd'"; err=1; }
-    [[ -x "$(command -v "$cmd")" ]] || \
-        { _perr "command not executable -- '$(command -v "$cmd")'"; err=1; }
-  done
-
-  for cmd in $GNU_TOOLS
-  do
-    case "$cmd" in
-      find)
-        gnu_version='.*\(GNU findutils\).*'
-      ;;
-      stat)
-        gnu_version='.*\(GNU coreutils\).*'
-      ;;
-    esac
-
-    "$cmd" --version | sed 1q | grep -q "$gnu_version" || \
-      { _perr "GNU version of command required -- '$cmd'"; err=1; }
-  done
-
-  [[ "$err" -gt 0 ]] && return 1
-  return 0
-}
-
 _set_backpath() {
 
   backpath=  # If you don't, the string will grow with every invocation.
