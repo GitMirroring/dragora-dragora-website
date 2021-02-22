@@ -385,6 +385,17 @@ _del_page() {
   fi
 }
 
+_del_page_nav() {
+
+  if grep -q -- "^[[:space:]]*${del_target}/[[:space:]]*$" "$NAVTREE_FILE"
+  then
+    cp -a -- "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
+    sed -- "\,^[[:space:]]*${del_target}/[[:space:]]*\$, d" \
+      "${NAVTREE_FILE}.old" > "$NAVTREE_FILE"
+    printf '%s\n' "Removed '$del_target' from site navigation."
+  fi
+}
+
 _show_help() {
 
   case "$1" in
@@ -432,5 +443,6 @@ case "$PROGNAME" in
   delpage)
     _prompt_del_target
     _del_page
+    _del_page_nav
     ;;
 esac
