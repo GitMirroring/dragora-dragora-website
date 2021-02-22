@@ -311,7 +311,7 @@ _add_page() {
     printf '%s\n\n%s' \
       "<!--PAGETITLE:${pg_title}-->" "<h2>$pg_title</h2>" \
       > "$pg_path_full/$pg_file"
-    printf '%s\n' "Added: $pg_path_full/$pg_file"
+    printf '%s\n' "Added '$pg_path_full/$pg_file'."
     unset pg_path_full
   done
 }
@@ -344,6 +344,7 @@ _add_page_nav() {
   esac
 
   mv "$TMP_DIR/navtree" "$NAVTREE_FILE"
+  printf '%s\n' "Added '$pg_prefixdir/$pg_basedir/' to site navigation."
 }
 
 _del_page() {
@@ -377,7 +378,7 @@ _del_page() {
     for lang_dir in $(_get_lang_dirs)
     do
       rm -rf ${PAGES_DIR:?}/$lang_dir/$del_target
-      printf '%s\n' "Removed: $PAGES_DIR/$lang_dir/$del_target"
+      printf '%s\n' "Removed '$PAGES_DIR/$lang_dir/$del_target'."
     done
   else
     _perr "aborted"
