@@ -1,0 +1,9 @@
+## Error handling
+
+_perr() {
+  ## Print a message to stderr
+
+  printf '%s\n' "$PROGNAME: $1" >&2
+  # Don't print PROGNAME for error messages in interactive mode
+}
+
