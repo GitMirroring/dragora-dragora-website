@@ -324,6 +324,25 @@ _prompt_del_target() {
   del_target="${PAGE_TREE[$input]}"
 }
 
+## Checks
+
+_probe_pagedir() {
+
+  local lang_dir=
+  local pg_dir="$pg_prefixdir/$pg_basedir"
+  local pg_dir_full=
+  
+  for lang_dir in $(_get_lang_dirs)
+  do
+    pg_dir_full="$PAGES_DIR/$lang_dir/$pg_dir"
+    if [[ -e "$pg_dir_full" ]]
+    then
+      _perr "'$pg_dir_full' already exists."
+      return 1
+    fi
+  done
+}
+
 ## Actions
 
 _add_page() {
@@ -485,6 +504,7 @@ case "$PROGNAME" in
     _prompt_basedir
     _prompt_title
     _prompt_prefixdir
+    _probe_pagedir || { _perr "Aborted."; exit 1; }
     _prompt_putnav
     [[ "$in_nav" -eq 1 ]] && _prompt_navplace
     _add_page
