@@ -50,12 +50,6 @@ declare -r PAGE_TREE
 
 pg_basedir=
 pg_prefixdir=
-pg_title=
-
-in_nav=
-nav_slot=
-nav_direction=
-
 del_target=
 
   
@@ -87,200 +81,7 @@ _show_pagetree() {
   done
 }
 
-_show_navtree() {
-
-  local inum=0
-  local inum_last="$(("${#NAV_TREE[@]}" - 1))"
-  local inum_width="${#inum_last}"
-  local item=
-
-  for item in "${NAV_TREE[@]}"
-  do
-    printf "  %${inum_width}s %s" "$inum" "${NAV_TREE[$inum]}"
-    [[ "$inum" -eq 0 ]] && printf '  [home page]'
-    printf '\n'
-    ((++inum))
-  done
-}
-
 ## User queries and input parsers
-
-_prompt_basedir() {
-
-  local funcname='_prompt_basedir'
-  local input=
-
-  while true
-  do
-    if [[ -z "$input" ]]
-    then
-      printf '%s\n' 'Please provide a directory name for the new page to add.'
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    fi
-
-    read -rp "$PROMPT" input
-
-    if [[ -z "$input" ]]
-    then
-      continue 
-    elif [[ "$input" = "$HELP_COMMAND" ]]
-    then
-      _show_help "$funcname"
-    elif [[ ! "$input" =~ ^[abcdefghijklmnopqrstuvwxyz0123456789_]+$ ]]
-    then
-      _perr "invalid directory name -- '$input'"
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    else
-      break
-    fi
-  done
-
-  pg_basedir="$input"
-}
-
-_prompt_title() {
-
-  local funcname='_prompt_title'
-  local input=
-
-  while true
-  do
-    if [[ -z "$input" ]]
-    then
-      printf '%s\n' 'Please provide a title for the new page.'
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    fi
-
-    read -rp "$PROMPT" input
-
-    if [[ -z "$input" ]]
-    then
-      continue
-    elif [[ "$input" = "$HELP_COMMAND" ]]
-    then
-      _show_help "$funcname"
-    else
-      break
-    fi
-  done
-
-  # Currently, $pg_title may contain anything but a newline.
-  # Apply further restrictions: The only whitespace character allowed shall be
-  # space.
-
-  pg_title="$input"
-}
-
-_prompt_prefixdir() {
-
-  local funcname='_prompt_prefixdir'
-  local input=
-
-  while true
-  do
-    if [[ -z "$input" ]]
-    then
-      printf '%s\n' 'Please select where you want the new page to be placed:'
-      _show_pagetree
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    fi
-
-    read -rp "$PROMPT" input
-
-    if [[ -z "$input" ]]
-    then
-      continue
-    elif [[ "$input" = "$HELP_COMMAND" ]]
-    then
-      _show_help "$funcname"
-    elif [[ ! "$input" =~ ^[0123456789]+$ ]]
-    then
-      _perr "invalid selection -- '$input'"
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    else
-      break
-    fi 
-  done
-
-  [[ "$input" -ne 0 ]] && pg_prefixdir="${PAGE_TREE["$input"]}"
-}
-
-_prompt_putnav() {
-
-  local funcname='_prompt_putnav'
-  local input=
-
-  while true
-  do
-    if [[ -z "$input" ]]
-    then
-      printf '%s\n' \
-        'Do you want the new page to appear in the site navigation? [y/n]'
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    fi
-    
-    read -rp "$PROMPT" input
-
-    if [[ -z "$input" ]]
-    then
-      continue
-    elif [[ "$input" = "$HELP_COMMAND" ]]
-    then
-      _show_help "$funcname"
-    elif [[ ! "$input" =~ ^y|n$ ]]
-    then
-      _perr "invalid input -- '$input'"
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    else
-      break
-    fi
-  done
-
-  case "$input" in
-    y)
-      in_nav=1
-    ;;
-    n)
-      in_nav=0
-    ;;
-  esac
-}
-
-_prompt_navplace() {
-
-  local funcname='_prompt_navplace'
-  local input=
-
-  while true
-  do
-    if [[ -z "$input" ]]
-    then
-      printf '%s\n' \
-        'Where in the site navigation do you want the new page to appear?'
-      _show_navtree
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    fi
-
-    read -rp "$PROMPT" input
-
-    if [[ -z "$input" ]]
-    then
-      continue
-    elif [[ "$input" = "$HELP_COMMAND" ]]
-    then
-      _show_help "$funcname"
-    elif [[ "${#input}" -lt 2 || ! "$input" =~ ^b|a[0-9]+$ ]]
-    then
-      _perr "invalid selection -- '$input'"
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    else
-      break
-    fi 
-  done
-
-  nav_slot="${input:1}"  # just the number
-  nav_direction="${input:0:1}"  # just the letter
-}
 
 _prompt_del_target() {
 
@@ -337,56 +138,6 @@ _probe_pagedir() {
 
 ## Actions
 
-_add_page() {
-
-  local pg_path="$pg_prefixdir/$pg_basedir"
-  local pg_path_full=
-  local pg_file="$SOURCE_PAGE_FILENAME"
-  local lang_dir=
-  
-  for lang_dir in $(_get_lang_dirs)
-  do
-    pg_path_full="$PAGES_DIR/$lang_dir/$pg_path"
-    mkdir -p "$pg_path_full" || exit 1
-    printf '%s\n\n%s' \
-      "<!--PAGETITLE:${pg_title}-->" "<h2>$pg_title</h2>" \
-      > "$pg_path_full/$pg_file"
-    printf '%s\n' "Added '$pg_path_full/$pg_file'."
-    unset pg_path_full
-  done
-}
-
-_add_page_nav() {
-
-  local nav_slot_lnum=0
-  local line=
-  
-  # Find the line number of the path at "$nav_slot" in $NAVTREE_FILE
-  while read -r line
-  do
-    [[ "$line" = "${NAV_TREE[$nav_slot]}" ]] && break
-    ((++nav_slot_lnum))
-  done < "$NAVTREE_FILE"
-  unset line
-
-  cp -a "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
-
-  case "$nav_direction" in
-    b)
-      sed "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
-        > "$TMP_DIR/navtree"
-    ;;
-    a)
-      ((++nav_slot_lnum))
-      sed "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
-        > "$TMP_DIR/navtree"
-    ;;
-  esac
-
-  mv "$TMP_DIR/navtree" "$NAVTREE_FILE"
-  printf '%s\n' "Added '$pg_prefixdir/$pg_basedir/' to site navigation."
-}
-
 _del_page() {
 
   local funcname='_del_page'
@@ -440,35 +191,14 @@ _del_page_nav() {
 _show_help() {
 
   case "$1" in
-    _prompt_basedir)
-cat <<'EOF'
-Page directory names may only contain lowercase ASCII letters (a-z), ASCII
-digits (0-9), and the underscore (_).
-EOF
-    ;;
-    _prompt_prefixdir)
-cat <<'EOF'
-Simply enter the number corresponding to the path into which you want the new
-page to be placed, or `0` to create a new top-level page.
-EOF
-    ;;
-#    _prompt_putnav)
-#    :
+#    _prompt_del_target)
+#      :
 #    ;;
-    _prompt_navplace)
-cat <<'EOF'
-Please select the desired slot number and indicate whether the new page shall
-be inserted before or after the chosen slot, by putting either `b` (before) or
-`a` (after) infront of the slot number -- e.g., `a2`, to insert after the
-second slot.
-EOF
-    ;;
     global)
 cat <<'EOF'
-Add or remove a page interactively
+Remove a page interactively
 
 Usage:
-    addpage
     delpage
 
 Options:
@@ -497,20 +227,6 @@ _probe_toolbox || exit 1
 
 ## Action
 
-case "$PROGNAME" in
-  addpage)
-    _prompt_basedir
-    _prompt_title
-    _prompt_prefixdir
-    _probe_pagedir || { _perr "Aborted."; exit 1; }
-    _prompt_putnav
-    [[ "$in_nav" -eq 1 ]] && _prompt_navplace
-    _add_page
-    [[ "$in_nav" -eq 1 ]] && _add_page_nav
-    ;;
-  delpage)
-    _prompt_del_target
-    _del_page
-    _del_page_nav
-    ;;
-esac
+_prompt_del_target
+_del_page
+_del_page_nav
