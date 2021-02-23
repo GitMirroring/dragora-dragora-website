@@ -48,6 +48,18 @@ declare -r FAVICON_PATH="$IMG_DIR/$FAVICON"
 declare -r LOGO=dragora_logo.png
 declare -r LOGO_PATH="$IMG_DIR/$LOGO"
 
+## Site layout
+PAGE_TREE=()
+
+while read -r dir
+do
+  PAGE_TREE+=("$dir")
+done < <(find "$PAGES_DIR_MASTER" -type d | sort | \
+          sed -e "s,${PAGES_DIR_MASTER}/*,," -e '/^doc\/handbook/ d')
+unset dir
+
+declare -r PAGE_TREE
+
 ## Site navigation layout
 NAV_TREE=()
 
@@ -67,6 +79,11 @@ declare -r IND4="${IND3}${IND1}"
 
 ## Output directory
 declare -r OUTPUT_DIR=output
+
+## Interactive user interface
+declare -r PROMPT='> '
+declare -r HELP_TIP_INTERACTIVE='(`?` for help)'
+declare -r HELP_COMMAND='?'
 
 ## Misc
 declare -r COPYRIGHT_HOLDERS='The Dragora Team'

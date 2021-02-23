@@ -29,22 +29,6 @@
 
 #### CONSTANTS ####
 
-declare -r PROMPT='> '
-declare -r HELP_TIP_INTERACTIVE='(`?` for help)'
-declare -r HELP_COMMAND='?'
-
-## Page tree
-PAGE_TREE=()
-
-while read -r dir
-do
-  PAGE_TREE+=("$dir")
-done < <(find "$PAGES_DIR_MASTER" -type d | sort | \
-          sed -e "s,${PAGES_DIR_MASTER}/*,," -e '/^doc\/handbook/ d')
-unset dir
-
-declare -r PAGE_TREE
-
 
 #### GLOBAL PARAMETERS ####
 
