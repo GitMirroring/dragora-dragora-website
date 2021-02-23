@@ -56,8 +56,6 @@ in_nav=
 nav_slot=
 nav_direction=
 
-del_target=
-
   
 #### FUNCTIONS ####
 
@@ -282,40 +280,6 @@ _prompt_navplace() {
   nav_direction="${input:0:1}"  # just the letter
 }
 
-_prompt_del_target() {
-
-  local funcname='_prompt_del_target'
-  local input=
-
-  while true
-  do
-    if [[ -z "$input" ]]
-    then
-      printf '%s\n' 'Please select a page to delete:'
-      _show_pagetree
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    fi
-    
-    read -rp "$PROMPT" input
-
-    if [[ -z "$input" ]]
-    then
-      continue
-    elif [[ "$input" = "$HELP_COMMAND" ]]
-    then
-      _show_help "$funcname"
-    elif [[ ! "$input" =~ ^[0123456789]+$ ]]
-    then
-      _perr "invalid selection -- '$input'"
-      printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    else
-      break
-    fi 
-  done
-
-  del_target="${PAGE_TREE[$input]}"
-}
-
 ## Checks
 
 _probe_pagedir() {
@@ -387,56 +351,6 @@ _add_page_nav() {
   printf '%s\n' "Added '$pg_prefixdir/$pg_basedir/' to site navigation."
 }
 
-_del_page() {
-
-  local funcname='_del_page'
-  local input=
-  local lang_dir=
-
-  while true
-  do
-    printf '%s\n' "Going to remove '$del_target'. Are you sure? [y/n]"
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
-    read -rp "$PROMPT" input
-
-    if [[ -z "$input" ]]
-    then
-      continue
-    elif [[ "$input" = "$HELP_COMMAND" ]]
-    then
-      _show_help "$funcname"
-    elif [[ ! "$input" =~ ^y|n$ ]]
-    then
-      _perr "invalid input -- '$input'"
-    else
-      break
-    fi
-  done
-
-  if [[ "$input" = y ]]
-  then
-    for lang_dir in $(_get_lang_dirs)
-    do
-      rm -rf ${PAGES_DIR:?}/$lang_dir/$del_target
-      printf '%s\n' "Removed '$PAGES_DIR/$lang_dir/$del_target'."
-    done
-  else
-    _perr "aborted"
-    exit 1
-  fi
-}
-
-_del_page_nav() {
-
-  if grep -q -- "^[[:space:]]*${del_target}/[[:space:]]*$" "$NAVTREE_FILE"
-  then
-    cp -a -- "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
-    sed -- "\,^[[:space:]]*${del_target}/[[:space:]]*\$, d" \
-      "${NAVTREE_FILE}.old" > "$NAVTREE_FILE"
-    printf '%s\n' "Removed '$del_target' from site navigation."
-  fi
-}
-
 _show_help() {
 
   case "$1" in
@@ -465,11 +379,10 @@ EOF
     ;;
     global)
 cat <<'EOF'
-Add or remove a page interactively
+Add a page interactively
 
 Usage:
     addpage
-    delpage
 
 Options:
     --help
