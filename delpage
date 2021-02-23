@@ -108,13 +108,20 @@ _prompt_del_target() {
 _del_page() {
 
   local funcname='_del_page'
+  local del_target_full=
+  local del_targets=()
   local input=
   local lang_dir=
+  local target=
 
   while true
   do
-    printf '%s\n' "Going to remove '$del_target'. Are you sure? [y/n]"
-    printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    if [[ -z "$input" ]]
+    then
+      printf '%s\n' "Going to remove '$del_target'. Are you sure? [y/n]"
+      printf '%s\n' "$HELP_TIP_INTERACTIVE"
+    fi
+    
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -135,12 +142,29 @@ _del_page() {
   then
     for lang_dir in $(_get_lang_dirs)
     do
-      rm -rf ${PAGES_DIR:?}/$lang_dir/$del_target
-      printf '%s\n' "Removed '$PAGES_DIR/$lang_dir/$del_target'."
+      del_target_full="${PAGES_DIR:?}/$lang_dir/$del_target"
+      if [[ ! -d "$del_target_full" ]] && [[ -e "$del_target_full" ]]
+      then
+        _perr "'$del_target_full' should be a directory, but isn't."
+        return 1
+      fi
+      del_targets+=("$del_target_full")
     done
+    unset lang_dir
+
+    for target in "${del_targets[@]}"
+    do
+      if [[ ! -e "$target" ]]
+      then
+        _perr "Skipping non-existent directory'$target'."
+      else
+        rm -rf -- "$target" || return 1  # Provide error message?
+        printf '%s\n' "Removed '$target'."
+      fi
+    done
+    unset target
   else
-    _perr "aborted"
-    exit 1
+    _perr "Aborted."
   fi
 }
 
@@ -195,5 +219,5 @@ _probe_toolbox || exit 1
 ## Action
 
 _prompt_del_target
-_del_page
+_del_page || { _perr "Aborted."; exit 1; }
 _del_page_nav
