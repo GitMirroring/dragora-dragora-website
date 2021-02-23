@@ -32,8 +32,6 @@
 
 #### GLOBAL PARAMETERS ####
 
-pg_basedir=
-pg_prefixdir=
 del_target=
 
   
