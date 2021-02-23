@@ -103,23 +103,6 @@ _prompt_del_target() {
 
 ## Checks
 
-_probe_pagedir() {
-
-  local lang_dir=
-  local pg_dir="$pg_prefixdir/$pg_basedir"
-  local pg_dir_full=
-  
-  for lang_dir in $(_get_lang_dirs)
-  do
-    pg_dir_full="$PAGES_DIR/$lang_dir/$pg_dir"
-    if [[ -e "$pg_dir_full" ]]
-    then
-      _perr "'$pg_dir_full' already exists."
-      return 1
-    fi
-  done
-}
-
 ## Actions
 
 _del_page() {
