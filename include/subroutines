@@ -39,10 +39,10 @@ _probe_toolbox() {
 
   for cmd in $TOOLS $GNU_TOOLS
   do
-    command -v "$cmd" >/dev/null || \
+    command -v -- "$cmd" >/dev/null || \
       { _perr "command not found -- '$cmd'"; err=1; }
-    [[ -x "$(command -v "$cmd")" ]] || \
-        { _perr "command not executable -- '$(command -v "$cmd")'"; err=1; }
+    [[ -x "$(command -v -- "$cmd")" ]] || \
+        { _perr "command not executable -- '$(command -v -- "$cmd")'"; err=1; }
   done
 
   for cmd in $GNU_TOOLS
@@ -56,7 +56,7 @@ _probe_toolbox() {
       ;;
     esac
 
-    "$cmd" --version | sed 1q | grep -q "$gnu_version" || \
+    "$cmd" --version | sed 1q | grep -q -- "$gnu_version" || \
       { _perr "GNU version of command required -- '$cmd'"; err=1; }
   done
 
@@ -69,8 +69,7 @@ _probe_toolbox() {
 _get_lang_dirs() {
   ## Find all language-specific page directories
 
-  find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
+  find -- "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
     sed 's/^.*\///'
   # `-not` is not POSIX, but widely supported.
 }
-

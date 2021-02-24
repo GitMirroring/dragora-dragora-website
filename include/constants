@@ -54,7 +54,7 @@ PAGE_TREE=()
 while read -r dir
 do
   PAGE_TREE+=("$dir")
-done < <(find "$PAGES_DIR_MASTER" -type d | sort | \
+done < <(find -- "$PAGES_DIR_MASTER" -type d | sort | \
           sed -e "s,${PAGES_DIR_MASTER}/*,," -e '/^doc\/handbook/ d')
 unset dir
 
