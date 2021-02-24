@@ -208,11 +208,11 @@ _mk_nav_matchlevel() {
     fi
     if [[ "$fx" = "$fy" ]]
     then
-      match_level="$((match_level + 1))"
+      ((++match_level))
     else
       break
     fi
-    field="$((field + 1))"
+    ((++field))
   done
 
   printf '%d' "$match_level"
@@ -315,7 +315,7 @@ _mk_nav() {
             local sp="$sublevel_prev"
             while [[ "$sp" -gt "$sublevel_curr" ]]
             do
-              sublevels_preclosed="$((sublevels_preclosed + 1))"
+              ((++sublevels_preclosed))
               ind_sublevel="$(_mk_indent "$((sp + (sp - 1)))")"
 
               printf '%s</ul>' "${ind_base}${ind_sublevel}"
@@ -325,7 +325,7 @@ _mk_nav() {
 #              printf '<!-- close item -->'  # DEBUG
               printf '\n'
 
-              sp="$((sp - 1))"
+              ((--sp))
             done
 
             # Reset indentation level to current sub-level
@@ -576,7 +576,7 @@ _set_backpath() {
   while [[ "$sublevel" -gt 0 ]]
   do
     backpath="${backpath}$DIR_UP"
-    sublevel="$((sublevel-1))"
+    ((--sublevel))
   done
 }
 
