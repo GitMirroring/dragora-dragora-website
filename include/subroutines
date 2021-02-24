@@ -7,7 +7,6 @@ _perr() {
   # Don't print PROGNAME for error messages in interactive mode
 }
 
-
 ## Environment checks
 
 _probe_toolbox() {
@@ -42,5 +41,15 @@ _probe_toolbox() {
 
   [[ "$err" -gt 0 ]] && return 1
   return 0
+}
+
+## Retrieval
+
+_get_lang_dirs() {
+  ## Find all language-specific page directories
+
+  find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
+    sed 's/^.*\///'
+  # `-not` is not POSIX, but widely supported.
 }
 
