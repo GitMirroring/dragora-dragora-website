@@ -287,7 +287,7 @@ _add_page() {
   for lang_dir in $(_get_lang_dirs)
   do
     pg_path_full="$PAGES_DIR/$lang_dir/$pg_path"
-    mkdir -p "$pg_path_full" || exit 1
+    mkdir -p -- "$pg_path_full" || exit 1
     printf '%s\n\n%s' \
       "<!--PAGETITLE:${pg_title}-->" "<h2>$pg_title</h2>" \
       > "$pg_path_full/$pg_file"
@@ -309,21 +309,21 @@ _add_page_nav() {
   done < "$NAVTREE_FILE"
   unset line
 
-  cp -a "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
+  cp -a -- "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
 
   case "$nav_direction" in
     b)
-      sed "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
+      sed -- "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
         > "$TMP_DIR/navtree"
     ;;
     a)
       ((++nav_slot_lnum))
-      sed "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
+      sed -- "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
         > "$TMP_DIR/navtree"
     ;;
   esac
 
-  mv "$TMP_DIR/navtree" "$NAVTREE_FILE"
+  mv -- "$TMP_DIR/navtree" "$NAVTREE_FILE"
   printf '%s\n' "Added '$pg_prefixdir/$pg_basedir/' to site navigation."
 }
 
