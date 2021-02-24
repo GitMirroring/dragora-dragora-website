@@ -63,7 +63,7 @@ _abort() {
 _cleanup() {
   ## Remove any temporary files
 
-  rm -rf "${TMP_DIR:?}"/*
+  rm -rf -- "${TMP_DIR:?}"/*
 }
 
 _get_page_title() {
@@ -76,8 +76,8 @@ _get_regular_pages() {
   ## Find all HTML pages in "$PAGES_DIR"/"$lang", except those that belong to
   ## the Dragora Handbook
 
-  find "$PAGES_DIR"/"$lang" -path "$PAGES_DIR"/"$lang"/doc/handbook -prune -o \
-    -type f -name '*.html.in' -print
+  find -- "$PAGES_DIR"/"$lang" -path "$PAGES_DIR"/"$lang"/doc/handbook -prune \
+    -o -type f -name '*.html.in' -print
 }
 
 _has_subpages() {
@@ -111,7 +111,7 @@ _mk_clean() {
 
   for dir in $(_get_lang_dirs)
   do
-    rm -rf "${OUTPUT_DIR:?}/$dir" || \
+    rm -rf -- "${OUTPUT_DIR:?}/$dir" || \
       { _perr "cannot remove directory -- '$OUTPUT_DIR/$dir'"; return 1; }
   done
 }
@@ -532,7 +532,7 @@ _probe_dirs_files() {
           done
         ;;
         "$PAGES_DIR")
-          [[ -z "$(find "$PAGES_DIR" -mindepth 1 -maxdepth 1)" ]] && \
+          [[ -z "$(find -- "$PAGES_DIR" -mindepth 1 -maxdepth 1)" ]] && \
             { _perr "directory must not be empty -- '$PAGES_DIR'"; err=1; }
           if [[ ! -d "$PAGES_DIR_MASTER" ]]
           then
@@ -548,13 +548,13 @@ _probe_dirs_files() {
             done
             # Determine if subtrees of all page directories are identical to
             # master subtree.
-            find "$PAGES_DIR_MASTER" -printf '%P\n' | sort \
+            find -- "$PAGES_DIR_MASTER" -printf '%P\n' | sort \
               > "$TMP_DIR"/treemaster
             for pd in $(_get_lang_dirs)
             do
-              find "$PAGES_DIR/$pd" -printf '%P\n' | sort \
+              find -- "$PAGES_DIR/$pd" -printf '%P\n' | sort \
                 > "$TMP_DIR"/treecopy
-              cmp -s "$TMP_DIR"/treemaster "$TMP_DIR"/treecopy || { _perr \
+              cmp -s -- "$TMP_DIR"/treemaster "$TMP_DIR"/treecopy || { _perr \
                 "'$PAGES_DIR/$pd': subtree not identical to '$PAGES_DIR_MASTER'";
                   err=1; }
                 # Improve error message
@@ -589,7 +589,7 @@ _set_backpath() {
 ## Perform environment checks
 
 _probe_toolbox || _abort
-mkdir -p "$TMP_DIR" "$OUTPUT_DIR" || _abort
+mkdir -p -- "$TMP_DIR" "$OUTPUT_DIR" || _abort
 _probe_dirs_files || { _cleanup; _abort; }
 
 
@@ -650,11 +650,12 @@ do
 
     # Determine modification date (requires GNU version of `stat')
 
-    mod_date="$(TZ="$TIMEZONE" stat -c '%y' "$pg" | cut -d '.' -f 1) $TIMEZONE"
+    mod_date="$(TZ="$TIMEZONE" stat -c '%y' -- "$pg" | cut -d '.' -f 1)"
+    mod_date="$mod_date $TIMEZONE"
 
     # Action
 
-    mkdir -p "$OUTPUT_DIR"/"$pg_path_out" || _abort
+    mkdir -p -- "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
     { _mk_header && _mk_nav && _mk_pretty "$pg" && _mk_footer; } \
       > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
