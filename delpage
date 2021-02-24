@@ -39,14 +39,6 @@ del_target=
 
 ## Retrievers
 
-_get_lang_dirs() {
-  ## Find all language-specific page directories
-
-  find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
-    sed 's/^.*\///'
-  # `-not` is not POSIX, but widely supported.
-}
-
 _show_pagetree() {
 
   local inum=0

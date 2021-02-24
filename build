@@ -66,14 +66,6 @@ _cleanup() {
   rm -rf "${TMP_DIR:?}"/*
 }
 
-_get_lang_dirs() {
-  ## Find all language-specific page directories
-
-  find "$PAGES_DIR" -maxdepth 1 -type d -not -name '.*' -name '??' | \
-    sed 's/^.*\///'
-  # `-not` is not POSIX, but widely supported.
-}
-
 _get_page_title() {
   ## Retrieve page title from input file
 
