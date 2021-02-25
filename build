@@ -337,7 +337,7 @@ _mk_nav() {
             # Reset indentation level to current sub-level
             ind_sublevel="$(_mk_indent \
               "$((sublevel_curr + (sublevel_curr - 1)))")"
-            # Thid comes out at the same indentation level as the closing </li>
+            # This comes out at the same indentation level as the closing </li>
             # above because <li> always gets an additional $IND1 infront of it.
             # The next <li> at $sublevel_curr is printed within the same
             # iteration as the closing </li> above.
