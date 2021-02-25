@@ -40,11 +40,17 @@ _command_available() {
   while [[ "$#" -gt 0 ]]
   do
     cmd="$1"
-    cmd_path="$(command -v -- "$cmd")" >/dev/null || \
-      { _perr "command not found -- '$cmd'"; err=1; }
-    [[ "$err" -eq 1 ]] && { shift; continue; }
-    [[ -x "$cmd_path" ]] || \
-      { _perr "command not executable -- '$cmd_path'"; err=1; }
+    cmd_path="$(command -v -- "$cmd")"
+
+    if [[ -z "$cmd_path" ]]
+    then
+      _perr "command not found -- '$cmd'"
+      err=1
+    elif [[ ! -x "$cmd_path" ]]
+    then
+      _perr "command not executable -- '$cmd_path'"
+      err=1
+    fi
     shift
   done
 
