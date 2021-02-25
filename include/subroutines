@@ -86,42 +86,6 @@ _command_is_gnu() {
   return 0
 }
 
-_OLDcommand_available() {
-  ## Tell whether the given external commands are available
-
-  local cmd=
-  local err=0
-  local gnu_version=
-
-  for cmd in $TOOLS $GNU_TOOLS
-  do
-    command -v -- "$cmd" >/dev/null || \
-      { _perr "command not found -- '$cmd'"; err=1; }
-    [[ -x "$(command -v -- "$cmd")" ]] || \
-        { _perr "command not executable -- '$(command -v -- "$cmd")'"; err=1; }
-  done
-  unset cmd
-
-  for cmd in $GNU_TOOLS
-  do
-    case "$cmd" in
-      find)
-        gnu_version='.*\(GNU findutils\).*'
-      ;;
-      stat)
-        gnu_version='.*\(GNU coreutils\).*'
-      ;;
-    esac
-
-    "$cmd" --version | sed 1q | grep -q -- "$gnu_version" || \
-      { _perr "GNU version of command required -- '$cmd'"; err=1; }
-  done
-  unset cmd
-
-  [[ "$err" -gt 0 ]] && return 1
-  return 0
-}
-
 ## Retrieval
 
 _get_lang_dirs() {
