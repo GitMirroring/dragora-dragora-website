@@ -83,9 +83,9 @@ _get_regular_pages() {
 _has_subpages() {
   ## Tell whether a page has sub-pages
 
-  local item=
   local pg="$1"
 
+  local item=
   for item in "${NAV_TREE[@]}"
   do
     [[ "$item" =~ ^"${pg}".+ ]] && return 0
@@ -94,6 +94,8 @@ _has_subpages() {
     # nice reminder that the substitution is not part of the actual regex.
     # (Quotes will be stripped on substitution.)
   done
+  unset item
+
   return 1
 }
 
@@ -108,12 +110,12 @@ _mk_clean() {
   ## Remove page directories from $OUTPUT_DIR
 
   local dir=
-
   for dir in $(_get_lang_dirs)
   do
     rm -rf -- "${OUTPUT_DIR:?}/$dir" || \
       { _perr "cannot remove directory -- '$OUTPUT_DIR/$dir'"; return 1; }
   done
+  unset dir
 }
 
 _mk_header() {
@@ -146,14 +148,15 @@ _mk_header() {
 _mk_indent() {
   ## Create an indentation string for a given level
 
-  local i=
   local ind=
   local level="$1"
 
+  local i=
   for ((i=0; i<level; i++))
   do
     ind="${ind}${IND1}"
   done
+  unset i
 
   printf '%s' "$ind"
 }
@@ -185,6 +188,8 @@ _mk_nav_subpages() {
         "${ind}${IND1}" "$sub_item_path" "$sub_item_label"
     fi
   done
+  unset sub_item
+
   printf '%s</ul>\n' "$ind"
 }
 
@@ -327,6 +332,7 @@ _mk_nav() {
 
               ((--sp))
             done
+            unset sp
 
             # Reset indentation level to current sub-level
             ind_sublevel="$(_mk_indent \
@@ -397,10 +403,11 @@ _mk_nav() {
         # number of occasions on which sub-lists were pre-closed (which has been
         # recorded) will be substracted from $sublevel_curr.
 
-        local i=
         [[ "$sublevel_curr" -gt "$sublevel_self" ]] \
           && sublevel_curr="$sublevel_self"
         sublevel_curr="$((sublevel_curr - sublevels_preclosed))"
+
+        local i=
         for ((i=sublevel_curr; i>0; i--))
         do
           ind_sublevel="$(_mk_indent "$((i + (i - 1)))")"
@@ -415,6 +422,7 @@ _mk_nav() {
           # sub-level, as is appropriate for the closing tag of the <li></li>
           # container.
         done
+        unset i
       else  # $nav_item matches the current page but is not a sub-page.
         printf \
           '%s<li><div class="site_nav_item selected"><a href="%s">%s</a></div>' \
@@ -485,10 +493,7 @@ _probe_dirs_files() {
   # Printing error messages right away and only returning at the end because we
   # want to catch all missing files and directories at once.
 
-  local d=
   local f=
-  local pd=
-  local sd=
   local err=0
 
   # Probe for top-level source directory
@@ -498,6 +503,7 @@ _probe_dirs_files() {
      err=1
   else
     # Probe for sub-directories and files
+    local d=
     for d in "$COMMON_DIR" "$PAGES_DIR"
     do
       if [[ ! -d "$d" ]]
@@ -508,6 +514,7 @@ _probe_dirs_files() {
       fi
       case "$d" in
         "$COMMON_DIR")
+          local sd=
           for sd in "$d/$CSS_DIR" "$d/$IMG_DIR"
           do
             if [[ ! -d "$sd" ]]
@@ -530,6 +537,7 @@ _probe_dirs_files() {
               ;;
             esac
           done
+          unset sd
         ;;
         "$PAGES_DIR")
           [[ -z "$(find -- "$PAGES_DIR" -mindepth 1 -maxdepth 1)" ]] && \
@@ -550,6 +558,7 @@ _probe_dirs_files() {
             # master subtree.
             find -- "$PAGES_DIR_MASTER" -printf '%P\n' | sort \
               > "$TMP_DIR"/treemaster
+            local pd=
             for pd in $(_get_lang_dirs)
             do
               find -- "$PAGES_DIR/$pd" -printf '%P\n' | sort \
@@ -559,6 +568,7 @@ _probe_dirs_files() {
                   err=1; }
                 # Improve error message
             done
+            unset pd
           fi
         ;;
       esac
