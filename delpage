@@ -44,8 +44,8 @@ _show_pagetree() {
   local inum=0
   local inum_last="$(("${#PAGE_TREE[@]}" - 1))"
   local inum_width="${#inum_last}"
-  local pg=
 
+  local pg=
   for pg in "${PAGE_TREE[@]}"
   do
     printf "  %${inum_width}s  %s" "$inum" "${PAGE_TREE[$inum]}"
@@ -53,6 +53,7 @@ _show_pagetree() {
     printf '\n'
     ((++inum))
   done
+  unset pg
 }
 
 ## User queries and input parsers
@@ -85,7 +86,7 @@ _prompt_del_target() {
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
       break
-    fi 
+    fi
   done
 
   del_target="${PAGE_TREE[$input]}"
@@ -101,8 +102,6 @@ _del_page() {
   local del_target_full=
   local del_targets=()
   local input=
-  local lang_dir=
-  local target=
 
   while true
   do
@@ -130,6 +129,7 @@ _del_page() {
 
   if [[ "$input" = y ]]
   then
+    local lang_dir=
     for lang_dir in $(_get_lang_dirs)
     do
       del_target_full="${PAGES_DIR:?}/$lang_dir/$del_target"
@@ -142,6 +142,7 @@ _del_page() {
     done
     unset lang_dir
 
+    local target=
     for target in "${del_targets[@]}"
     do
       if [[ ! -e "$target" ]]
