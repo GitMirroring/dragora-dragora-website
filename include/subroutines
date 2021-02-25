@@ -30,8 +30,8 @@ _perr() {
 
 ## Environment checks
 
-_probe_toolbox() {
-  ## Probe for external commands
+_command_available() {
+  ## Tell whether the given external commands are available
 
   local cmd=
   local err=0

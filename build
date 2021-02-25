@@ -598,7 +598,7 @@ _set_backpath() {
 
 ## Perform environment checks
 
-_probe_toolbox || _abort
+_command_available || _abort
 mkdir -p -- "$TMP_DIR" "$OUTPUT_DIR" || _abort
 _probe_dirs_files || { _cleanup; _abort; }
 

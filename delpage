@@ -206,7 +206,7 @@ fi
 
 ## Environment checks
 
-_probe_toolbox || exit 1
+_command_available || exit 1
 
 ## Action
 
