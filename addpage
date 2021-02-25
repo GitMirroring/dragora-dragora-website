@@ -386,7 +386,7 @@ fi
 
 ## Environment checks
 
-_command_available || exit 1
+_command_available $TOOLS $GNU_TOOLS || exit 1
 
 ## Action
 
