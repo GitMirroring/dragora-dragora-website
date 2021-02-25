@@ -50,8 +50,8 @@ _show_pagetree() {
   local inum=0
   local inum_last="$(("${#PAGE_TREE[@]}" - 1))"
   local inum_width="${#inum_last}"
-  local pg=
 
+  local pg=
   for pg in "${PAGE_TREE[@]}"
   do
     printf "  %${inum_width}s  %s" "$inum" "${PAGE_TREE[$inum]}"
@@ -59,6 +59,7 @@ _show_pagetree() {
     printf '\n'
     ((++inum))
   done
+  unset pg
 }
 
 _show_navtree() {
@@ -66,8 +67,8 @@ _show_navtree() {
   local inum=0
   local inum_last="$(("${#NAV_TREE[@]}" - 1))"
   local inum_width="${#inum_last}"
-  local item=
 
+  local item=
   for item in "${NAV_TREE[@]}"
   do
     printf "  %${inum_width}s %s" "$inum" "${NAV_TREE[$inum]}"
@@ -75,6 +76,7 @@ _show_navtree() {
     printf '\n'
     ((++inum))
   done
+  unset item
 }
 
 ## User queries and input parsers
@@ -173,7 +175,7 @@ _prompt_prefixdir() {
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
       break
-    fi 
+    fi
   done
 
   [[ "$input" -ne 0 ]] && pg_prefixdir="${PAGE_TREE["$input"]}"
@@ -260,10 +262,10 @@ _prompt_navplace() {
 
 _probe_pagedir() {
 
-  local lang_dir=
   local pg_dir="$pg_prefixdir/$pg_basedir"
   local pg_dir_full=
-  
+
+  local lang_dir=
   for lang_dir in $(_get_lang_dirs)
   do
     pg_dir_full="$PAGES_DIR/$lang_dir/$pg_dir"
@@ -273,6 +275,7 @@ _probe_pagedir() {
       return 1
     fi
   done
+  unset lang_dir
 }
 
 ## Actions
@@ -282,8 +285,8 @@ _add_page() {
   local pg_path="$pg_prefixdir/$pg_basedir"
   local pg_path_full=
   local pg_file="$SOURCE_PAGE_FILENAME"
+
   local lang_dir=
-  
   for lang_dir in $(_get_lang_dirs)
   do
     pg_path_full="$PAGES_DIR/$lang_dir/$pg_path"
@@ -294,14 +297,15 @@ _add_page() {
     printf '%s\n' "Added '$pg_path_full/$pg_file'."
     unset pg_path_full
   done
+  unset lang_dir
 }
 
 _add_page_nav() {
 
   local nav_slot_lnum=0
-  local line=
   
   # Find the line number of the path at "$nav_slot" in $NAVTREE_FILE
+  local line=
   while read -r line
   do
     [[ "$line" = "${NAV_TREE[$nav_slot]}" ]] && break
