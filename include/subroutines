@@ -67,6 +67,7 @@ _command_is_gnu() {
 
   while [[ "$#" -gt 0 ]]
   do
+    cmd="$1"
     case "$cmd" in
       find)
         gnu_version='.*\(GNU findutils\).*'
@@ -78,6 +79,7 @@ _command_is_gnu() {
 
     "$cmd" --version | sed 1q | grep -q -- "$gnu_version" || \
       { _perr "GNU version of command required -- '$cmd'"; err=1; }
+    shift
   done
 
   [[ "$err" -gt 0 ]] && return 1
