@@ -31,6 +31,7 @@ _perr() {
 ## Environment checks
 
 _command_available() {
+  ## Tell whether the given external commands are available
 
   local cmd=
   local cmd_path=
@@ -50,6 +51,7 @@ _command_available() {
   [[ "$err" -eq 1 ]] && return 1
   return 0
 }
+
 
 _OLDcommand_available() {
   ## Tell whether the given external commands are available
