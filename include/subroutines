@@ -31,6 +31,25 @@ _perr() {
 ## Environment checks
 
 _command_available() {
+
+  local cmd=
+  local err=0
+
+  while [[ "$#" -gt 0 ]]
+  do
+    cmd="$1"
+    command -v -- "$cmd" >/dev/null || \
+      { _perr "command not found -- '$cmd'"; err=1; }
+    [[ -x "$(command -v -- "$cmd")" ]] || \
+        { _perr "command not executable -- '$(command -v -- "$cmd")'"; err=1; }
+    shift
+  done
+
+  [[ "$err" -gt 0 ]] && return 1
+  return 0
+}
+
+_OLDcommand_available() {
   ## Tell whether the given external commands are available
 
   local cmd=
