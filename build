@@ -86,7 +86,7 @@ _has_subpages() {
   local pg="$1"
 
   local item=
-  for item in "${NAV_TREE[@]}"
+  for item in "${navtree[@]}"
   do
     [[ "$item" =~ ^"${pg}".+ ]] && return 0
     # Quoting the variable substitution is not actually necessary because
@@ -173,8 +173,8 @@ _mk_nav_subpages() {
 
   printf '\n%s<ul>\n' "$ind"
 
-  # Print entries for immediate sub-pages in $NAV_TREE order.
-  for sub_item in "${NAV_TREE[@]}"
+  # Print entries for immediate sub-pages in $navtree order.
+  for sub_item in "${navtree[@]}"
   do
     # If $sub_item with the trailing slash removed starts like $parent and then
     # contains additional characters but no addititonal slash, i.e., is an
@@ -245,7 +245,7 @@ _mk_nav() {
 
   # Looping on predefined targets in a predefined order because only certain
   # pages are to appear in the navigation bar, and in a custom order.
-  for nav_item in "${NAV_TREE[@]}"
+  for nav_item in "${navtree[@]}"
   do
     [[ "$build_testbed" -eq 0 ]] && [[ "$nav_item" = testbed/* ]] && continue
 
@@ -275,7 +275,7 @@ _mk_nav() {
         # Make entries for parent pages in $nav_item's path – excluding the
         # top-level page – as well as an entry for $nav_item itself, including
         # its immediate sub-pages.
-        for item in "${NAV_TREE[@]}"
+        for item in "${navtree[@]}"
         do
           sublevel_curr="$(printf '%s' "${item%/}" | tr -dc '/' | wc -c)"
 
@@ -310,7 +310,7 @@ _mk_nav() {
 
           # When entering a nesting level less deep, close a sub-list.
           # This happens/needs to be done when any parent page has siblings that
-          # come after the current page in $NAV_TREE.
+          # come after the current page in $navtree.
           # This affects closing sub-lists at the end. Thus, pre-closed
           # sub-levels are later substracted from the final sub-level used for
           # bulk-closing open sub-lists.
@@ -617,6 +617,8 @@ rsync -av --delete "$COMMON_DIR"/ "$OUTPUT_DIR" || _abort
 
 
 # Compile pages
+
+_get_navtree "$NAVTREE_FILE"  # TODO: Error handling!
 
 for lang in $(_get_lang_dirs)
 do
