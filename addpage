@@ -65,13 +65,13 @@ _show_pagetree() {
 _show_navtree() {
 
   local inum=0
-  local inum_last="$(("${#NAV_TREE[@]}" - 1))"
+  local inum_last="$(("${#navtree[@]}" - 1))"
   local inum_width="${#inum_last}"
 
   local item=
-  for item in "${NAV_TREE[@]}"
+  for item in "${navtree[@]}"
   do
-    printf "  %${inum_width}s %s" "$inum" "${NAV_TREE[$inum]}"
+    printf "  %${inum_width}s %s" "$inum" "${navtree[$inum]}"
     [[ "$inum" -eq 0 ]] && printf '  [home page]'
     printf '\n'
     ((++inum))
@@ -308,7 +308,7 @@ _add_page_nav() {
   local line=
   while read -r line
   do
-    [[ "$line" = "${NAV_TREE[$nav_slot]}" ]] && break
+    [[ "$line" = "${navtree[$nav_slot]}" ]] && break
     ((++nav_slot_lnum))
   done < "$NAVTREE_FILE"
   unset line
@@ -391,11 +391,13 @@ _command_is_gnu $GNU_TOOLS || exit 1
 
 ## Action
 
+_get_navtree "$NAVTREE_FILE"
 _prompt_basedir
 _prompt_title
 _prompt_prefixdir
 _probe_pagedir || { _perr "Aborted."; exit 1; }
 _prompt_putnav
+
 [[ "$in_nav" -eq 1 ]] && _prompt_navplace
 _add_page
 [[ "$in_nav" -eq 1 ]] && _add_page_nav
