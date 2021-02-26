@@ -60,17 +60,6 @@ unset dir
 
 declare -r PAGE_TREE
 
-## Site navigation layout
-NAV_TREE=()
-
-while read -r line
-do
-  [[ "$line" =~ (^#)|(^[[:space:]]*$) ]] || NAV_TREE+=("$line")
-done < "$NAVTREE_FILE"
-unset line
-
-declare -r NAV_TREE
-
 ## HTML output indentation
 declare -r IND1='  '  # One level equals two spaces.
 declare -r IND2="${IND1}${IND1}"
