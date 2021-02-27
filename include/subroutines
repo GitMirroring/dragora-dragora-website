@@ -111,3 +111,20 @@ _get_navtree() {
 
   declare -r navtree
 }
+
+_get_pagetree() {
+  ## Read page tree into a global immutable array
+
+  pagetree=()
+  local pages_dir_master="$1"
+
+  local page_dir=
+  while read -r page_dir
+  do
+    pagetree+=("$page_dir")
+  done < <(find -- "$pages_dir_master" -type d | sort | \
+            sed -e "s,${pages_dir_master}/*,," -e '/^doc\/handbook/ d')
+  unset page_dir
+
+  declare -r pagetree
+}
