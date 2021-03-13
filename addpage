@@ -45,23 +45,6 @@ nav_direction=
 
 ## Retrievers
 
-_show_pagetree() {
-
-  local inum=0
-  local inum_last="$(("${#pagetree[@]}" - 1))"
-  local inum_width="${#inum_last}"
-
-  local pg=
-  for pg in "${pagetree[@]}"
-  do
-    printf "  %${inum_width}s  %s" "$inum" "${pagetree[$inum]}"
-    [[ "$inum" -eq 0 ]] && printf '[new top-level page]'
-    printf '\n'
-    ((++inum))
-  done
-  unset pg
-}
-
 _show_navtree() {
 
   local inum=0
