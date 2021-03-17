@@ -140,7 +140,7 @@ _prompt_prefixdir() {
     if [[ -z "$input" ]]
     then
       printf '%s\n' 'Please select where you want the new page to be placed:'
-      _show_pagetree
+      _show_pagetree -add
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     fi
 

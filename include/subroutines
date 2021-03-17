@@ -100,7 +100,7 @@ _get_navtree() {
   ## Read all site navigation items into a global immutable array
 
   navtree=()
-  local navtree_file="$1"
+  local -r navtree_file="$1"
 
   local line=
   while read -r line
@@ -129,21 +129,183 @@ _get_pagetree() {
   declare -r pagetree
 }
 
+_get_sublevel() {
+
+  printf '%s' "$1" | tr -cd '/' | wc -c
+}
+
+_get_tree_flow() {
+  ## [Add description]
+
+  tree_flow=()
+
+  local item=
+  for item in "$@"
+  do
+    tree_flow+=("$(("$(_get_sublevel "$item")" + 1))")
+  done
+  unset item 
+
+#  echo "${tree_flow[@]}"  ##TESTING
+  declare -r tree_flow  # Why on earth does this prevent echo-ing the whole
+                        # array later (like above)?!
+}
+
 ## Display
+
+_mk_tree_item_indent() {
+  ## Compile the indentation string for a tree item
+
+  local -r indent_base_cont='├─ '  # Find better name?
+  local -r indent_base_end='└─ '   # Find better name?
+  local -r indent_space='   '  # 3 spaces
+  local -r indent_trunk='│  '
+
+  local -r item="$1"
+  local -r index_item="$2"
+  local -r index_start="$(($index_item + 1))"
+  local -r index_end="$((${#tree_flow[@]} - 1))"
+
+  local indent=
+  local indent_base=
+  local next_lower_pos=
+  local next_prev_pos=
+  local next_same_pos=
+  local prev=
+  local sublevel=
+
+  # tree_flow=()  ##DEBUG
+  if [[ "${#tree_flow}" -eq 0 ]]
+  then
+    _perr "'tree_flow' is empty! Bye!"
+    exit 1  # Does not exit the script when tree_flow is empty! 
+  fi
+
+  sublevel="${tree_flow[index_item]}"
+  # Using tree_flow because it can represent pagetree as well as navtree.
+
+  # Determine indent_base
+  prev="$((sublevel - 1))"
+
+  local i=
+  for ((i="$index_start"; i<="$index_end"; ++i))
+  do
+    if [[ -z "$next_same_pos" ]] && [[ "${tree_flow[i]}" -eq "$sublevel" ]]
+    then
+      next_same_pos="$i"
+    elif [[ -z "$next_prev_pos" ]] && [[ "${tree_flow[i]}" -eq "$prev" ]]
+    then
+      next_prev_pos="$i"
+    fi
+  done
+  unset i
+
+  if [[ -z "$next_same_pos" ]]
+  then
+    indent_base="$indent_base_end"
+  elif [[ -n "$next_prev_pos" && "$next_prev_pos" -lt "$next_same_pos" ]]
+  then
+    indent_base="$indent_base_end"
+  else
+    indent_base="$indent_base_cont"
+  fi
+
+  indent="$indent_base"
+
+  # Compile additonal indentation string for sublevels greater than 1 (prepend
+  # to $indent_base)
+  local s=
+  for ((s="$sublevel"; s > 1; --s))
+  do
+    prev="$((s - 1))"
+    next_prev_pos=
+    next_lower_pos=
+
+    # Determine whether and where the previous sublevel and any sublevel lower
+    # than that occurs later in the tree.
+    local i=
+    for ((i="$index_start"; i<="$index_end"; ++i))
+    do
+      if [[ -z "$next_prev_pos" ]] && [[ "${tree_flow[i]}" -eq "$prev" ]]
+      then
+        next_prev_pos="$i"
+      elif [[ -z "$next_lower_pos" ]] && [[ "${tree_flow[i]}" -lt "$prev" ]]
+      then
+        next_lower_pos="$i"
+      fi
+    done
+    unset i
+
+    if [[ -z "$next_prev_pos" ]]
+    # No further parent occurs
+    then
+      indent="${indent_space}${indent}"
+    elif [[ -n "$next_prev_pos" ]] && [[ -z "$next_lower_pos" ]]
+    # Further parent occurs, but no further ancestor occurs
+    then
+      indent="${indent_trunk}${indent}"
+    elif [[ -n "$next_prev_pos" ]] && [[ -n "$next_lower_pos" ]]
+    # Further parent occurs and further ancestor occurs
+    then
+      # Next parent occurs before next ancestor:
+      if [[ "$next_prev_pos" -lt "$next_lower_pos" ]]
+      then
+        indent="${indent_trunk}${indent}"
+      # Next parent occurs after next ancestor: 
+      elif [[ "$next_prev_pos" -gt "$next_lower_pos" ]]
+      then
+        indent="${indent_space}${indent}"
+      fi
+    fi
+  done
+  unset s
+
+  printf '%s' "$indent"
+}
 
 _show_pagetree() {
 
-  local inum=0
-  local inum_last="$(("${#pagetree[@]}" - 1))"
-  local inum_width="${#inum_last}"
+  local -r index_start=0
+  local -r index_end="$((${#pagetree[@]} - 1))"
+  local -r index_width="${#index_end}"
 
-  local pg=
-  for pg in "${pagetree[@]}"
+  local indent=
+  local item=
+  local tree_mode=
+
+  case "$1" in
+    -add)
+      tree_mode=add
+    ;;
+    -del)
+      tree_mode=del
+    ;;
+    *)
+      :  # TODO: error handling!
+    ;;
+  esac
+
+  _get_tree_flow "${pagetree[@]}"  # _mk_tree_item_indent needs this
+
+  local i=
+  for ((i="$index_start"; i<="$index_end"; ++i))
   do
-    printf "  %${inum_width}s  %s" "$inum" "${pagetree[$inum]}"
-    [[ "$inum" -eq 0 ]] && printf '[new top-level page]'
-    printf '\n'
-    ((++inum))
+    if [[ "$i" -eq 0 ]]
+    then
+      case "$tree_mode" in
+        add)
+          item='[new top-level page]'
+        ;;
+        del)
+          continue
+        ;;
+      esac
+    else
+      item="${pagetree[i]}"
+    fi
+
+    indent="$(_mk_tree_item_indent "$item" "$i")"
+    printf "  %${index_width}s  %s%s%s\n" "$i" "$indent" "${item##*/}"
   done
-  unset pg
+  unset i
 }
