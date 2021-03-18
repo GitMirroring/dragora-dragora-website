@@ -47,19 +47,45 @@ nav_direction=
 
 _show_navtree() {
 
-  local inum=0
-  local inum_last="$(("${#navtree[@]}" - 1))"
-  local inum_width="${#inum_last}"
+#  local inum=0
+#  local inum_last="$(("${#navtree[@]}" - 1))"
+#  local inum_width="${#inum_last}"
 
+  local -r index_start=0
+  local -r index_end="$(("${#navtree[@]}" - 1))" # what if navtree empty?
+  local -r index_width="${#index_end}"
+
+  local indent=
   local item=
-  for item in "${navtree[@]}"
+
+  _get_tree_flow "${navtree[@]}"  # _mk_tree_item_indent needs this
+
+  local i=
+  for ((i="$index_start"; i<="$index_end"; ++i))
   do
-    printf "  %${inum_width}s %s" "$inum" "${navtree[$inum]}"
-    [[ "$inum" -eq 0 ]] && printf '  [home page]'
-    printf '\n'
-    ((++inum))
+    if [[ "$i" -eq 0 ]]
+    then
+      item='[home page]'
+    else
+      item="${navtree[i]}"
+    fi
+
+    indent="$(_mk_tree_item_indent "$item" "$i")"
+    item="${item%/}"
+    printf "  %${index_width}s  %s%s%s\n" "$i" "$indent" "${item##*/}"
   done
-  unset item
+  unset i
+
+  
+#  local item=
+#  for item in "${navtree[@]}"
+#  do
+#    printf "  %${inum_width}s %s" "$inum" "${navtree[$inum]}"
+#    [[ "$inum" -eq 0 ]] && printf '  [home page]'
+#    printf '\n'
+#    ((++inum))
+#  done
+#  unset item
 }
 
 ## User queries and input parsers

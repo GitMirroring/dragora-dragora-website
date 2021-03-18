@@ -106,7 +106,7 @@ _get_navtree() {
   while read -r line
   do
     [[ "$line" =~ (^#)|(^[[:space:]]*$) ]] || navtree+=("$line")
-    done < "$navtree_file"
+  done < "$navtree_file"
   unset line
 
   declare -r navtree
