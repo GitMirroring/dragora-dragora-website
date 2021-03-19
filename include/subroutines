@@ -121,11 +121,23 @@ _get_pagetree() {
   local page_dir=
   while read -r page_dir
   do
-    pagetree+=("$page_dir")
+    pagetree+=("${page_dir}/")
+    # Appending a slash so that the amount of slashes immediatley indicates
+    # the sublevel of a page directory or the home page inside the root
+    # directory ($pages_dir_master).
   done < <(find -- "$pages_dir_master" -type d | sort | \
             sed -e "s,${pages_dir_master}/*,," -e '/^doc\/handbook/ d')
   unset page_dir
 
+##DEBUG
+#  local i=1
+#  for pg in "${pagetree[@]}"
+#  do
+#    printf '%02d %s\n' "$i" "$pg"
+#    ((++i))
+#  done
+#  exit
+##DEBUG
   declare -r pagetree
 }
 
@@ -142,7 +154,8 @@ _get_tree_flow() {
   local item=
   for item in "$@"
   do
-    tree_flow+=("$(("$(_get_sublevel "$item")" + 1))")
+#    tree_flow+=("$(("$(_get_sublevel "$item")" + 1))")
+    tree_flow+=("$(_get_sublevel "$item")")
   done
   unset item 
 
@@ -266,12 +279,14 @@ _mk_tree_item_indent() {
 _show_pagetree() {
 
   local -r index_start=0
-  local -r index_end="$((${#pagetree[@]} - 1))"
-  local -r index_width="${#index_end}"
 
   local indent=
   local item=
   local tree_mode=
+
+  # TODO: Check whether pagetree is empty
+  local -r index_end="$((${#pagetree[@]} - 1))"
+  local -r index_width="${#index_end}"
 
   case "$1" in
     -add)
@@ -301,7 +316,8 @@ _show_pagetree() {
         ;;
       esac
     else
-      item="${pagetree[i]}"
+      item="${pagetree[i]%/}"  # Omit trailing slash before omitting
+                               # everything up until the last slash below.
     fi
 
     indent="$(_mk_tree_item_indent "$item" "$i")"
