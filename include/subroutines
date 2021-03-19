@@ -122,22 +122,13 @@ _get_pagetree() {
   while read -r page_dir
   do
     pagetree+=("${page_dir}/")
-    # Appending a slash so that the amount of slashes immediatley indicates
-    # the sublevel of a page directory or the home page inside the root
-    # directory ($pages_dir_master).
+    # Append a slash so that the amount of slashes immediatley indicates the
+    # sublevel of a page directory or the home page inside the root directory
+    # ($pages_dir_master).
   done < <(find -- "$pages_dir_master" -type d | sort | \
             sed -e "s,${pages_dir_master}/*,," -e '/^doc\/handbook/ d')
   unset page_dir
 
-##DEBUG
-#  local i=1
-#  for pg in "${pagetree[@]}"
-#  do
-#    printf '%02d %s\n' "$i" "$pg"
-#    ((++i))
-#  done
-#  exit
-##DEBUG
   declare -r pagetree
 }
 
@@ -154,7 +145,6 @@ _get_tree_flow() {
   local item=
   for item in "$@"
   do
-#    tree_flow+=("$(("$(_get_sublevel "$item")" + 1))")
     tree_flow+=("$(_get_sublevel "$item")")
   done
   unset item 

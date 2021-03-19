@@ -47,10 +47,6 @@ nav_direction=
 
 _show_navtree() {
 
-#  local inum=0
-#  local inum_last="$(("${#navtree[@]}" - 1))"
-#  local inum_width="${#inum_last}"
-
   local -r index_start=0
   local -r index_end="$(("${#navtree[@]}" - 1))" # what if navtree empty?
   local -r index_width="${#index_end}"
@@ -75,17 +71,6 @@ _show_navtree() {
     printf "  %${index_width}s  %s%s%s\n" "$i" "$indent" "${item##*/}"
   done
   unset i
-
-  
-#  local item=
-#  for item in "${navtree[@]}"
-#  do
-#    printf "  %${inum_width}s %s" "$inum" "${navtree[$inum]}"
-#    [[ "$inum" -eq 0 ]] && printf '  [home page]'
-#    printf '\n'
-#    ((++inum))
-#  done
-#  unset item
 }
 
 ## User queries and input parsers
