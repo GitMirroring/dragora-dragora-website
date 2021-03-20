@@ -48,7 +48,7 @@ nav_direction=
 _show_navtree() {
 
   local -r index_start=0
-  local -r index_end="$(("${#navtree[@]}" - 1))" # what if navtree empty?
+  local -r index_end="$(("${#navtree[@]}" - 1))"
   local -r index_width="${#index_end}"
 
   local indent=
@@ -385,8 +385,8 @@ _command_is_gnu $GNU_TOOLS || exit 1
 
 ## Action
 
-_get_pagetree "$PAGES_DIR_MASTER"
-_get_navtree "$NAVTREE_FILE"
+_get_pagetree
+_get_navtree
 _prompt_basedir
 _prompt_title
 _prompt_prefixdir

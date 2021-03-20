@@ -194,7 +194,7 @@ _command_is_gnu $GNU_TOOLS || exit 1
 
 ## Action
 
-_get_pagetree "$PAGES_DIR_MASTER"
+_get_pagetree
 _prompt_del_target
 _del_page || { _perr "Aborted."; exit 1; }
 _del_page_nav

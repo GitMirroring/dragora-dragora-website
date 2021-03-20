@@ -100,13 +100,12 @@ _get_navtree() {
   ## Read all site navigation items into a global immutable array
 
   navtree=()
-  local -r navtree_file="$1"
 
   local line=
   while read -r line
   do
     [[ "$line" =~ (^#)|(^[[:space:]]*$) ]] || navtree+=("$line")
-  done < "$navtree_file"
+  done < "$NAVTREE_FILE"
   unset line
 
   declare -r navtree
@@ -116,7 +115,6 @@ _get_pagetree() {
   ## Read page tree into a global immutable array
 
   pagetree=()
-  local pages_dir_master="$1"
 
   local page_dir=
   while read -r page_dir
@@ -124,9 +122,9 @@ _get_pagetree() {
     pagetree+=("${page_dir}/")
     # Append a slash so that the amount of slashes immediatley indicates the
     # sublevel of a page directory or the home page inside the root directory
-    # ($pages_dir_master).
-  done < <(find -- "$pages_dir_master" -type d | sort | \
-            sed -e "s,${pages_dir_master}/*,," -e '/^doc\/handbook/ d')
+    # ($PAGES_DIR_MASTER).
+  done < <(find -- "$PAGES_DIR_MASTER" -type d | sort | \
+            sed -e "s,${PAGES_DIR_MASTER}/*,," -e '/^doc\/handbook/ d')
   unset page_dir
 
   declare -r pagetree
@@ -176,13 +174,6 @@ _mk_tree_item_indent() {
   local next_same_pos=
   local prev=
   local sublevel=
-
-  # tree_flow=()  ##DEBUG
-  if [[ "${#tree_flow}" -eq 0 ]]
-  then
-    _perr "'tree_flow' is empty! Bye!"
-    exit 1  # Does not exit the script when tree_flow is empty! 
-  fi
 
   sublevel="${tree_flow[index_item]}"
   # Using tree_flow because it can represent pagetree as well as navtree.
@@ -274,7 +265,6 @@ _show_pagetree() {
   local item=
   local tree_mode=
 
-  # TODO: Check whether pagetree is empty
   local -r index_end="$((${#pagetree[@]} - 1))"
   local -r index_width="${#index_end}"
 
@@ -286,7 +276,8 @@ _show_pagetree() {
       tree_mode=del
     ;;
     *)
-      :  # TODO: error handling!
+      _perr "invalid option -- '$1'"
+      return 1
     ;;
   esac
 
