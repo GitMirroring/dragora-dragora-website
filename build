@@ -624,7 +624,7 @@ rsync -av --delete "$COMMON_DIR"/ "$OUTPUT_DIR" || _abort
 
 # Compile pages
 
-_get_navtree "$NAVTREE_FILE"  # TODO: Error handling!
+_get_navtree
 
 for lang in $(_get_lang_dirs)
 do
