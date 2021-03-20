@@ -493,7 +493,7 @@ _probe_dirs_files() {
   # Printing error messages right away and only returning at the end because we
   # want to catch all missing files and directories at once.
 
-  local f=
+  local f=  # init later?
   local err=0
 
   # Probe for top-level source directory
@@ -538,6 +538,12 @@ _probe_dirs_files() {
             esac
           done
           unset sd
+
+          if [[ ! -f "$NAVTREE_FILE" ]]
+          then
+            _perr "navtree not found -- '$NAVTREE_FILE'"
+            err=1 
+          fi
         ;;
         "$PAGES_DIR")
           [[ -z "$(find -- "$PAGES_DIR" -mindepth 1 -maxdepth 1)" ]] && \
