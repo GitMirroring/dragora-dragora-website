@@ -297,7 +297,7 @@ _add_page() {
 _add_page_nav() {
 
   local nav_slot_lnum=0
-  
+
   # Find the line number of the path at "$nav_slot" in $NAVTREE_FILE
   local line=
   while read -r line
@@ -382,6 +382,7 @@ fi
 
 _command_available $TOOLS $GNU_TOOLS || exit 1
 _command_is_gnu $GNU_TOOLS || exit 1
+_probe_dirs_files || exit 1
 
 ## Action
 
