@@ -508,7 +508,6 @@ _set_backpath() {
 
 _command_available $TOOLS $GNU_TOOLS || _abort
 _command_is_gnu $GNU_TOOLS || _abort
-mkdir -p -- "$TMP_DIR" "$OUTPUT_DIR" || _abort
 _probe_dirs_files || { _cleanup; _abort; }
 
 

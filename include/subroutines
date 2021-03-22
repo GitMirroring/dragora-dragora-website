@@ -180,6 +180,8 @@ _probe_dirs_files() {
     done
   fi
 
+  mkdir -p -- "$TMP_DIR" "$OUTPUT_DIR" || err=1
+
   [[ "$err" -gt 0 ]] && return 1
   return 0
 }
