@@ -331,7 +331,7 @@ _add_page_nav() {
   esac
 
   mv -- "$TMP_DIR/navtree" "$NAVTREE_FILE"
-  printf '%s\n' "Added '$pg_dir/' to site navigation."
+  printf '%s\n' "Added '$pg_dir' to site navigation."
 }
 
 _show_help() {
