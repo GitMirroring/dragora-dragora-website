@@ -72,7 +72,7 @@ _prompt_del_target() {
     fi
   done
 
-  del_target="${pagetree[$input]}"
+  del_target="${pagetree[$input]%/}"
 }
 
 ## Checks

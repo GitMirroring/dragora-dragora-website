@@ -172,7 +172,7 @@ _prompt_prefixdir() {
     fi
   done
 
-  [[ "$input" -ne 0 ]] && pg_prefixdir="${pagetree["$input"]}"
+  [[ "$input" -ne 0 ]] && pg_prefixdir="${pagetree["$input"]%/}"
 }
 
 _prompt_putnav() {
