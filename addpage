@@ -397,13 +397,14 @@ _probe_dirs_files || exit 1
 
 _get_pagetree
 _get_navtree
+
 _prompt_prefixdir
 _prompt_basedir
 _set_pagedir
 _probe_pagedir || { _perr "Aborted."; exit 1; }
 _prompt_title
 _prompt_putnav
-
 [[ "$in_nav" -eq 1 ]] && _prompt_navplace
+
 _add_page
 [[ "$in_nav" -eq 1 ]] && _add_page_nav
