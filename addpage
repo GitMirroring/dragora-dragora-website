@@ -33,6 +33,7 @@
 #### GLOBAL PARAMETERS ####
 
 pg_basedir=
+pg_dir=
 pg_prefixdir=
 pg_title=
 
@@ -252,11 +253,20 @@ _prompt_navplace() {
   nav_direction="${input:0:1}"  # just the letter
 }
 
+_set_pagedir() {
+
+  if [[ -z "$pg_prefixdir" ]]
+  then
+    pg_dir="$pg_basedir"
+  else
+    pg_dir="$pg_prefixdir/$pg_basedir"
+  fi
+}
+
 ## Checks
 
 _probe_pagedir() {
 
-  local pg_dir="$pg_prefixdir/$pg_basedir"
   local pg_dir_full=
 
   local lang_dir=
@@ -276,20 +286,19 @@ _probe_pagedir() {
 
 _add_page() {
 
-  local pg_path="$pg_prefixdir/$pg_basedir"
-  local pg_path_full=
+  local pg_dir_full=
   local pg_file="$SOURCE_PAGE_FILENAME"
 
   local lang_dir=
   for lang_dir in $(_get_lang_dirs)
   do
-    pg_path_full="$PAGES_DIR/$lang_dir/$pg_path"
-    mkdir -p -- "$pg_path_full" || exit 1
+    pg_dir_full="$PAGES_DIR/$lang_dir/$pg_dir"
+    mkdir -p -- "$pg_dir_full" || exit 1
     printf '%s\n\n%s' \
       "<!--PAGETITLE:${pg_title}-->" "<h2>$pg_title</h2>" \
-      > "$pg_path_full/$pg_file"
-    printf '%s\n' "Added '$pg_path_full/$pg_file'."
-    unset pg_path_full
+      > "$pg_dir_full/$pg_file"
+    printf '%s\n' "Added '$pg_dir_full/$pg_file'."
+    unset pg_dir_full
   done
   unset lang_dir
 }
@@ -311,18 +320,18 @@ _add_page_nav() {
 
   case "$nav_direction" in
     b)
-      sed -- "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
+      sed -- "$nav_slot_lnum a\\$pg_dir/" "$NAVTREE_FILE" \
         > "$TMP_DIR/navtree"
     ;;
     a)
       ((++nav_slot_lnum))
-      sed -- "$nav_slot_lnum a\\$pg_prefixdir/$pg_basedir/" "$NAVTREE_FILE" \
+      sed -- "$nav_slot_lnum a\\$pg_dir/" "$NAVTREE_FILE" \
         > "$TMP_DIR/navtree"
     ;;
   esac
 
   mv -- "$TMP_DIR/navtree" "$NAVTREE_FILE"
-  printf '%s\n' "Added '$pg_prefixdir/$pg_basedir/' to site navigation."
+  printf '%s\n' "Added '$pg_dir/' to site navigation."
 }
 
 _show_help() {
@@ -391,6 +400,7 @@ _get_navtree
 _prompt_basedir
 _prompt_title
 _prompt_prefixdir
+_set_pagedir
 _probe_pagedir || { _perr "Aborted."; exit 1; }
 _prompt_putnav
 
