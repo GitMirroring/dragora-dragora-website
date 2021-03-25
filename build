@@ -152,7 +152,7 @@ _mk_indent() {
   local level="$1"
 
   local i=
-  for ((i=0; i<level; i++))
+  for ((i=0; i<level; ++i))
   do
     ind="${ind}${IND1}"
   done
