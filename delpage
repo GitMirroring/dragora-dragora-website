@@ -138,8 +138,7 @@ _del_page() {
     done
     unset target
   else
-    _perr "Aborted."
-    return 1  # Questionable.
+    return 1
   fi
 }
 
