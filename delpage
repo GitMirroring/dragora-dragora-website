@@ -133,7 +133,7 @@ _del_page() {
         _perr "Skipping non-existent directory'$target'."
       else
         rm -rf -- "$target" || return 1  # Provide error message?
-        printf '%s\n' "Removed '$target'."
+        printf '%s\n' "Removed page '$target'."
       fi
     done
     unset target
