@@ -199,4 +199,4 @@ _probe_dirs_files || exit 1
 _get_pagetree
 _prompt_del_target
 _del_page || { _perr "Aborted."; exit 1; }
-_del_page_nav
+_del_page_nav || exit 1
