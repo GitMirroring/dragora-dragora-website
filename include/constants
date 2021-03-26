@@ -59,7 +59,7 @@ declare -r OUTPUT_DIR=output
 
 ## Interactive user interface
 declare -r PROMPT='> '
-declare -r HELP_TIP_INTERACTIVE='(`?` for help)'
+declare -r HELP_TIP_INTERACTIVE='(? for help)'
 declare -r HELP_COMMAND='?'
 
 ## Misc
