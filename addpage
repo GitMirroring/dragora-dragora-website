@@ -297,7 +297,7 @@ _add_page() {
     printf '%s\n\n%s' \
       "<!--PAGETITLE:${pg_title}-->" "<h2>$pg_title</h2>" \
       > "$pg_dir_full/$pg_file"
-    printf '%s\n' "Added '$pg_dir_full/$pg_file'."
+    printf '%s\n' "Added page '$pg_dir_full/$pg_file'."
     unset pg_dir_full
   done
   unset lang_dir
