@@ -144,13 +144,22 @@ _del_page() {
 
 _del_page_nav() {
 
-  if grep -q -- "^[[:space:]]*${del_target}/[[:space:]]*$" "$NAVTREE_FILE"
+  local grep_result=
+  
+  grep -q -- "^[[:space:]]*${del_target}/[[:space:]]*$" "$NAVTREE_FILE"
+  grep_result="$?"
+
+  if [[ "$grep_result" -gt 1 ]]  # grep(1) uses return values > 1 for errors.
   then
-    cp -a -- "$NAVTREE_FILE" "${NAVTREE_FILE}.old" || \
-      { _perr "Could not back up '$NAVTREE_FILE'."; return 1; }
-    sed -- "\,^[[:space:]]*${del_target}/[[:space:]]*\$, d" \
-      "${NAVTREE_FILE}.old" > "$NAVTREE_FILE" || \
-      { _perr "Could not update '$NAVTREE_FILE'."; return 1; }
+    _perr "Could not look up '$del_target' in '$NAVTREE_FILE'."
+    return 1
+  elif [[ "$grep_result" -eq 0 ]]
+  then
+    { cp -a -- "$NAVTREE_FILE" "${NAVTREE_FILE}.old" && \
+      sed -- "\,^[[:space:]]*${del_target}/[[:space:]]*\$, d" \
+      "${NAVTREE_FILE}.old" > "$NAVTREE_FILE"; } || \
+      { _perr "Could not remove '$del_target' from site navigation."; \
+        return 1; }
     printf '%s\n' "Removed '$del_target' from site navigation."
   fi
 }
