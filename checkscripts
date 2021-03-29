@@ -16,7 +16,7 @@ FOOTER_SCRIPT=footer_params
 
 for cmd in $COMMANDS
 do
-  command -v shellcheck >/dev/null || \
+  command -v "$cmd" >/dev/null || \
     { printf '%s\n' "${PROGNAME}: command not found -- $cmd"; exit 1; } 
 done
 
