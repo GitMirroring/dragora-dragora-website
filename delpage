@@ -92,6 +92,9 @@ _del_page() {
   local del_targets=()
   local input=
 
+  [[ -z "$del_target" ]] && \
+    { _perr "${funcname}: del_target is empty"; return 1; }
+
   while true
   do
     if [[ -z "$input" ]]
