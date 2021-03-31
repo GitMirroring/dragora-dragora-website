@@ -68,7 +68,13 @@ _prompt_del_target() {
       _perr "invalid selection -- '$input'"
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
-      break
+      if [[ ! "$input" -gt 0 || ! "$input" -lt "${#pagetree[@]}" ]]
+      then
+        _perr "invalid selection -- '$input'"
+        printf '%s\n' "$HELP_TIP_INTERACTIVE"
+      else 
+        break
+      fi
     fi
   done
 
