@@ -81,20 +81,10 @@ _prompt_del_target() {
   del_target="${pagetree[$input]%/}"
 }
 
-## Checks
+_prompt_confirm() {
 
-## Actions
-
-_del_page() {
-
-  local funcname='_del_page'
-  local del_target_full=
-  local del_targets=()
   local input=
-
-  [[ -z "$del_target" ]] && \
-    { _perr "${funcname}: del_target is empty"; return 1; }
-
+  
   while true
   do
     if [[ -z "$input" ]]
@@ -119,36 +109,53 @@ _del_page() {
     fi
   done
 
-  if [[ "$input" = y ]]
+  if [[ "$input" = n ]]
   then
-    local lang_dir=
-    for lang_dir in $(_get_lang_dirs)
-    do
-      del_target_full="${PAGES_DIR:?}/$lang_dir/$del_target"
-      if [[ -e "$del_target_full" ]] && [[ ! -d "$del_target_full" ]]
-      then
-        _perr "'$del_target_full' should be a directory, but isn't."
-        return 1
-      fi
-      del_targets+=("$del_target_full")
-    done
-    unset lang_dir
-
-    local target=
-    for target in "${del_targets[@]}"
-    do
-      if [[ ! -e "$target" ]]
-      then
-        _perr "Skipping non-existent directory '$target'."
-      else
-        rm -rf -- "$target" || return 1  # Provide error message?
-        printf '%s\n' "Removed page '$target'."
-      fi
-    done
-    unset target
-  else
     return 1
+  else
+    return 0
   fi
+}
+
+## Checks
+
+## Actions
+
+_del_page() {
+
+  local funcname='_del_page'
+  local del_target_full=
+  local del_targets=()
+  local input=
+
+  [[ -z "$del_target" ]] && \
+    { _perr "${funcname}: del_target is empty"; return 1; }
+
+  local lang_dir=
+  for lang_dir in $(_get_lang_dirs)
+  do
+    del_target_full="${PAGES_DIR:?}/$lang_dir/$del_target"
+    if [[ -e "$del_target_full" ]] && [[ ! -d "$del_target_full" ]]
+    then
+      _perr "'$del_target_full' should be a directory, but isn't."
+      return 1
+    fi
+    del_targets+=("$del_target_full")
+  done
+  unset lang_dir
+
+  local target=
+  for target in "${del_targets[@]}"
+  do
+    if [[ ! -e "$target" ]]
+    then
+      _perr "Skipping non-existent directory '$target'."
+    else
+      rm -rf -- "$target" || return 1  # Provide error message?
+      printf '%s\n' "Removed page '$target'."
+    fi
+  done
+  unset target
 }
 
 _del_page_nav() {
@@ -216,5 +223,8 @@ _probe_dirs_files || exit 1
 
 _get_pagetree
 _prompt_del_target
-_del_page || { _perr "Aborted."; exit 1; }
-_del_page_nav || exit 1
+if _prompt_confirm
+then
+  _del_page || { _perr "Aborted."; exit 1; }
+  _del_page_nav || exit 1
+fi
