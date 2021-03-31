@@ -34,7 +34,7 @@
 
 del_target=
 
-  
+
 #### FUNCTIONS ####
 
 ## Retrievers
@@ -54,7 +54,7 @@ _prompt_del_target() {
       _show_pagetree -del
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     fi
-    
+
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -72,7 +72,7 @@ _prompt_del_target() {
       then
         _perr "invalid selection -- '$input'"
         printf '%s\n' "$HELP_TIP_INTERACTIVE"
-      else 
+      else
         break
       fi
     fi
@@ -99,7 +99,7 @@ _del_page() {
       printf '%s\n' "Going to remove '$del_target'. Are you sure? [y/n]"
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     fi
-    
+
     read -rp "$PROMPT" input
 
     if [[ -z "$input" ]]
@@ -151,7 +151,7 @@ _del_page() {
 _del_page_nav() {
 
   local grep_result=
-  
+
   grep -q -- "^[[:space:]]*${del_target}/[[:space:]]*$" "$NAVTREE_FILE"
   grep_result="$?"
 
