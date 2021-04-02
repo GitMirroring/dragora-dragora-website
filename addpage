@@ -49,11 +49,12 @@ nav_direction=
 _show_navtree() {
 
   local -r index_start=0
-  local -r index_end="$(("${#navtree[@]}" - 1))"
-  local -r index_width="${#index_end}"
 
   local indent=
   local item=
+
+  local -r index_end="$(("${#navtree[@]}" - 1))"
+  local -r index_width="${#index_end}"
 
   _get_tree_flow "${navtree[@]}"  # _mk_tree_item_indent needs this
 
