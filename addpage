@@ -252,7 +252,13 @@ _prompt_navplace() {
       _perr "invalid selection -- '$input'"
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
-      break
+      if [[ ! "${input:1}" -lt "${#navtree[@]}" ]]
+      then
+         _perr "invalid selection -- '$input'"
+         printf '%s\n' "$HELP_TIP_INTERACTIVE"
+      else
+        break
+      fi
     fi 
   done
 
