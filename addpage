@@ -288,7 +288,7 @@ _probe_pagedir() {
     pg_dir_full="$PAGES_DIR/$lang_dir/$pg_dir"
     if [[ -e "$pg_dir_full" ]]
     then
-      _perr "'$pg_dir_full' already exists."
+      _perr "Page directory '$pg_dir_full' already exists."
       return 1
     fi
   done
