@@ -43,7 +43,6 @@ target=
 
 _prompt_target() {
 
-  local funcname='_prompt_target'
   local input=
 
   while true
@@ -62,7 +61,7 @@ _prompt_target() {
       continue
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
-      _show_help "$funcname"
+      _show_help "$FUNCNAME"
     elif [[ ! "$input" =~ ^[0123456789]+$ ]]
     then
       _perr "invalid selection -- '$input'"
@@ -100,7 +99,7 @@ _prompt_confirm() {
       continue
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
-      _show_help "$funcname"
+      _show_help "$FUNCNAME"
     elif [[ ! "$input" =~ ^y|n$ ]]
     then
       _perr "invalid input -- '$input'"
@@ -123,13 +122,12 @@ _prompt_confirm() {
 
 _del_page() {
 
-  local funcname='_del_page'
   local target_full=
   local target_list=()
   local input=
 
   [[ -z "$target" ]] && \
-    { _perr "${funcname}: target is empty"; return 1; }
+    { _perr "${FUNCNAME}: target is empty"; return 1; }
 
   local lang_dir=
   for lang_dir in $(_get_lang_dirs)
