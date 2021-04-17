@@ -280,19 +280,11 @@ _set_pagedir() {
 
 _probe_pagedir() {
 
-  local pg_dir_full=
-
-  local lang_dir=
-  for lang_dir in $(_get_lang_dirs)
-  do
-    pg_dir_full="$PAGES_DIR/$lang_dir/$pg_dir"
-    if [[ -e "$pg_dir_full" ]]
-    then
-      _perr "Page directory '$pg_dir_full' already exists."
-      return 1
-    fi
-  done
-  unset lang_dir
+  if [[ -e "$PAGES_DIR_MASTER/$pg_dir" ]]
+  then
+    _perr "Page directory '$pg_dir' already exists."
+    return 1
+  fi
 }
 
 ## Actions
