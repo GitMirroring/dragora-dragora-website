@@ -79,7 +79,6 @@ _show_navtree() {
 
 _prompt_basedir() {
 
-  local funcname='_prompt_basedir'
   local input=
 
   while true
@@ -97,7 +96,7 @@ _prompt_basedir() {
       continue 
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
-      _show_help "$funcname"
+      _show_help "$FUNCNAME"
     elif [[ ! "$input" =~ ^[abcdefghijklmnopqrstuvwxyz0123456789_]+$ ]]
     then
       _perr "invalid directory name -- '$input'"
@@ -112,7 +111,6 @@ _prompt_basedir() {
 
 _prompt_title() {
 
-  local funcname='_prompt_title'
   local input=
 
   while true
@@ -130,7 +128,7 @@ _prompt_title() {
       continue
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
-      _show_help "$funcname"
+      _show_help "$FUNCNAME"
     else
       break
     fi
@@ -145,7 +143,6 @@ _prompt_title() {
 
 _prompt_prefixdir() {
 
-  local funcname='_prompt_prefixdir'
   local input=
 
   while true
@@ -164,7 +161,7 @@ _prompt_prefixdir() {
       continue
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
-      _show_help "$funcname"
+      _show_help "$FUNCNAME"
     elif [[ ! "$input" =~ ^[0123456789]+$ ]]
     then
       _perr "invalid selection -- '$input'"
@@ -185,7 +182,6 @@ _prompt_prefixdir() {
 
 _prompt_putnav() {
 
-  local funcname='_prompt_putnav'
   local input=
 
   while true
@@ -204,7 +200,7 @@ _prompt_putnav() {
       continue
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
-      _show_help "$funcname"
+      _show_help "$FUNCNAME"
     elif [[ ! "$input" =~ ^y|n$ ]]
     then
       _perr "invalid input -- '$input'"
@@ -226,7 +222,6 @@ _prompt_putnav() {
 
 _prompt_navplace() {
 
-  local funcname='_prompt_navplace'
   local input=
 
   while true
@@ -246,7 +241,7 @@ _prompt_navplace() {
       continue
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
-      _show_help "$funcname"
+      _show_help "$FUNCNAME"
     elif [[ "${#input}" -lt 2 || ! "$input" =~ ^b|a[0-9]+$ ]]
     then
       _perr "invalid selection -- '$input'"
