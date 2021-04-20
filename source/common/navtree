@@ -8,7 +8,7 @@
 #   * empty lines or lines containing only whitespace will be ignored by the
 #     build script
 
-/
+home/
 news/
 get/
 get/mirrors/

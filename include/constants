@@ -34,7 +34,8 @@ declare -r PAGES_DIR_MASTER="$PAGES_DIR"/en
 declare -r TMP_DIR="$SOURCE_DIR"/tmp
 declare -r FOOTER_PARAMS=footer_params
 declare -r HEADER_PARAMS=header_params
-declare -r INDEX_PAGE=index.html.in
+declare -r INDEX_PAGE_DIR=home
+declare -r INDEX_PAGE="$INDEX_PAGE_DIR"/index.html.in
 declare -r NAVTREE_FILE="$COMMON_DIR"/navtree
 declare -r SOURCE_PAGE_FILENAME=index.html.in
 
