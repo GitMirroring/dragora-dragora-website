@@ -251,22 +251,11 @@ _mk_nav() {
 
     ind_sublevel="${ind_base}"
 
-    if [[ "$nav_item" =  '/' ]]
-    then
-      nav_path="${DIR_UP}${backpath}${lang}/"
-      # This is for the Home page. This page doesn't reside in a dedicated
-      # directory like the other pages do. Instead, it resides one level above
-      # them, directly in "${PAGES_DIR}/${lang}". This is why it needs an
-      # additonal "$DIR_UP" added to its backpath and its $nav_path merely
-      # consists of dots and slashes.
-    else
-      nav_path="${backpath}${nav_item}"
-    fi
+    nav_path="${backpath}${nav_item}"
     nav_label="$(_get_page_title \
       "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
 
-    if [[ "${nav_item%/}" = "$current_pg" ]] || \
-      [[ "$nav_item" = '/' && "$current_pg" = "$lang" ]]
+    if [[ "${nav_item%/}" = "$current_pg" ]]
     then
       if _is_subpage "$nav_item"
       then
