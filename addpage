@@ -61,7 +61,8 @@ _show_navtree() {
   local i=
   for ((i="$index_start"; i<="$index_end"; ++i))
   do
-    if [[ "$i" -eq 0 ]]
+    if [[ "$i" -eq 0 ]]  # Beware that this requires the start page to always
+                         # be the first in the site navigation.
     then
       item='[home page]'
     else
