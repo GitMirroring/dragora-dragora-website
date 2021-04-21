@@ -247,7 +247,7 @@ _mk_nav() {
   # pages are to appear in the navigation bar, and in a custom order.
   for nav_item in "${navtree[@]}"
   do
-    [[ "$build_testbed" -eq 0 ]] && [[ "$nav_item" = testbed/* ]] && continue
+    [[ "$build_testbed" -eq 0 && "$nav_item" = testbed/* ]] && continue
 
     ind_sublevel="${ind_base}"
 
