@@ -424,7 +424,7 @@ _mk_nav() {
           _mk_nav_subpages "$nav_item" "${ind_base}$IND1" && \
             printf "${ind_base}"
             # I.e., only indent the closing </li> if there are sub-pages and
-            # it will thus be one a line of its own.
+            # it will thus be on a line of its own.
 
         printf '</li>'
 #        printf '<!-- END sub-pages -->'  # DEBUG
