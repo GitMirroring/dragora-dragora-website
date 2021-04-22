@@ -571,5 +571,6 @@ do
   done
   ln -s "$INDEX_PAGE_DIR"/index.html "$OUTPUT_DIR"/"$lang"/index.html
 done
-  ln -s en/"$INDEX_PAGE_DIR"/index.html "$OUTPUT_DIR"/index.html
+  ln -s "${PAGES_DIR_MASTER##*/}"/"$INDEX_PAGE_DIR"/index.html \
+    "$OUTPUT_DIR"/index.html
 _cleanup
