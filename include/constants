@@ -36,7 +36,7 @@ declare -r FOOTER_PARAMS=footer_params
 declare -r HEADER_PARAMS=header_params
 declare -r INDEX_PAGE_DIR=home
 declare -r INDEX_PAGE="$INDEX_PAGE_DIR"/index.html.in
-declare -r NAVTREE_FILE="$COMMON_DIR"/navtree
+declare -r NAVTREE_FILE="$PAGES_DIR"/navtree
 declare -r SOURCE_PAGE_FILENAME=index.html.in
 
 ## Common directories and files (common among $SOURCE_DIR and $OUTPUT_DIR)
