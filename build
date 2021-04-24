@@ -569,8 +569,8 @@ do
     { _mk_header && _mk_nav && _mk_pretty "$pg" && _mk_footer; } \
       > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
   done
-  ln -s "$INDEX_PAGE_DIR"/index.html "$OUTPUT_DIR"/"$lang"/index.html
+  ln -s -- "$INDEX_PAGE_DIR"/index.html "$OUTPUT_DIR"/"$lang"/index.html
 done
-  ln -s "${PAGES_DIR_MASTER##*/}"/"$INDEX_PAGE_DIR"/index.html \
+  ln -s -- "${PAGES_DIR_MASTER##*/}"/"$INDEX_PAGE_DIR"/index.html \
     "$OUTPUT_DIR"/index.html
 _cleanup

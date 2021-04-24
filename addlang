@@ -173,7 +173,7 @@ _probe_dirs_files || exit 1
 
 _prompt_new_lang || exit 1
 
-cp -a "$PAGES_DIR_MASTER" "$PAGES_DIR"/"$new_lang" || \
+cp -a -- "$PAGES_DIR_MASTER" "$PAGES_DIR"/"$new_lang" || \
   { _perr "Could not add new language '$new_lang'."; exit 1; }
 printf '%s\n' "Added new language '$new_lang'."
  
