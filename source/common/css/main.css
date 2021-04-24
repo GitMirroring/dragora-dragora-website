@@ -201,7 +201,8 @@
     .header {
       padding:.67rem 0;
 /*      background-color:#6f666d;*/
-      background-color:#6f6b6d;
+/*      background-color:#6f6b6d;*/
+      background-color:#666666;
     }
 
       .header img {  /* the logo */
