@@ -69,8 +69,8 @@ new_lang=
 _lang_valid() {
 
   local input="$1"
-  local lang=
 
+  local lang=
   for lang in "${ISO_LANG_CODES[@]}"
   do
     [[ "$lang" = "$input" ]] && return 0
@@ -83,8 +83,8 @@ _lang_valid() {
 _lang_exists() {
 
   local input="$1"
-  local lang=
 
+  local lang=
   for lang in $(_get_lang_dirs)
   do
     [[ "$lang" = "$input" ]] && return 0
