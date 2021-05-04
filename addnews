@@ -208,17 +208,17 @@ _add_news() {
 
 _add_latest_news() {
 
-  local ln=
+  local lnum=
 
   local lang=
   for lang in $(_get_lang_dirs)
   do
     cp -a -- "${PAGES_DIR}/${lang}/$INDEX_PAGE" \
       "${PAGES_DIR}/${lang}/$INDEX_PAGE".old
-    ln="$(grep -n '^</ul>$' "${PAGES_DIR}/${lang}/$INDEX_PAGE" | cut -c 1,2)"
-    ln_start=$((ln - 4))
-    ln_end=$((ln - 1))
-    sed -i -- "${ln_start},${ln_end} d" "${PAGES_DIR}/${lang}/$INDEX_PAGE"
+    lnum="$(grep -n '^</ul>$' "${PAGES_DIR}/${lang}/$INDEX_PAGE" | cut -c 1,2)"
+    lnum_start=$((lnum - 4))
+    lnum_end=$((lnum - 1))
+    sed -i -- "${lnum_start},${lnum_end} d" "${PAGES_DIR}/${lang}/$INDEX_PAGE"
     sed -i -- \
       "s|<ul>|<ul>\n$(_mk_news_item)|" "${PAGES_DIR}/${lang}/$INDEX_PAGE"
   done
