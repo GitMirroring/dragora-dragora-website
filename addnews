@@ -251,15 +251,15 @@ EOF
 
 ## Environment checks
 
-_command_available $TOOLS $GNU_TOOLS || exit 1
-_command_is_gnu $GNU_TOOLS || exit 1
-_probe_dirs_files || exit 1
+_command_available $TOOLS $GNU_TOOLS || _abort
+_command_is_gnu $GNU_TOOLS || _abort
+_probe_dirs_files || _abort
 
 ## Action
 
-_prompt_date || exit 1
-_prompt_title || exit 1
-_prompt_url || exit 1
+_prompt_date || _abort
+_prompt_title || _abort
+_prompt_url || _abort
 
-_add_news || exit 1
-_add_latest_news || exit 1
+_add_news || _abort
+_add_latest_news || _abort
