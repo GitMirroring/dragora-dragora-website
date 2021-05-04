@@ -479,7 +479,7 @@ _set_backpath() {
 # TODO: implement traps
 
 
-## Perform environment checks
+## Environment checks
 
 _command_available $TOOLS $GNU_TOOLS || _abort
 _command_is_gnu $GNU_TOOLS || _abort
