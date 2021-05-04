@@ -390,9 +390,9 @@ fi
 
 ## Environment checks
 
-_command_available $TOOLS $GNU_TOOLS || exit 1
-_command_is_gnu $GNU_TOOLS || exit 1
-_probe_dirs_files || exit 1
+_command_available $TOOLS $GNU_TOOLS || _abort
+_command_is_gnu $GNU_TOOLS || _abort
+_probe_dirs_files || _abort
 
 ## Action
 
@@ -410,5 +410,5 @@ _prompt_title
 _prompt_putnav
 [[ "$in_nav" -eq 1 ]] && _prompt_navplace
 
-_add_page || exit 1
+_add_page || _abort
 [[ "$in_nav" -eq 1 ]] && _add_page_nav
