@@ -213,9 +213,7 @@ fi
 
 ## Environment checks
 
-_command_available $TOOLS $GNU_TOOLS || _abort
-_command_is_gnu $GNU_TOOLS || _abort
-_probe_dirs_files || _abort
+_env_checks || _abort
 
 ## Action
 
