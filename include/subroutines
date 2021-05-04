@@ -72,6 +72,9 @@ _command_is_gnu() {
       find)
         gnu_version='.*\(GNU findutils\).*'
       ;;
+      sed)
+        gnu_version='.*\(GNU sed\).*'
+      ;;
       stat)
         gnu_version='.*\(GNU coreutils\).*'
       ;;
