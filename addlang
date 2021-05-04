@@ -63,7 +63,7 @@ declare -r ISO_LANG_CODES=(
 
 new_lang=
 
-  
+
 #### FUNCTIONS ####
 
 _lang_valid() {
@@ -176,4 +176,3 @@ _prompt_new_lang || exit 1
 cp -a -- "$PAGES_DIR_MASTER" "$PAGES_DIR"/"$new_lang" || \
   { _perr "Could not add new language '$new_lang'."; exit 1; }
 printf '%s\n' "Added new language '$new_lang'."
- 
