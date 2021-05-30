@@ -102,12 +102,13 @@ _date_valid () {
 _prompt_date() {
 
   local input=
+  local date_default; date_default="$(date +%Y-%m-%d)"
 
   while true
   do
     if [[ -z "$input" ]]
     then
-      printf '%s\n' 'Please enter the publishing date (YYYY-MM-DD):'
+      printf '%s\n' "Please enter the publishing date [$date_default]:"
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     fi
 
@@ -115,7 +116,8 @@ _prompt_date() {
 
     if [[ -z "$input" ]]
     then
-      continue
+      date="$date_default"
+      break
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
       _show_help "$FUNCNAME"
@@ -123,11 +125,10 @@ _prompt_date() {
     then
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     else
+      date="$input"
       break
     fi
   done
-
-  date="$input"
 }
 
 _prompt_title() {
