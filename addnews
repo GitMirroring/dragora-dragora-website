@@ -226,6 +226,28 @@ _add_latest_news() {
   unset lang
 }
 
+_revert() {
+
+  for lang in $(_get_lang_dirs)
+  do
+    if [[ -e "${PAGES_DIR}/${lang}/${NEWS_PAGE}.old" ]]
+    then
+      mv -- "${PAGES_DIR}/${lang}/${NEWS_PAGE}.old" \
+        "${PAGES_DIR}/${lang}/${NEWS_PAGE}" || return 1
+    else
+      _perr "cannot find backup file -- ${PAGES_DIR}/${lang}/${NEWS_PAGE}.old"
+    fi
+
+    if [[ -e "${PAGES_DIR}/${lang}/${HOME_PAGE}.old" ]] 
+    then
+      mv -- "${PAGES_DIR}/${lang}/${HOME_PAGE}.old" \
+        "${PAGES_DIR}/${lang}/${HOME_PAGE}" || return 1
+    else
+      _perr "cannot find backup file -- ${PAGES_DIR}/${lang}/${HOME_PAGE}.old"
+    fi
+  done
+}
+
 _show_help() {
 
   case "$1" in
@@ -256,9 +278,14 @@ _env_checks || _abort
 
 ## Action
 
-_prompt_date || _abort
-_prompt_title || _abort
-_prompt_url || _abort
+if [[ "$1" = -r ]]
+then
+  _revert || _abort
+else
+  _prompt_date || _abort
+  _prompt_title || _abort
+  _prompt_url || _abort
 
-_add_news || _abort
-_add_latest_news || _abort
+  _add_news || _abort
+  _add_latest_news || _abort
+fi
