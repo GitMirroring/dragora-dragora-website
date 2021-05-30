@@ -259,6 +259,8 @@ Usage:
     addnews
 
 Options:
+    -r  Revert latest news addition
+    
     --help
         Show this help text and exit
 EOF
