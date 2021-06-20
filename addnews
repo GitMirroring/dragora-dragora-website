@@ -257,7 +257,7 @@ cat <<'EOF'
 Add a news item interactively
 
 Usage:
-    addnews
+    addnews [OPTIONS]
 
 Options:
     -r  Revert latest news addition
