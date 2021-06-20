@@ -32,6 +32,7 @@
 
 #### GLOBAL PARAMETERS ####
 
+action=add
 date=
 title=
 url=
@@ -280,8 +281,30 @@ _env_checks || _abort
 
 ## Action
 
-if [[ "$1" = -r ]]
-then
+while [[ "$#" -gt 0 ]]
+do
+  case "$1" in
+    -r)
+      shift
+      action=revert
+    ;;
+    --help)
+      _show_help
+      exit
+    ;;
+    --)  # End of options
+      shift
+      break
+    ;;
+    *)
+      _perr "invalid argument -- '$1'"
+      exit 1
+    ;;
+  esac
+done
+
+if [[ "$action" = revert ]]
+then 
   _revert || _abort
 else
   _prompt_date || _abort
