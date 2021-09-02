@@ -54,8 +54,12 @@ title=
 
 _get_page_title() {
   ## Retrieve page title from input file
-
-  grep '^<!--PAGETITLE:.*-->$' "$1" | cut -d ':' -f 2 | sed 's/-->$//'
+  
+  sed -n '/^<!--PAGETITLE:.*-->$/ {
+    s/<!--PAGETITLE://
+    s/-->$//
+    p
+  }' "$1"
 }
 
 _get_regular_pages() {
