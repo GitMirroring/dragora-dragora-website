@@ -70,32 +70,6 @@ _get_regular_pages() {
     -o -type f -name '*.html.in' -print
 }
 
-_has_subpages() {
-  ## Tell whether a page has sub-pages
-
-  local pg="$1"
-
-  local item=
-  for item in "${navtree[@]}"
-  do
-    [[ "$item" =~ ^"${pg}".+ ]] && return 0
-    # Quoting the variable substitution is not actually necessary because
-    # substitutions occur before the comparison. Still, quoting serves as a
-    # nice reminder that the substitution is not part of the actual regex.
-    # (Quotes will be stripped on substitution.)
-  done
-  unset item
-
-  return 1
-}
-
-_is_subpage() {
-  ## Tell whether a page is a sub-page
-
-  [[ "$1" =~ /.+/ ]] && return 0
-  return 1
-}
-
 _mk_clean() {
   ## Remove page directories from $OUTPUT_DIR
 
@@ -151,295 +125,124 @@ _mk_indent() {
   printf '%s' "$ind"
 }
 
-_mk_nav_subpages() {
-  ## Create entries for immediate sub-pages of a given page in the site
-  ## navigation
+_pick_navitems() {
+  # Print out only those items that are to be shown in the site navigation on
+  # the current page
 
-  local ind="$2"
-  local parent="$1"
-  local sub_item=
-  local sub_item_path=
-  local sub_item_label=
+  local current_page="${pg_path_out#*/}/"
+  local depth_current_page=
+  local depth_item=
+  local fc=
+  local fi=
+  local field=
+  local ignore=
+  local slashes=
 
-  printf '\n%s<ul>\n' "$ind"
+  slashes="${current_page//[^\/]}"
+  depth_current_page="${#slashes}"
 
-  # Print entries for immediate sub-pages in $navtree order.
-  for sub_item in "${navtree[@]}"
+  for item in "${navtree[@]}"
   do
-    # If $sub_item with the trailing slash removed starts like $parent and then
-    # contains additional characters but no addititonal slash, i.e., is an
-    # immediate sub-page to $parent…
-    if [[ "${sub_item%/}" =~ ^"${parent}"[^/][^/]*$ ]]
-    then
-      sub_item_path="${backpath}${sub_item}"
-      sub_item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${sub_item}/index.html.in")"
-      printf \
-        '%s<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
-        "${ind}${IND1}" "$sub_item_path" "$sub_item_label"
-    fi
+    [[ "$build_testbed" -eq 0 && "$item" = testbed/* ]] && continue 
+
+    slashes="${item//[^\/]}"
+    depth_item="${#slashes}"
+
+    # Ignore any item at a deeper nesting level than immediate sub-pages of
+    # $current_page.
+    [[ "$depth_item" -gt "$((depth_current_page + 1))" ]] && continue
+    # The loop below can't catch those…
+
+    ignore=0
+    field=1
+    while true
+    do
+     fc="$(cut -d / -f "$field" <<< "$current_page")"
+     fi="$(cut -d / -f "$field" <<< "$item")"
+
+     [[ -n "$fi" && -n "$fc" ]] || break
+     
+     if [[ "$fi" != "$fc" ]]
+     then
+       [[ "$depth_item" -gt "$field" ]] && ignore=1 && break
+     fi
+
+     ((++field))
+    done
+    [[ "$ignore" -eq 1 ]] && continue
+
+    printf '%s ' "$item"
   done
-  unset sub_item
-
-  printf '%s</ul>\n' "$ind"
-}
-
-_mk_nav_matchlevel() {
-  ## Count up to which field two paths match
-
-  local path1="$1"
-  local path2="$2"
-  local fx=
-  local fy=
-  local field=1
-  local match_level=0
-
-  while true
-  do
-    fx="$(printf '%s' "${path1%/}" | cut -d '/' -f "$field")"
-    fy="$(printf '%s' "${path2%/}" | cut -d '/' -f "$field")"
-    if [[ -z "$fx" || -z "$fy" ]]
-    then
-      break
-    fi
-    if [[ "$fx" = "$fy" ]]
-    then
-      ((++match_level))
-    else
-      break
-    fi
-    ((++field))
-  done
-
-  printf '%d' "$match_level"
 }
 
 _mk_nav() {
-  ## Compile HTML navigation menu
+  # Compile site navigation for the current page
 
-  local current_pg="${pg_path_out#*/}"
-  local ind_base="$IND4"
-  local ind_sublevel=
-  local item=
-  local item_label=
-  local item_path=
-  local nav_item=
+  local current_page="${pg_path_out#*/}/"
+  local depth_curr=
+  local depth_next=
+  local lists_opened=0
   local nav_label=
   local nav_path=
-  local sublevels_preclosed=0
-  local sublevel_prev=0
-  local sublevel_curr=
-  local sublevel_self=
+  slashes=
 
-  printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
-  printf '%s<ul>\n' "$IND3"
+  printf '<div class="site_nav" role="navigation">\n'
+  printf '<ul>\n' 
+  ((++lists_opened))
 
-  # Looping on predefined targets in a predefined order because only certain
-  # pages are to appear in the navigation bar, and in a custom order.
-  for nav_item in "${navtree[@]}"
+  while [[ $# -gt 0 ]]
   do
-    [[ "$build_testbed" -eq 0 && "$nav_item" = testbed/* ]] && continue
+    slashes="${1//[^\/]}"
+    depth_curr="${#slashes}"
+    slashes="${2//[^\/]}"
+    depth_next="${#slashes}"
 
-    ind_sublevel="${ind_base}"
-
-    nav_path="${backpath}${nav_item}"
+    nav_path="${backpath}${1}"
     nav_label="$(_get_page_title \
-      "${PAGES_DIR}/${lang}/${nav_item}/index.html.in")"
+      "${PAGES_DIR}/${lang}/${1}/index.html.in")"
 
-    if [[ "${nav_item%/}" = "$current_pg" ]]
+    # Open list item:
+    printf '%s<li>' "$(_mk_indent "$depth_curr")"
+
+    printf '<div class="site_nav_item'
+    [[ "$1" = "$current_page" ]] && printf ' selected'
+    printf '"><a href="%s">%s</a></div>' "$nav_path" "$nav_label"
+
+    # Next path has equal depth: Close list item: 
+    if [[ "$depth_curr" -eq "$depth_next" ]]
     then
-      if _is_subpage "$nav_item"
-      then
-        sublevel_self="$(printf '%s' "${nav_item%/}" | tr -dc '/' | wc -c)"
-
-        # Make entries for parent pages in $nav_item's path – excluding the
-        # top-level page – as well as an entry for $nav_item itself, including
-        # its immediate sub-pages.
-        for item in "${navtree[@]}"
-        do
-          sublevel_curr="$(printf '%s' "${item%/}" | tr -dc '/' | wc -c)"
-
-          # Ignore the top-level page in $nav_item's path
-          [[ "$sublevel_curr" -eq 0 ]] && continue
-
-          # Ignore anything that is a sub-page to $nav_item or its siblings
-          [[ "$sublevel_curr" -gt "$sublevel_self" ]] && continue
-
-          # Ignore "non-linear" sub-pages in $nav_item's path:
-          # Determine a path match level between $nav_item and $item.
-          # E.g., for testbed/tea* and testbed/icecream*, it would be 1.
-          # Pages for which the sublevel is bigger than the match level shall
-          # be ignored.
-          match_level="$(_mk_nav_matchlevel "$nav_item" "$item")"
-          [[ "$sublevel_curr" -gt "$match_level" ]] && continue
-
-          ind_sublevel="$(_mk_indent \
-            "$((sublevel_curr + (sublevel_curr - 1)))")"
-          # Sub-levels of pages and required indentation levels relate as
-          # follows:
-          #   Sub-level:         1 2 3 4…
-          #   Indentation level: 1 3 5 7…
-
-          # When entering a deeper nesting level, open a sub-list.
-          if [[ "$sublevel_curr" -gt "$sublevel_prev" ]]
-          then
-            printf '%s<ul>'  "${ind_base}${ind_sublevel}"
-#            printf '<!-- OPEN sublevel %s -->' "$sublevel_curr"  # DEBUG
-            printf '\n'
-          fi
-
-          # When entering a nesting level less deep, close a sub-list.
-          # This happens/needs to be done when any parent page has siblings that
-          # come after the current page in $navtree.
-          # This affects closing sub-lists at the end. Thus, pre-closed
-          # sub-levels are later substracted from the final sub-level used for
-          # bulk-closing open sub-lists.
-
-          if [[ "$sublevel_curr" -lt "$sublevel_prev" ]]
-          then
-            local sp="$sublevel_prev"
-            while [[ "$sp" -gt "$sublevel_curr" ]]
-            do
-              ((++sublevels_preclosed))
-              ind_sublevel="$(_mk_indent "$((sp + (sp - 1)))")"
-
-              printf '%s</ul>' "${ind_base}${ind_sublevel}"
-#              printf '<!-- PRE-CLOSE sublevel %s -->' "$sp"  # DEBUG
-              printf '\n'
-              printf '%s</li>' "${ind_base}${ind_sublevel%"$IND1"}"
-#              printf '<!-- close item -->'  # DEBUG
-              printf '\n'
-
-              ((--sp))
-            done
-            unset sp
-
-            # Reset indentation level to current sub-level
-            ind_sublevel="$(_mk_indent \
-              "$((sublevel_curr + (sublevel_curr - 1)))")"
-            # This comes out at the same indentation level as the closing </li>
-            # above because <li> always gets an additional $IND1 infront of it.
-            # The next <li> at $sublevel_curr is printed within the same
-            # iteration as the closing </li> above.
-          fi
-
-          if [[ "$item" = "$nav_item" ]]
-          then
-            printf '%s<li><div class="site_nav_item selected"><a href="%s">%s</a></div>' \
-              "${ind_base}${ind_sublevel}$IND1" "$nav_path" "$nav_label"
-#            printf '<!-- BEGIN sub-pages -->'  # DEBUG
-
-            _has_subpages "$item" && \
-              _mk_nav_subpages "$item" "${ind_base}${ind_sublevel}$IND2" && \
-                printf "${ind_base}${ind_sublevel}$IND1"
-                # I.e., only indent the closing </li> if there are sub-pages and
-                # it will thus be one a line of its own.
-
-            printf '</li>'
-#            printf '<!-- END sub-pages -->'  # DEBUG
-            printf '\n'
-          # Other pages in $nav_item's path:
-          elif [[ "$item" =~ ^"${nav_item%%/*}" ]]
-          then
-            item_path="${backpath}${item}"
-            item_label="$(_get_page_title "${PAGES_DIR}/${lang}/${item}/index.html.in")"
-
-            if [[ "$sublevel_curr" -eq "$sublevel_self" ]]  # Handle siblings
-            then
-              printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div></li>\n' \
-                "${ind_base}${ind_sublevel}$IND1" "$item_path" "$item_label"
-            elif [[ "$sublevel_curr" -lt "$sublevel_self" ]]  # Handle parents
-            then
-              printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div>' \
-                "${ind_base}${ind_sublevel}$IND1" "$item_path" "$item_label"
-
-              # Close list item immediately for parents for which no sub-pages
-              # shall be printed (i.e., siblings at a lower sub-level, where
-              # sub-pages would be "non-linear" pages.).
-              [[ "$sublevel_curr" -eq "$match_level" ]] && printf '</li>'
-              printf '\n'
-            fi
-          fi
-          sublevel_prev="$sublevel_curr"
-        done
-
-        # Close all open sub-lists
-        #
-        # The problems here are:
-        #
-        # A) sublevel_curr might well be one of an ignored $item that has deeper
-        #    nesting than the last $item that wasn't ignored! We need to
-        #    prevent those deeper nesting levels from leaking through.
-        #
-        # B) Sub-levels that have been pre-closed (see above) need to be counted
-        #    out before bulk-closing open sub-lists.
-        #
-        # In the current context, there the deepest meaningful sublevel is
-        # $sublevel_self. If $sublevel_curr is greater than $sublevel_self,
-        # we're getting $sublevel_curr from an ignored page at a deeper nesting
-        # level. In this case $sublevel_curr will be reset to $sublevel_self.
-        #
-        # In order to determine the curroce amount of list closings needed, the
-        # number of occasions on which sub-lists were pre-closed (which has been
-        # recorded) will be substracted from $sublevel_curr.
-
-        [[ "$sublevel_curr" -gt "$sublevel_self" ]] \
-          && sublevel_curr="$sublevel_self"
-        sublevel_curr="$((sublevel_curr - sublevels_preclosed))"
-
-        local i=
-        for ((i=sublevel_curr; i>0; i--))
-        do
-          ind_sublevel="$(_mk_indent "$((i + (i - 1)))")"
-          printf '%s</ul>' "${ind_base}${ind_sublevel}"
-#          printf '<!-- CLOSE sublevel %s -->' "$i"  # DEBUG
-          printf '\n'
-          printf '%s</li>' "${ind_base}${ind_sublevel%"$IND1"}"
-#          printf '<!-- close item -->'  # DEBUG
-          printf '\n'
-
-          # ${ind_sublevel%"$IND1"} reduces indentation to the previous
-          # sub-level, as is appropriate for the closing tag of the <li></li>
-          # container.
-        done
-        unset i
-      else  # $nav_item matches the current page but is not a sub-page.
-        printf \
-          '%s<li><div class="site_nav_item selected"><a href="%s">%s</a></div>' \
-            "${ind_base}" "$nav_path" "$nav_label"
-
-##        printf '<!-- BEGIN sub-pages -->'  # DEBUG
-
-        # Create entries for immediate sub-pages as needed
-        _has_subpages "$nav_item" && \
-          _mk_nav_subpages "$nav_item" "${ind_base}$IND1" && \
-            printf "${ind_base}"
-            # I.e., only indent the closing </li> if there are sub-pages and
-            # it will thus be on a line of its own.
-
-        printf '</li>'
-#        printf '<!-- END sub-pages -->'  # DEBUG
-        printf '\n'
-      fi
-    else  # $nav_item is not the current page.
-      # Only show items for top-level pages, i.e., if $nav_item represents a
-      # sub-page (of any kind), ignore it.
-      _is_subpage "$nav_item" && continue
-
-      printf '%s<li><div class="site_nav_item"><a href="%s">%s</a></div>' \
-        "${ind_base}" "$nav_path" "$nav_label"
-
-      # If $current_pg and $nav_item have a match_level of 1, i.e., this is
-      # the top-level page in $nav_item's path, don't close the list item
-      # here.
-      match_level="$(_mk_nav_matchlevel "$nav_item" "$current_pg")"
-      [[ "$match_level" -eq 1 ]] || printf '</li>'
-      printf '\n'
+      printf '</li>\n'
+    # Next path runs deeper: Open sub-list for next nav item, increase count
+    # of opened lists:
+    elif [[ "$depth_curr" -lt "$depth_next" ]]
+    then
+      printf '\n%s<ul>\n' "$(_mk_indent "$depth_curr")"
+      ((++lists_opened))
+    # Next path runs less deep: Close list item, close appropriate number of
+    # opened lists, close surrounding list item.
+    elif [[ "$depth_curr" -gt "$depth_next" ]]
+    then
+      printf '</li>\n'
+      while [[ "$((lists_opened - depth_next))" -gt 0 ]]
+      do
+        printf '%s</ul>\n' "$(_mk_indent "$((depth_curr - 1))")"
+        ((--lists_opened))
+        [[ "$lists_opened" -gt 0 ]] && \
+          printf '%s</li>\n' "$(_mk_indent "$((depth_curr - 1))")"
+      done
+      # About the loop condition: You can't just close all open lists at this
+      # point because list items on lower nesting levels might follow. So,
+      # closing opened lists can only go as far as the nesting level of the
+      # next nav item.
+      # About the condition within the loop: '</ul></li>' is only for closing
+      # sub-lists. But the list initally opened for the navigation is not a
+      # sub-list.
     fi
+    shift
   done
 
-  printf '%s</ul>\n' "$IND3"
-  printf '%s</div> <!-- close site_nav -->\n' "$IND2"
-  printf '%s<div class="main" role="main">\n' "$IND2"
+  printf '</div> <!-- close site_nav -->\n'
+  printf '<div class="main" role="main">\n'
 }
 
 _mk_footer() {
@@ -519,7 +322,7 @@ do
 
     pg_path_in="${pg%/*}"
     pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
-#    echo "$pg_path_out"  # DEBUG
+#    echo "$pg_path_out" # DEBUG
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
 
@@ -553,7 +356,10 @@ do
 
     mkdir -p -- "$OUTPUT_DIR"/"$pg_path_out" || _abort
 
-    { _mk_header && _mk_nav && _mk_pretty "$pg" && _mk_footer; } \
+#    { _mk_header && _mk_nav && _mk_pretty "$pg" && _mk_footer; } \
+    { _mk_header && \
+      _mk_nav $(_pick_navitems) && \
+      _mk_pretty "$pg" && _mk_footer; } \
       > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
   done
   ln -s -- "$INDEX_PAGE_DIR"/index.html "$OUTPUT_DIR"/"$lang"/index.html
