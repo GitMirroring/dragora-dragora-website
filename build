@@ -115,12 +115,11 @@ _mk_indent() {
   local ind=
   local level="$1"
 
-  local i=
-  for ((i=0; i<level; ++i))
+  while [[ "$level" -gt 0 ]]
   do
     ind="${ind}${IND1}"
+    ((--level))    
   done
-  unset i
 
   printf '%s' "$ind"
 }
