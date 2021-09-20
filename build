@@ -197,8 +197,7 @@ _mk_nav() {
     depth_next="${#slashes}"
 
     nav_path="${backpath}${1}"
-    nav_label="$(_get_page_title \
-      "${PAGES_DIR}/${lang}/${1}/index.html.in")"
+    nav_label="$(_get_page_title "${PAGES_DIR}/${lang}/${1}/index.html.in")"
 
     # Open list item:
     printf '%s<li>' "$(_mk_indent "$depth_curr")"
