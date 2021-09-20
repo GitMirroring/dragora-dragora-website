@@ -246,7 +246,7 @@ _get_pagetree() {
   do
     pagetree+=("${page_dir}/")
     # Append a slash so that the amount of slashes immediatley indicates the
-    # sublevel of a page directory or the home page inside the root directory
+    # sublevel of a page directory.
     # ($PAGES_DIR_MASTER).
   done < <(find -- "$PAGES_DIR_MASTER" -type d | sort | \
             sed -e "s,${PAGES_DIR_MASTER}/*,," -e '/^doc\/handbook/ d')
