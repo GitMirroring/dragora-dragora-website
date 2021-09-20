@@ -46,6 +46,7 @@ pg_basename_in=
 pg_basename_out=
 pg_path_in=
 pg_path_out=
+slashes=
 sublevel=
 title=
 
@@ -319,7 +320,7 @@ do
     # Set path and file names
 
     pg_path_in="${pg%/*}"
-    pg_path_out="$(printf '%s' "$pg_path_in" | sed "s,$PAGES_DIR/,,")"
+    pg_path_out="$(sed "s,$PAGES_DIR/,," <<< "$pg_path_in")"
 #    echo "$pg_path_out" # DEBUG
     pg_basename_in="${pg##*/}"
     pg_basename_out="${pg_basename_in%.in}"  # .html.in → .html
@@ -327,11 +328,11 @@ do
     if [[ "$build_testbed" -eq 0 ]]
     then
       # Skip testbed pages
-      [[ "$(printf '%s' "$pg_path_out" | cut -d '/' -f 2)" = testbed ]] && \
-        continue
+      [[ "$(cut -d '/' -f 2 <<< "$pg_path_out")" = testbed ]] && continue
     fi
 
-    sublevel="$(printf '%s' "$pg_path_out" | tr -dc '/' | wc -c)"
+    slashes="${pg_path_out//[^\/]}"
+    sublevel="${#slashes}"
 
     _set_backpath  # makes use of $sublevel
 
