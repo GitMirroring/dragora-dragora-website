@@ -128,8 +128,8 @@ _pick_navitems() {
   # Print out only those items that are to be shown in the site navigation on
   # the current page
 
-  local current_page="${pg_path_out#*/}/"
-  local depth_current_page=
+  local current_pg="${pg_path_out#*/}/"
+  local depth_current_pg=
   local depth_item=
   local fc=
   local fi=
@@ -137,8 +137,8 @@ _pick_navitems() {
   local ignore=
   local slashes=
 
-  slashes="${current_page//[^\/]}"
-  depth_current_page="${#slashes}"
+  slashes="${current_pg//[^\/]}"
+  depth_current_pg="${#slashes}"
 
   for item in "${navtree[@]}"
   do
@@ -148,15 +148,15 @@ _pick_navitems() {
     depth_item="${#slashes}"
 
     # Ignore any item at a deeper nesting level than immediate sub-pages of
-    # $current_page.
-    [[ "$depth_item" -gt "$((depth_current_page + 1))" ]] && continue
+    # $current_pg.
+    [[ "$depth_item" -gt "$((depth_current_pg + 1))" ]] && continue
     # The loop below can't catch those…
 
     ignore=0
     field=1
     while true
     do
-     fc="$(cut -d / -f "$field" <<< "$current_page")"
+     fc="$(cut -d / -f "$field" <<< "$current_pg")"
      fi="$(cut -d / -f "$field" <<< "$item")"
 
      [[ -n "$fi" && -n "$fc" ]] || break
@@ -177,7 +177,7 @@ _pick_navitems() {
 _mk_nav() {
   # Compile site navigation for the current page
 
-  local current_page="${pg_path_out#*/}/"
+  local current_pg="${pg_path_out#*/}/"
   local depth_curr=
   local depth_next=
   local lists_opened=0
@@ -204,7 +204,7 @@ _mk_nav() {
     printf '%s<li>' "$(_mk_indent "$depth_curr")"
 
     printf '<div class="site_nav_item'
-    [[ "$1" = "$current_page" ]] && printf ' selected'
+    [[ "$1" = "$current_pg" ]] && printf ' selected'
     printf '"><a href="%s">%s</a></div>' "$nav_path" "$nav_label"
 
     # Next path has equal depth: Close list item: 
