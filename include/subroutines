@@ -257,7 +257,8 @@ _get_pagetree() {
 
 _get_sublevel() {
 
-  printf '%s' "$1" | tr -cd '/' | wc -c
+  local slashes="${1//[^\/]}"
+  printf '%s' "${#slashes}"
 }
 
 _get_tree_flow() {
