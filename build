@@ -186,8 +186,8 @@ _mk_nav() {
   local nav_path=
   slashes=
 
-  printf '<div class="site_nav" role="navigation">\n'
-  printf '<ul>\n' 
+  printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
+  printf '%s<ul>\n' "$IND3"
   ((++lists_opened))
 
   while [[ $# -gt 0 ]]
@@ -201,7 +201,7 @@ _mk_nav() {
     nav_label="$(_get_page_title "${PAGES_DIR}/${lang}/${1}/index.html.in")"
 
     # Open list item:
-    printf '%s<li>' "$(_mk_indent "$depth_curr")"
+    printf '%s<li>' "${IND3}$(_mk_indent "$depth_curr")"
 
     printf '<div class="site_nav_item'
     [[ "$1" = "$current_pg" ]] && printf ' selected'
@@ -215,7 +215,7 @@ _mk_nav() {
     # of opened lists:
     elif [[ "$depth_curr" -lt "$depth_next" ]]
     then
-      printf '\n%s<ul>\n' "$(_mk_indent "$depth_curr")"
+      printf '\n%s<ul>\n' "${IND3}$(_mk_indent "$depth_curr")"
       ((++lists_opened))
     # Next path runs less deep: Close list item, close appropriate number of
     # opened lists, close surrounding list item.
@@ -224,10 +224,10 @@ _mk_nav() {
       printf '</li>\n'
       while [[ "$((lists_opened - depth_next))" -gt 0 ]]
       do
-        printf '%s</ul>\n' "$(_mk_indent "$((depth_curr - 1))")"
+        printf '%s</ul>\n' "${IND3}$(_mk_indent "$((depth_curr - 1))")"
         ((--lists_opened))
         [[ "$lists_opened" -gt 0 ]] && \
-          printf '%s</li>\n' "$(_mk_indent "$((depth_curr - 1))")"
+          printf '%s</li>\n' "${IND3}$(_mk_indent "$((depth_curr - 1))")"
       done
       # About the loop condition: You can't just close all open lists at this
       # point because list items on lower nesting levels might follow. So,
@@ -240,8 +240,8 @@ _mk_nav() {
     shift
   done
 
-  printf '</div> <!-- close site_nav -->\n'
-  printf '<div class="main" role="main">\n'
+  printf '%s</div> <!-- close site_nav -->\n' "$IND2"
+  printf '%s<div class="main" role="main">\n' "$IND2"
 }
 
 _mk_footer() {
