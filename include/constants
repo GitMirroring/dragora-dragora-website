@@ -23,7 +23,7 @@
 declare -r PROGNAME="${0##*/}"
 
 ## External commands
-declare -r TOOLS='cat cmp cp cut grep ln mkdir mv rm rsync sort tr'
+declare -r TOOLS='cat cmp cp cut grep ln mkdir mv rm rsync sort'
 declare -r GNU_TOOLS='date find sed stat'
 
 ## Source directories and files
