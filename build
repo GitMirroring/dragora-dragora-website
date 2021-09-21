@@ -182,10 +182,10 @@ _mk_nav() {
   local depth_curr=
   local depth_next=
   local ind_base=3
-  local sublists_opened=0
   local nav_label=
   local nav_path=
-  slashes=
+  local slashes=
+  local sublists_opened=0
 
   printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
   printf '%s<ul>\n' "$IND3"
@@ -211,28 +211,41 @@ _mk_nav() {
     if [[ "$depth_curr" -eq "$depth_next" ]]
     then
       printf '</li>\n'
-    # Next path runs deeper: Open sub-list for next nav item, increase count
-    # of opened lists:
+    # Next path runs deeper: Open sublist for next nav item, increase count of
+    # opened sublists:
     elif [[ "$depth_curr" -lt "$depth_next" ]]
     then
+      ((++ind_base))
       printf '\n%s<ul>\n' "$(_mk_indent "$((ind_base + depth_curr))")"
       ((++sublists_opened))
-      # ind_base++
+#      printf 'sublists_opened: %s\n' "$sublists_opened"  ## DEBUG
     # Next path runs less deep: Close list item, close appropriate number of
-    # opened lists, close surrounding list item.
+    # opened sublists, close surrounding list item.
     elif [[ "$depth_curr" -gt "$depth_next" ]]
     then
       printf '</li>\n'
-      while [[ "$((sublists_opened - depth_next))" -gt 0 ]]
+      while [[ "$sublists_opened" -gt 0 && \
+        "$((sublists_opened - depth_next))" -ge 0 ]]
       do
+#        printf 'sublists_opened (%s) - depth_next (%s): %s\n' \
+#          "$sublists_opened" "$depth_next" "$((sublists_opened - depth_next))" 
         printf '%s</ul>\n' "$(_mk_indent "$((ind_base + depth_curr - 1))")"
+        ((--ind_base))
         ((--sublists_opened))
         printf '%s</li>\n' "$(_mk_indent "$((ind_base + depth_curr - 1))")"
       done
-      # About the loop condition: You can't just close all open lists at this
-      # point because list items on lower nesting levels might follow. So,
-      # closing opened lists can only go as far as the nesting level of the
-      # next nav item.
+      # The loop condition explained:
+      #   Part 1: Closing sublists runs up to and including
+      #   $sublists_opened - $depth_next being 0. But if $2 is empty
+      #   because we are already working on the final nav item, $depth_next
+      #   will also be 0. Subtracting that from sublists_opened being 0 would,
+      #   of course, itself be 0 and thus make the loop condition evaluate to
+      #   true and result in printing an additonal sublist closing when all
+      #   sublists have already been closed.
+      #   Part 2: You can't just close all open sublists at this point because
+      #   list items on lower (less deep) nesting levels might follow. So,
+      #   closing opened sublists can only go as far as the nesting level of
+      #   the next nav item.
     fi
     shift
   done
