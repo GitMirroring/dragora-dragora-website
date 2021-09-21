@@ -181,14 +181,13 @@ _mk_nav() {
   local current_pg="${pg_path_out#*/}/"
   local depth_curr=
   local depth_next=
-  local lists_opened=0
+  local sublists_opened=0
   local nav_label=
   local nav_path=
   slashes=
 
   printf '%s<div class="site_nav" role="navigation">\n' "$IND2"
   printf '%s<ul>\n' "$IND3"
-  ((++lists_opened))
 
   while [[ $# -gt 0 ]]
   do
@@ -216,30 +215,27 @@ _mk_nav() {
     elif [[ "$depth_curr" -lt "$depth_next" ]]
     then
       printf '\n%s<ul>\n' "${IND3}$(_mk_indent "$depth_curr")"
-      ((++lists_opened))
+      ((++sublists_opened))
     # Next path runs less deep: Close list item, close appropriate number of
     # opened lists, close surrounding list item.
     elif [[ "$depth_curr" -gt "$depth_next" ]]
     then
       printf '</li>\n'
-      while [[ "$((lists_opened - depth_next))" -gt 0 ]]
+      while [[ "$((sublists_opened - depth_next))" -gt 0 ]]
       do
         printf '%s</ul>\n' "${IND3}$(_mk_indent "$((depth_curr - 1))")"
-        ((--lists_opened))
-        [[ "$lists_opened" -gt 0 ]] && \
-          printf '%s</li>\n' "${IND3}$(_mk_indent "$((depth_curr - 1))")"
+        ((--sublists_opened))
+        printf '%s</li>\n' "${IND3}$(_mk_indent "$((depth_curr - 1))")"
       done
       # About the loop condition: You can't just close all open lists at this
       # point because list items on lower nesting levels might follow. So,
       # closing opened lists can only go as far as the nesting level of the
       # next nav item.
-      # About the condition within the loop: '</ul></li>' is only for closing
-      # sub-lists. But the list initally opened for the navigation is not a
-      # sub-list.
     fi
     shift
   done
 
+  printf '%s</ul>\n' "$IND3"
   printf '%s</div> <!-- close site_nav -->\n' "$IND2"
   printf '%s<div class="main" role="main">\n' "$IND2"
 }
