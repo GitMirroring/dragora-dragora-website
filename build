@@ -181,7 +181,7 @@ _mk_nav() {
   local current_pg="${pg_path_out#*/}/"
   local depth_curr=
   local depth_next=
-  local ind_base=3
+  local ind=4
   local nav_label=
   local nav_path=
   local slashes=
@@ -201,7 +201,7 @@ _mk_nav() {
     nav_label="$(_get_page_title "${PAGES_DIR}/${lang}/${1}/index.html.in")"
 
     # Open list item:
-    printf '%s<li>' "$(_mk_indent "$((ind_base + depth_curr))")"
+    printf '%s<li>' "$(_mk_indent "$ind")"
 
     printf '<div class="site_nav_item'
     [[ "$1" = "$current_pg" ]] && printf ' selected'
@@ -215,10 +215,10 @@ _mk_nav() {
     # opened sublists:
     elif [[ "$depth_curr" -lt "$depth_next" ]]
     then
-      ((++ind_base))
-      printf '\n%s<ul>\n' "$(_mk_indent "$((ind_base + depth_curr))")"
+      ((++ind))
+      printf '\n%s<ul>\n' "$(_mk_indent "$ind")"
       ((++sublists_opened))
-#      printf 'sublists_opened: %s\n' "$sublists_opened"  ## DEBUG
+      ((++ind))  # for <li> in the sublist
     # Next path runs less deep: Close list item, close appropriate number of
     # opened sublists, close surrounding list item.
     elif [[ "$depth_curr" -gt "$depth_next" ]]
@@ -227,12 +227,11 @@ _mk_nav() {
       while [[ "$sublists_opened" -gt 0 && \
         "$((sublists_opened - depth_next))" -ge 0 ]]
       do
-#        printf 'sublists_opened (%s) - depth_next (%s): %s\n' \
-#          "$sublists_opened" "$depth_next" "$((sublists_opened - depth_next))" 
-        printf '%s</ul>\n' "$(_mk_indent "$((ind_base + depth_curr - 1))")"
-        ((--ind_base))
+        ((--ind))
+        printf '%s</ul>\n' "$(_mk_indent "$ind")"
         ((--sublists_opened))
-        printf '%s</li>\n' "$(_mk_indent "$((ind_base + depth_curr - 1))")"
+        ((--ind))
+        printf '%s</li>\n' "$(_mk_indent "$ind")"
       done
       # The loop condition explained:
       #   Part 1: Closing sublists runs up to and including
