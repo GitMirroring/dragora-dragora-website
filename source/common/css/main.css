@@ -256,9 +256,7 @@
      * text. (The 1px border of code blocks is ignored in this calculation.)
      */
 
-      margin:0 auto;
-      margin-left:1rem;
-      margin-top:2rem;
+      margin:2rem 1rem 0 1rem;
     }
 
 
