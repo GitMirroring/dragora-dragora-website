@@ -163,6 +163,10 @@ _prompt_title() {
 _prompt_url() {
 
   local input=
+  local url_pattern='^https://lists\.nongnu\.org/archive/html/dragora-users/[0-9]{4}-[0-9]{2}/msg[0-9]+\.html$'
+    # Hard-coded 'https' because plain HTTP access not available.
+    # Kept number of digits before '.html' flexible because not sure if it's
+    # constant.   
 
   while true
   do
@@ -180,7 +184,9 @@ _prompt_url() {
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
       _show_help "$FUNCNAME"
-    # TODO: Implement URL syntax checks!
+    elif [[ ! ("$input" =~ $url_pattern) ]] 
+    then
+      _perr "invalid URL -- '$input'"
     else
       break
     fi
