@@ -3,5 +3,7 @@ Dragora website TODO
 
   * Put together a README file documenting how all of this works. (WIP)
   * Provide a reliable and convenient way to add and remove pages. (WIP)
-  * Modernize CSS.
+  * Modernize CSS
+    * Implement an adaptive gird-based layout
+    * Keep floats as a fallback
   * Re-assess the HTML document type.
