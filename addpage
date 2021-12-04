@@ -49,10 +49,11 @@ nav_direction=
 _show_navtree() {
 
   local -r index_start=0
-
   local indent=
   local item=
-
+  local line_mark=
+  
+  local prefix="${1}/"
   local -r index_end="$(("${#navtree[@]}" - 1))"
   local -r index_width="${#index_end}"
 
@@ -70,8 +71,15 @@ _show_navtree() {
     fi
 
     indent="$(_mk_tree_item_indent "$item" "$i")"
+    if [[ "$item" = "$prefix" ]]
+    then
+      line_mark='* '
+    else
+      line_mark='  '
+    fi
     item="${item%/}"
-    printf "  %${index_width}s  %s%s%s\n" "$i" "$indent" "${item##*/}"
+    printf "%s%${index_width}s  %s%s%s\n" "$line_mark" "$i" "$indent" \
+      "${item##*/}"
   done
   unset i
 }
@@ -231,7 +239,7 @@ _prompt_navplace() {
     then
       printf '%s\n' \
         'Where in the site navigation do you want the new page to appear?'
-      _show_navtree
+      _show_navtree "$pg_prefixdir"
       printf '%s\n' "$HELP_TIP_INTERACTIVE"
     fi
 
