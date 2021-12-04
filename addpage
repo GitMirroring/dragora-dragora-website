@@ -307,26 +307,24 @@ _add_page() {
 _add_page_nav() {
 
   local nav_slot_lnum=0
+  local prefix=
 
   [[ -z "$nav_direction" ]] && nav_direction=a
 
-  local line=
   if [[ -z "$nav_slot" ]]
   then
-    # Find the line number of "$pg_prefixdir" in $NAVTREE_FILE
-    while read -r line
-    do
-      [[ "$line" = "${pg_prefixdir}/" ]] && break
-      ((++nav_slot_lnum))
-    done < "$NAVTREE_FILE"
+    prefix="${pg_prefixdir}/"
   else
-    # Find the line number of the path at "$nav_slot" in $NAVTREE_FILE
-    while read -r line
-    do
-      [[ "$line" = "${navtree[$nav_slot]}" ]] && break
-      ((++nav_slot_lnum))
-    done < "$NAVTREE_FILE"
+    prefix="${navtree[$nav_slot]}"
   fi
+
+  local line=
+  # Find the line number of "$prefix" in $NAVTREE_FILE
+  while read -r line
+  do
+    [[ "$line" = "$prefix" ]] && break
+    ((++nav_slot_lnum))
+  done < "$NAVTREE_FILE"
   unset line
 
   cp -a -- "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
