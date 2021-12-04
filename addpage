@@ -308,13 +308,25 @@ _add_page_nav() {
 
   local nav_slot_lnum=0
 
-  # Find the line number of the path at "$nav_slot" in $NAVTREE_FILE
+  [[ -z "$nav_direction" ]] && nav_direction=a
+
   local line=
-  while read -r line
-  do
-    [[ "$line" = "${navtree[$nav_slot]}" ]] && break
-    ((++nav_slot_lnum))
-  done < "$NAVTREE_FILE"
+  if [[ -z "$nav_slot" ]]
+  then
+    # Find the line number of "$pg_prefixdir" in $NAVTREE_FILE
+    while read -r line
+    do
+      [[ "$line" = "${pg_prefixdir}/" ]] && break
+      ((++nav_slot_lnum))
+    done < "$NAVTREE_FILE"
+  else
+    # Find the line number of the path at "$nav_slot" in $NAVTREE_FILE
+    while read -r line
+    do
+      [[ "$line" = "${navtree[$nav_slot]}" ]] && break
+      ((++nav_slot_lnum))
+    done < "$NAVTREE_FILE"
+  fi
   unset line
 
   cp -a -- "$NAVTREE_FILE" "${NAVTREE_FILE}.old"
@@ -406,7 +418,12 @@ do
 done
 _prompt_title
 _prompt_putnav
-[[ "$in_nav" -eq 1 ]] && _prompt_navplace
+
+if [[ "$in_nav" -eq 1 ]] && \
+  [[ "$(find "${PAGES_DIR_MASTER}/$pg_prefixdir" -type d | wc -l)" -gt 1 ]]
+then
+  _prompt_navplace
+fi
 
 _add_page || _abort
 [[ "$in_nav" -eq 1 ]] && _add_page_nav
