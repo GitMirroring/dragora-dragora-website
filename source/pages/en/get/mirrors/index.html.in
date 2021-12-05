@@ -6,61 +6,55 @@
 used to build them, as well as what is published by the project (for example,
 cross compilers).</p>
 
-<h2>Mirror list</h2>
+<h3>Mirror list</h3>
 
-<h3>Global</h3>
-
-<ul>
-  <li>Global
-    <ul>
-      <li><a href="http://sourceforge.net/projects/dragora/files">http://sourceforge.net/projects/dragora/files</a>
+<table>
+  <thead>
+    <tr>
+      <th width="10%">Region</th>
+      <th width="17%">Location</th>
+      <th>URL(s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Global</b></td>
+      <td>-</td>
+      <td>
+        <a href="https://sourceforge.net/projects/dragora/files/">https://sourceforge.net/projects/dragora/files</a><br>
         (ISO images only)
-      </li>
-    </ul>
-  </li>
-</ul>
-
-<h3>North America</h3>
-
-<ul>
-  <li>USA
-    <ul>
-      <li>
-        <a href="http://mirror.fsf.org/dragora">http://mirror.fsf.org/dragora</a>
-      </li>
-      <li>
-        <a href="http://rsync.dragora.org">http://rsync.dragora.org</a>
-      </li>
-      <li>rsync://rsync.dragora.org/</li>
-    </ul>
-  </li>
-</ul>
-
-<h3>South America</h3>
-
-<ul>
-  <li>Ecuador
-    <ul>
-      <li>
-        <a href="http://mirror.cedia.org.ec/dragora">http://mirror.cedia.org.ec/dragora</a>
-      </li>
-      <li>rsync://mirror.cedia.org.ec/dragora/</li>
-    </ul>
-  </li>
-</ul>
-
-<h3>Asia</h3>
-
-<ul>
-  <li>Singapore
-    <ul>
-      <li>
-        <a href="http://mirrors.standaloneinstaller.com/dragora/mirror/">http://mirrors.standaloneinstaller.com/dragora/mirror/</a>
-      </li>
-    </ul>
-  </li>
-</ul>
-
+      </td>
+    </tr>
+    <tr>
+      <td><b>Asia</b></td>
+      <td>Singapore</td>
+      <td>
+        <a href="https://mirrors.standaloneinstaller.com/dragora/mirror/">https://mirrors.standaloneinstaller.com/dragora/mirror</a>
+        <br>
+        rsync://mirrors.standaloneinstaller.com/dragora/mirror/
+      </td>
+    </tr>
+    <tr>
+      <td><b>North America</b></td>
+      <td>USA</td>
+      <td>
+        <a href="https://mirror.fsf.org/dragora/">https://mirror.fsf.org/dragora</a>
+        <br>
+        rsync://mirror.fsf.org/dragora
+      </td>
+    </tr>
+    <tr>
+      <td><b>South America</b></td>
+      <td>Ecuador</td>
+      <td>
+        <a href="https://mirror.cedia.org.ec/dragora/">https://mirror.cedia.org.ec/dragora</a>
+        <br>
+        rsync://mirror.cedia.org.ec/dragora/
+      </td>
+    </tr>
+  </tbody>
+</table>
+  
 <h2>Mirror Setup</h2>
 
 <p>If there's no Dragora mirror near you, you're welcome to contribute one.
