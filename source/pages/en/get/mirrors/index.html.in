@@ -55,7 +55,7 @@ cross compilers).</p>
   </tbody>
 </table>
   
-<h2>Mirror Setup</h2>
+<h3>Mirror Setup</h3>
 
 <p>If there's no Dragora mirror near you, you're welcome to contribute one.
 First, for users/downloaders: the address
@@ -81,7 +81,7 @@ synchronization. This file can be used to verify, instead of synchronizing all
 the content at once, you can check if this file has been updated and then
 continue with full synchronization.</p>
 
-<h2>No warranty</h2>
+<h3>No warranty</h3>
 
 <p>We distribute software in the hope that it will be useful, but without any
 warranty. No author or distributor of this software accepts responsibility to
