@@ -1,9 +1,23 @@
 <!--PAGETITLE:Get Dragora-->
 
-<h2>Downloading Dragora</h2>
+<h2>Get Dragora</h2>
 
-<p><em>Dragora</em> can be found on
-<a href="http://rsync.dragora.org/">http://rsync.dragora.org</a> (via HTTP) and
-rsync://rsync.dragora.org/ (via RSYNC). It can also be found on
-some <a href="mirrors/index.html">mirrors</a>; please <em>use a mirror</em> if
-possible.</p>
+<p>Dragora can be downloaded from its main repository at rsync.dragora.org,
+either via RSYNC (rsync://rsync.dragora.org/) or via HTTP(S)
+(<a href="https://rsync.dragora.org/">https://rsync.dragora.org</a>).</p>
+
+<p>The repository contains ISO images, binary packages and the sources used to
+build them, as well as other software published by the Dragora project, for
+example, a set of cross compilers.
+
+<p>All of these files are also available form a couple of
+<a href="mirrors/index.html">mirrors</a>. Please <em>use a mirror</em> if
+possible. This helps to distribute server load and may also give you better
+download speed.</p>
+
+<!-- Further details/where to find what -->
+
+<!-- <h3>ISO images</h3> -->
+
+<!-- The cross compilers tarballs and the ISO images can be found under
+"current -> v3 -> iso" directory, for example. -->
