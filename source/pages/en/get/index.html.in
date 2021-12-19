@@ -15,9 +15,17 @@ example, a set of cross compilers.
 possible. This helps to distribute server load and may also give you better
 download speed.</p>
 
-<!-- Further details/where to find what -->
-
-<!-- <h3>ISO images</h3> -->
-
 <!-- The cross compilers tarballs and the ISO images can be found under
 "current -> v3 -> iso" directory, for example. -->
+
+<h3>ISO images</h3>
+
+<!--in order to install dragora, you'll usually need 1 or 2 ISO images-->
+
+<h4>All-in-one installation image</h4>
+
+<h4>Separate installer and package images</h4>
+
+<h3>Source tarballs</h3>
+
+<h3>Darkcrusade cross compilers</h3>
