@@ -69,6 +69,7 @@ declare -r HELP_COMMAND='?'
 declare -r COPYRIGHT_HOLDERS='The Dragora Team'
 declare -r COPYRIGHT_YEARS='2019–2021'
 declare -r DIR_UP='../'
+declare -r LATEST_NEWS_ITEMS=3
 declare -r SEPARATOR='|'  # Used in <title></title>.
 declare -r SITE_TITLE=Dragora
 declare -r TIMEZONE=UTC

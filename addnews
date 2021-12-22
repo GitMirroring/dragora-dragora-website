@@ -216,22 +216,28 @@ _add_news() {
 
 _add_latest_news() {
 
-  local lnum=
+  local infile=
+  local outfile=
+  local latest=
+  local items="$LATEST_NEWS_ITEMS"
 
   local lang=
   for lang in $(_get_lang_dirs)
   do
-    cp -a -- "${PAGES_DIR}/${lang}/$INDEX_PAGE" \
-      "${PAGES_DIR}/${lang}/$INDEX_PAGE".old
-    lnum="$(grep -n '^</ul>$' "${PAGES_DIR}/${lang}/$INDEX_PAGE" | cut -c 1,2)"
-    lnum_start=$((lnum - 4))
-    lnum_end=$((lnum - 1))
-    sed -i -- "${lnum_start},${lnum_end} d" "${PAGES_DIR}/${lang}/$INDEX_PAGE"
-    sed -i -- \
-      "s|<ul>|<ul>\n$(_mk_news_item)|" "${PAGES_DIR}/${lang}/$INDEX_PAGE"
+    infile="${PAGES_DIR}/${lang}/$NEWS_PAGE"
+    outfile="${PAGES_DIR}/${lang}/$INDEX_PAGE"
+    cp -a -- "$outfile" "$outfile".old
+    latest="$(printf '%q\n' "$(grep -A "$((items * 3))" -- '^<ul>' "$infile")")"
+    # Remove list of latest news entries.
+    sed -i -- '/^<ul>/,/<\/ul>$/ d' "$outfile"
+    # Insert new list of latest news entries.
+    sed -i -- "/^<h2 id=\"latest_news\">/ a $latest\n<\/ul>" "$outfile"
+    # Clean up remnants of quoting from `printf '%q'`.
+    sed -i -e "s/^\$'<ul>/<ul>/" -e "s/<\/li>'$/<\/li>/" "$outfile"
   done
   unset lang
 }
+
 
 _revert() {
 
