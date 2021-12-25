@@ -203,27 +203,31 @@ _mk_news_item() {
 
 _add_news() {
 
+  local news_pg=
+
   local lang=
   for lang in $(_get_lang_dirs)
   do
-    cp -a  -- "${PAGES_DIR}/${lang}/$NEWS_PAGE" \
-      "${PAGES_DIR}/${lang}/$NEWS_PAGE".old
+    news_pg="${PAGES_DIR}/${lang}/$NEWS_PAGE"
+    cp -a  -- "$news_pg" "$news_pg".old
     sed -i -- \
-      "s|<ul>|<ul>\n$(_mk_news_item)|" "${PAGES_DIR}/${lang}/$NEWS_PAGE"
+      "s|<ul>|<ul>\n$(_mk_news_item)|" "$news_pg"
   done
   unset lang
 }
 
 _revert() {
 
+  local news_pg=
+
   for lang in $(_get_lang_dirs)
   do
-    if [[ -e "${PAGES_DIR}/${lang}/${NEWS_PAGE}.old" ]]
+    news_pg="${PAGES_DIR}/${lang}/$NEWS_PAGE"
+    if [[ -e "$news_pg".old ]]
     then
-      mv -- "${PAGES_DIR}/${lang}/${NEWS_PAGE}.old" \
-        "${PAGES_DIR}/${lang}/${NEWS_PAGE}" || return 1
+      mv -- "$news_pg".old "$news_pg" || return 1
     else
-      _perr "cannot find backup file -- ${PAGES_DIR}/${lang}/${NEWS_PAGE}.old"
+      _perr "cannot find backup file -- ${news_pg}.old"
     fi
   done
 }
