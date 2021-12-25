@@ -225,14 +225,6 @@ _revert() {
     else
       _perr "cannot find backup file -- ${PAGES_DIR}/${lang}/${NEWS_PAGE}.old"
     fi
-
-    if [[ -e "${PAGES_DIR}/${lang}/${HOME_PAGE}.old" ]] 
-    then
-      mv -- "${PAGES_DIR}/${lang}/${HOME_PAGE}.old" \
-        "${PAGES_DIR}/${lang}/${HOME_PAGE}" || return 1
-    else
-      _perr "cannot find backup file -- ${PAGES_DIR}/${lang}/${HOME_PAGE}.old"
-    fi
   done
 }
 
