@@ -214,31 +214,6 @@ _add_news() {
   unset lang
 }
 
-_add_latest_news() {
-
-  local infile=
-  local outfile=
-  local latest=
-  local items="$LATEST_NEWS_ITEMS"
-
-  local lang=
-  for lang in $(_get_lang_dirs)
-  do
-    infile="${PAGES_DIR}/${lang}/$NEWS_PAGE"
-    outfile="${PAGES_DIR}/${lang}/$INDEX_PAGE"
-    cp -a -- "$outfile" "$outfile".old
-    latest="$(printf '%q\n' "$(grep -A "$((items * 3))" -- '^<ul>' "$infile")")"
-    # Remove list of latest news entries.
-    sed -i -- '/^<ul>/,/<\/ul>$/ d' "$outfile"
-    # Insert new list of latest news entries.
-    sed -i -- "/^<h2 id=\"latest_news\">/ a $latest\n<\/ul>" "$outfile"
-    # Clean up remnants of quoting from `printf '%q'`.
-    sed -i -e "s/^\$'<ul>/<ul>/" -e "s/<\/li>'$/<\/li>/" "$outfile"
-  done
-  unset lang
-}
-
-
 _revert() {
 
   for lang in $(_get_lang_dirs)
@@ -324,5 +299,4 @@ else
   _prompt_url || _abort
 
   _add_news || _abort
-  _add_latest_news || _abort
 fi
