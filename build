@@ -272,7 +272,7 @@ _mk_content() {
   if grep -q '^<!--LATEST_NEWS-->$' "$pg"
   then
     has_modules=0
-    sed '1,/^<!--LATEST_NEWS-->$/ !d' "$pg" && \ 
+    sed '1,/^<!--LATEST_NEWS-->$/ !d' "$pg" && \
       grep -A "$((LATEST_NEWS_ITEMS * 3))" -- '^<ul>$' \
       "${PAGES_DIR}/${lang}/$NEWS_PAGE" | sed '$ a <\/ul>' && \
       sed '1,/^<!--LATEST_NEWS-->$/ d' "$pg"
@@ -302,7 +302,8 @@ _mk_footer() {
 _mk_pretty() {
   ## Remove meta comments from page source
 
-  sed  '/^<!--PAGETITLE:.*-->$/ d' "$1"
+  sed -e '/^<!--PAGETITLE:.*-->$/ d' \
+      -e '/^<!--LATEST_NEWS-->$/ d' <<< "$1"
 }
 
 _set_backpath() {
