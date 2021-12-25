@@ -220,6 +220,7 @@ _revert() {
 
   local news_pg=
 
+  local lang=
   for lang in $(_get_lang_dirs)
   do
     news_pg="${PAGES_DIR}/${lang}/$NEWS_PAGE"
@@ -230,6 +231,7 @@ _revert() {
       _perr "cannot find backup file -- ${news_pg}.old"
     fi
   done
+  unset lang
 }
 
 _show_help() {
