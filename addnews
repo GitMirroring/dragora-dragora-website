@@ -46,7 +46,7 @@ _days_in_month() {
   local year="$2"  # Needs to be YYYY.
   local days_in_month=(31 28 31 30 31 30 31 31 30 31 30 31)
 
-  month="${month#0}"  # Strip leading zeroes for use in arithmetic expansion 
+  month="${month#0}"  # Strip leading zeroes for use in arithmetic expansion
   if [[ "$month" -eq 2 ]]
   then
     # Give February 29 days if $year is a leap year:
@@ -79,7 +79,7 @@ _date_valid () {
       _perr "invalid month -- '$month'"
       valid=0
     else
-      days_max="$(_days_in_month "$month" "$year")" 
+      days_max="$(_days_in_month "$month" "$year")"
       if (( 10#"$day" < 1 || 10#"$day" > 10#"$days_max" ))
       then
         _perr "invalid day of month -- '$day'"
@@ -93,7 +93,7 @@ _date_valid () {
           valid=0
         fi
       fi
-    fi 
+    fi
   fi
 
   [[ "$valid" -eq 0 ]] && return 1
@@ -166,7 +166,7 @@ _prompt_url() {
   local url_pattern='^https://lists\.nongnu\.org/archive/html/dragora-users/[0-9]{4}-[0-9]{2}/msg[0-9]+\.html$'
     # Hard-coded 'https' because plain HTTP access not available.
     # Kept number of digits before '.html' flexible because not sure if it's
-    # constant.   
+    # constant.
 
   while true
   do
@@ -184,7 +184,7 @@ _prompt_url() {
     elif [[ "$input" = "$HELP_COMMAND" ]]
     then
       _show_help "$FUNCNAME"
-    elif [[ ! ("$input" =~ $url_pattern) ]] 
+    elif [[ ! ("$input" =~ $url_pattern) ]]
     then
       _perr "invalid URL -- '$input'"
     else
@@ -210,8 +210,7 @@ _add_news() {
   do
     news_pg="${PAGES_DIR}/${lang}/$NEWS_PAGE"
     cp -a  -- "$news_pg" "$news_pg".old
-    sed -i -- \
-      "s|<ul>|<ul>\n$(_mk_news_item)|" "$news_pg"
+    sed -i -- "s|<ul>|<ul>\n$(_mk_news_item)|" "$news_pg"
   done
   unset lang
 }
@@ -246,7 +245,7 @@ Usage:
 
 Options:
     -r  Revert latest news addition
-    
+
     --help
         Show this help text and exit
 EOF
@@ -295,6 +294,5 @@ else
   _prompt_date || _abort
   _prompt_title || _abort
   _prompt_url || _abort
-
   _add_news || _abort
 fi
