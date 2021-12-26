@@ -1,6 +1,7 @@
 notes
 output
 source/pages/navtree.old
-source/tmp
+source/tmp/*
+!source/tmp/
 tests
 wes
