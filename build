@@ -397,8 +397,8 @@ do
       _mk_pretty "$(_mk_content "$pg" "$lang")" && _mk_footer; } \
       > "$OUTPUT_DIR"/"$pg_path_out"/"$pg_basename_out" || _abort
   done
-  ln -s -- "$INDEX_PAGE_DIR"/index.html "$OUTPUT_DIR"/"$lang"/index.html
+  ln -s -- "$HOME_PAGE_DIR"/index.html "$OUTPUT_DIR"/"$lang"/index.html
 done
-  ln -s -- "${PAGES_DIR_MASTER##*/}"/"$INDEX_PAGE_DIR"/index.html \
+  ln -s -- "${PAGES_DIR_MASTER##*/}"/"$HOME_PAGE_DIR"/index.html \
     "$OUTPUT_DIR"/index.html
 _cleanup

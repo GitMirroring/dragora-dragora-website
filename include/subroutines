@@ -170,7 +170,7 @@ _probe_dirs_files() {
             err=1
           else
             # Check whether master tree is basically sane
-            for f in "$HEADER_PARAMS" "$FOOTER_PARAMS" "$INDEX_PAGE"
+            for f in "$HEADER_PARAMS" "$FOOTER_PARAMS" "$HOME_PAGE"
             do
               f="$PAGES_DIR_MASTER/$f"
               [[ -f "$f" ]] || { _perr "file not found -- '$f'"; err=1; }
