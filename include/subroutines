@@ -120,7 +120,7 @@ _probe_dirs_files() {
   else
     # Probe for sub-directories and files
     local d=
-    for d in "$COMMON_DIR" "$PAGES_DIR" "$TMP_DIR"
+    for d in "$COMMON_DIR" "$PAGES_DIR"
     do
       if [[ ! -d "$d" ]]
       then
@@ -178,6 +178,7 @@ _probe_dirs_files() {
             done
             # Determine if subtrees of all page directories are identical to
             # master subtree.
+            mkdir -p -- "$TMP_DIR" || err=1
             find -- "$PAGES_DIR_MASTER" -printf '%P\n' | sort \
               > "$TMP_DIR"/treemaster
             local pd=
