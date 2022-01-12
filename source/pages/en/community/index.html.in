@@ -16,9 +16,14 @@
 
 <h3>IRC</h3>
 
-<p>Join us in #dragora on <a href="https://libera.chat/">Libera</a>. If you
-don't have an IRC client installed yet, you can access the channel via
+<p>Join us in #dragora on <a href="https://libera.chat/">Libera</a>.</p>
+
+<p>If you don't have an IRC client installed yet, you can access the channel via
 <a href="https://web.libera.chat/?channels=#dragora">Libera's Webchat</a>.</p>
+
+<p>Otherwise, simply connect to <code>irc.libera.chat</code> on port 6697,
+7000, or 7070 for TLS access, or ports 6665-6667 or 8000-8002 for plain-text
+access.</p>
 
 <h3>Social Network</h3>
 
