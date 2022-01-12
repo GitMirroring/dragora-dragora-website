@@ -65,32 +65,6 @@ tagged with an explanatory comment in the list below.</p>
   </tbody>
 </table>
   
-<h3>Mirror Setup</h3>
-
-<p>If there's no Dragora mirror near you, you're welcome to contribute one.
-First, for users/downloaders: the address
-<a href="http://rsync.dragora.org/">http://rsync.dragora.org/</a> contain ISO
-images and distributed source code (in various compression formats).</p>
-
-<p>Mirroring the Dragora server requires approximately 7.6GB disk space (as of
-April 2019). You can rsync directly from rsync.dragora.org:</p>
-
-<p><code>rsync -rltpHS --delete-excluded rsync://rsync.dragora.org/
-/your/dir/</code>
-</p>
-
-<p>However, please consider mirroring from another site, again to reduce load
-on the Dragora server. The listed sites provide access to all the material on
-rsync.dragora.org. They update from us nightly (at least), and you may access
-them via rsync with the same options as above.</p>
-
-<p><em>Note:</em></p>
-
-<p>We keep a file called "timestamp" under the main tree after each
-synchronization. This file can be used to verify, instead of synchronizing all
-the content at once, you can check if this file has been updated and then
-continue with full synchronization.</p>
-
 <h3>No warranty</h3>
 
 <p>We distribute software in the hope that it will be useful, but without any
