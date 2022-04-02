@@ -2,6 +2,7 @@ Dragora website TODO
 ====================
 
   * Add attribution/copyright statements to licensing information page
+  * Code indentation: Switch to 4 spaces per level
   * Put together a README file documenting how all of this works. (WIP)
   * Provide a reliable and convenient way to add and remove pages. (WIP)
   * Modernize CSS
