@@ -3,10 +3,10 @@
 <h2>Dragora Mirrors</h2>
 
 <p>Dragora mirrors usually offer everything that is provided in the main
-repository at rsync.dragora.org, i.e., ISO images, binary packages and the
-sources used to build them, as well as other software published by the Dragora
-project. Mirrors that don't provide a full copy of the main repository are
-tagged with an explanatory comment in the list below.</p>
+repository at <b>rsync.dragora.org</b>, i.e., ISO images, binary packages
+and the sources used to build them, as well as other software published by
+the Dragora project. Mirrors that don't provide a full copy of the main
+repository are tagged with an explanatory comment in the list below.</p>
 
 <h3>Mirror list</h3>
 
@@ -42,6 +42,13 @@ tagged with an explanatory comment in the list below.</p>
         <a href="https://mirrors.standaloneinstaller.com/dragora/mirror/">https://mirrors.standaloneinstaller.com/dragora/mirror</a>
         <br>
         rsync://mirrors.standaloneinstaller.com/dragora/mirror/
+      </td>
+    </tr>
+    <tr>
+      <td><b>Europe</b></td>
+      <td>Italy</td>
+      <td>
+        <a href="https://dragora.mirror.garr.it/">https://dragora.mirror.garr.it</a>
       </td>
     </tr>
     <tr>
