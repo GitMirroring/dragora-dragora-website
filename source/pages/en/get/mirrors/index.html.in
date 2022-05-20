@@ -28,15 +28,6 @@ repository are tagged with an explanatory comment in the list below.</p>
       </td>
     </tr>
     <tr>
-      <td rowspan="2"><b>Asia</b></td>
-      <td>Iran, City of Ghom</td>
-      <td>
-        <a href="https://mirror.bardia.tech/dragora/">https://mirror.bardia.tech/dragora</a>
-        <br>
-        rsync://mirror.bardia.tech/dragora
-      </td>
-    </tr>
-    <tr>
       <td>Singapore</td>
       <td>
         <a href="https://mirrors.standaloneinstaller.com/dragora/mirror/">https://mirrors.standaloneinstaller.com/dragora/mirror</a>
