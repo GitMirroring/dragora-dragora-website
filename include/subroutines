@@ -84,13 +84,13 @@ _command_is_gnu() {
     cmd="$1"
     case "$cmd" in
       find)
-        gnu_version='.*\(GNU findutils\).*'
+        gnu_version='^find (GNU findutils)'
       ;;
       sed)
-        gnu_version='.*\(GNU sed\).*'
+        gnu_version='^sed (GNU sed)'
       ;;
       stat)
-        gnu_version='.*\(GNU coreutils\).*'
+        gnu_version='^stat (GNU coreutils)'
       ;;
     esac
 
