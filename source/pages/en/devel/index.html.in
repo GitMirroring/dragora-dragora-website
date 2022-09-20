@@ -3,14 +3,15 @@
 <h2>Development</h2>
 
 <p>The latest changes in the development of Dragora can be viewed and followed
-from the links below.  The project has two primary git repositories hosted on
+from the links below. The project has two primary Git repositories hosted on
 <a href="http://savannah.nongnu.org/projects/dragora">Savannah</a> and
-<a href="http://notabug.org/dragora">Notabug.org</a>.  We also keep a mirror of
-the Savannah repository in
+<a href="http://notabug.org/dragora">Notabug.org</a>. We also keep a mirror of
+the Savannah repository at
 <a href="http://repo.or.cz/dragora.git/">http://repo.or.cz/dragora.git/</a>.
-Assuming you have <a href="http://git-scm.com">git</a> installed, you can
-retrieve the latest revision with this command: <code>git clone
-git://git.savannah.gnu.org/dragora.git</code></p>
+If you have <a href="http://git-scm.com">Git</a> installed, you can retrieve
+the latest revision with the following command:</p>
+
+<pre>git clone git://git.savannah.gnu.org/dragora.git</pre>
 
 <table>
   <tr>
@@ -28,6 +29,6 @@ git://git.savannah.gnu.org/dragora.git</code></p>
 <p style="text-align: center">
 <a href="http://repo.or.cz/dragora.git/atom">
 <img src="../img/Feed-icon.svg" width="24" height="24"
-  alt="Atom feed subscription from http://repo.or.cz/dragora.git/ (git mirror)">
+  alt="Atom feed subscription from http://repo.or.cz/dragora.git/ (Git mirror)">
 </a></p>
 
