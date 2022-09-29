@@ -3,9 +3,9 @@
 <h2>Get Dragora</h2>
 
 <p>Dragora can be downloaded from its main repository at
-<b>rsync.dragora.org</b> (through the RSYNC protocol). The repository contains
-ISO images, binary packages and the sources used to build them, as well as
-other software published by the Dragora project, such as a set of cross
+<b>rsync.dragora.org</b> (through the RSYNC protocol only). The repository
+contains ISO images, binary packages and the sources used to build them, as
+well as other software published by the Dragora project, such as a set of cross
 compilers named Darkcrusade.</p>
 
 <p>All of these files are also available form a couple of
