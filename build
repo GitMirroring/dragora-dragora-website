@@ -399,6 +399,5 @@ do
   done
   ln -s -- "$HOME_PAGE_DIR"/index.html "$OUTPUT_DIR"/"$lang"/index.html
 done
-  ln -s -- "${PAGES_DIR_MASTER##*/}"/"$HOME_PAGE_DIR"/index.html \
-    "$OUTPUT_DIR"/index.html
+  cp "${PAGES_DIR}/index.html.in" "${OUTPUT_DIR}/index.html"
 _cleanup
