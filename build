@@ -23,7 +23,7 @@
 
 #### INCLUDES ####
 
-. include/constants || exit 1   
+. include/constants || exit 1
 . include/subroutines || exit 1
 
 
@@ -55,7 +55,7 @@ title=
 
 _get_page_title() {
   ## Retrieve page title from input file
-  
+
   sed -n '/^<!--PAGETITLE:.*-->$/ {
     s/<!--PAGETITLE://
     s/-->$//
@@ -119,7 +119,7 @@ _mk_indent() {
   while [[ "$level" -gt 0 ]]
   do
     ind="${ind}${IND1}"
-    ((--level))    
+    ((--level))
   done
 
   printf '%s' "$ind"
@@ -143,7 +143,7 @@ _pick_navitems() {
 
   for item in "${navtree[@]}"
   do
-    [[ "$build_testbed" -eq 0 && "$item" = testbed/* ]] && continue 
+    [[ "$build_testbed" -eq 0 && "$item" = testbed/* ]] && continue
 
     slashes="${item//[^\/]}"
     depth_item="${#slashes}"
@@ -161,7 +161,7 @@ _pick_navitems() {
      fi="$(cut -d / -f "$field" <<< "$item")"
 
      [[ -n "$fi" && -n "$fc" ]] || break
-     
+
      if [[ "$fi" != "$fc" ]]
      then
        [[ "$depth_item" -gt "$field" ]] && ignore=1 && break
@@ -207,7 +207,7 @@ _mk_nav() {
     [[ "$1" = "$current_pg" ]] && printf ' selected'
     printf '"><a href="%s">%s</a></div>' "$nav_path" "$nav_label"
 
-    # Next path has equal depth: Close list item: 
+    # Next path has equal depth: Close list item:
     if [[ "$depth_curr" -eq "$depth_next" ]]
     then
       printf '</li>\n'
