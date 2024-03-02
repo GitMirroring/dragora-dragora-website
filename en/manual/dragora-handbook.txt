@@ -45,11 +45,11 @@ Index
 Dragora 3.0 Handbook
 ********************
 
-This Handbook is for Dragora (version 3.0, initial revision, 26 Apr
-2023).
+This Handbook is for Dragora (version 3.0, initial revision, 02 Mar
+2024).
 
 
-   Copyright © 2020-2023 The Dragora Team.
+   Copyright © 2020-2024 The Dragora Team.
 
    Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
@@ -204,6 +204,7 @@ Below are the dates and code names used for all the Dragora releases:
    * _*Dragora 3.0 Alpha 1:* December 31st, 2017._
    * _*Dragora 3.0 Alpha 2:* September 28th, 2018._
    * _*Dragora 3.0 Beta 1:* October 16th, 2019._
+   * _*Dragora 3.0 Beta 2:* April 26th, 2023._
 
 5 Maintainers
 *************
@@ -1304,7 +1305,7 @@ All the exit codes are described in this chapter.
 21 Getting support
 ******************
 
-Dragora's home page can be found at <https://www.dragora.org>.  Bug
+Dragora's home page can be found at <https://www.dragora.org>.   Bug
 reports or suggestions can be sent to <dragora-users@nongnu.org>.
 
 22 Contributing to Dragora
@@ -1828,57 +1829,57 @@ Index
 * Menu:
 
 * a quick glance at dragora:             A quick glance at Dragora.
-                                                             (line  215)
+                                                             (line  216)
 * about this handbook:                   About this handbook.
                                                              (line   61)
 * boot options from live medium:         Boot options from live medium.
-                                                             (line  220)
-* configuration file:                    The qirc file.      (line  470)
+                                                             (line  221)
+* configuration file:                    The qirc file.      (line  471)
 * contributing to dragora:               Contributing to Dragora.
-                                                             (line 1312)
-* environment variables:                 Recipes.            (line 1014)
-* exit codes:                            Qi exit status.     (line 1231)
+                                                             (line 1313)
+* environment variables:                 Recipes.            (line 1015)
+* exit codes:                            Qi exit status.     (line 1232)
 * free software:                         What is Dragora?.   (line  107)
-* getting support:                       Getting support.    (line 1306)
+* getting support:                       Getting support.    (line 1307)
 * gnu:                                   What is Dragora?.   (line  112)
-* handling build order:                  Order files.        (line 1136)
+* handling build order:                  Order files.        (line 1137)
 * history:                               History.            (line  155)
 * how to place a mirror:                 Contributing to Dragora.
-                                                             (line 1317)
+                                                             (line 1318)
 * installing the system manually (as an alternative): Installing the system manually (as an alternative).
-                                                             (line  230)
-* introduction to qi:                    Introduction to Qi. (line  250)
-* invocation:                            Invoking qi.        (line  272)
+                                                             (line  231)
+* introduction to qi:                    Introduction to Qi. (line  251)
+* invocation:                            Invoking qi.        (line  273)
 * linux or linux-libre:                  What is Dragora?.   (line  117)
-* maintainers:                           Maintainers.        (line  210)
-* managing packages:                     Packages.           (line  495)
-* package blacklist:                     Packages.           (line  678)
-* package build:                         Recipes.            (line  968)
-* package conflicts:                     Packages.           (line  520)
-* package creation:                      Creating packages.  (line 1183)
-* package de-installation:               Packages.           (line  601)
-* package examination:                   Examining packages. (line 1208)
-* package installation:                  Packages.           (line  545)
+* maintainers:                           Maintainers.        (line  211)
+* managing packages:                     Packages.           (line  496)
+* package blacklist:                     Packages.           (line  679)
+* package build:                         Recipes.            (line  969)
+* package conflicts:                     Packages.           (line  521)
+* package creation:                      Creating packages.  (line 1184)
+* package de-installation:               Packages.           (line  602)
+* package examination:                   Examining packages. (line 1209)
+* package installation:                  Packages.           (line  546)
 * package management in a nutshell:      Package management in a nutshell.
-                                                             (line  240)
+                                                             (line  241)
 * package management in dragora:         Introduction to package management in Dragora.
-                                                             (line  235)
-* package upgrade:                       Packages.           (line  640)
-* recipes:                               Recipes.            (line  718)
+                                                             (line  236)
+* package upgrade:                       Packages.           (line  641)
+* recipes:                               Recipes.            (line  719)
 * releases:                              History.            (line  188)
 * revision history (changelog):          Revision history (ChangeLog).
                                                              (line   71)
-* special variables:                     Recipes.            (line  773)
-* the meta file:                         Recipes.            (line 1071)
+* special variables:                     Recipes.            (line  774)
+* the meta file:                         Recipes.            (line 1072)
 * typographic conventions:               About this handbook.
                                                              (line   66)
 * using dragora-installer:               Using dragora-installer.
-                                                             (line  225)
+                                                             (line  226)
 * using third-party free software:       Using third-party free software.
-                                                             (line  245)
-* variables:                             Recipes.            (line  744)
+                                                             (line  246)
+* variables:                             Recipes.            (line  745)
 * what is dragora?:                      What is Dragora?.   (line   76)
 * why should I use dragora?:             Why should I use Dragora?.
                                                              (line  122)
-* writing recipes:                       Recipes.            (line  954)
+* writing recipes:                       Recipes.            (line  955)
 

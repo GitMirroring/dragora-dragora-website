@@ -1,14 +1,14 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
-<!-- Copyright (C) 2020-2023 The Dragora Team.
+<!-- Created by GNU Texinfo 6.8, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- Copyright (C) 2020-2024 The Dragora Team.
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
 any later version published by the Free Software Foundation; with no
 Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. -->
-<!-- Created by GNU Texinfo 6.7, http://www.gnu.org/software/texinfo/ -->
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <title>Dragora 3.0 Handbook</title>
 
 <meta name="description" content="Dragora 3.0 Handbook">
@@ -16,8 +16,11 @@ Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. -->
 <meta name="resource-type" content="document">
 <meta name="distribution" content="global">
 <meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <link href="#Top" rel="start" title="Top">
 <link href="#Index" rel="index" title="Index">
+<link href="#About-this-handbook" rel="next" title="About this handbook">
 <style type="text/css">
 <!--
 /*
@@ -45,11 +48,11 @@ Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. -->
 */
 
 
+a.copiable-anchor {visibility: hidden; text-decoration: none; line-height: 0em}
 a.summary-letter {text-decoration: none}
 blockquote.indentedblock {margin-right: 0em}
 div.display {margin-left: 3.2em}
 div.example {margin-left: 3.2em}
-div.lisp {margin-left: 3.2em}
 kbd {font-style: oblique}
 pre.display {font-family: inherit}
 pre.format {font-family: inherit}
@@ -58,6 +61,7 @@ pre.menu-preformatted {font-family: serif}
 span.nolinebreak {white-space: nowrap}
 span.roman {font-family: initial; font-weight: normal}
 span.sansserif {font-family: sans-serif; font-weight: normal}
+span:hover a.copiable-anchor {visibility: visible}
 ul.no-bullet {list-style: none}
 body {
     font-family:Helvetica,"Helvetica Neue",DejaVuSans,FreeSans,"Nimbus Sans L",sans-serif;
@@ -207,95 +211,20 @@ a:active {
 
 
 
-<span id="Top"></span><div class="header">
+<div class="top" id="Top">
+<div class="header">
 <p>
 Next: <a href="#About-this-handbook" accesskey="n" rel="next">About this handbook</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="SEC_Top"></span>
 <p>This Handbook is for Dragora
-(version 3.0, initial revision, 26 Apr 2023).
+(version 3.0, initial revision, 02 Mar 2024).
 </p>
 
-<table class="menu" border="0" cellspacing="0">
-<tr><th colspan="3" align="left" valign="top"><pre class="menu-comment">Preface
-
-</pre></th></tr><tr><td align="left" valign="top">&bull; <a href="#About-this-handbook" accesskey="1">About this handbook</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Revision-history-_0028ChangeLog_0029" accesskey="2">Revision history (ChangeLog)</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><th colspan="3" align="left" valign="top"><pre class="menu-comment">
-
-About Dragora
-
-</pre></th></tr><tr><td align="left" valign="top">&bull; <a href="#What-is-Dragora_003f" accesskey="3">What is Dragora?</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Why-should-I-use-Dragora_003f" accesskey="4">Why should I use Dragora?</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#History" accesskey="5">History</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Maintainers" accesskey="6">Maintainers</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#A-quick-glance-at-Dragora" accesskey="7">A quick glance at Dragora</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><th colspan="3" align="left" valign="top"><pre class="menu-comment">
-
-Setting up a Dragora system
-
-</pre></th></tr><tr><td align="left" valign="top">&bull; <a href="#Boot-options-from-live-medium" accesskey="8">Boot options from live medium</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Using-dragora_002dinstaller" accesskey="9">Using dragora-installer</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Installing-the-system-manually-_0028as-an-alternative_0029">Installing the system manually (as an alternative)</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><th colspan="3" align="left" valign="top"><pre class="menu-comment">
-
-Basic system configuration
-
-Package Management
-
-</pre></th></tr><tr><td align="left" valign="top">&bull; <a href="#Introduction-to-package-management-in-Dragora">Introduction to package management in Dragora</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Package-management-in-a-nutshell">Package management in a nutshell</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Using-third_002dparty-free-software">Using third-party free software</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Introduction-to-Qi">Introduction to Qi</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Description and features of qi
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Invoking-qi">Invoking qi</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Command-line options
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#The-qirc-file">The qirc file</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Configuration file
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Packages">Packages</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Managing packages
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Recipes">Recipes</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Building packages
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Order-files">Order files</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Handling build order
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Creating-packages">Creating packages</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Making Qi packages
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Examining-packages">Examining packages</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Debugging purposes
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Qi-exit-status">Qi exit status</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Exit codes
-</td></tr>
-<tr><th colspan="3" align="left" valign="top"><pre class="menu-comment">
-
-Additional Chapters
-
-</pre></th></tr><tr><td align="left" valign="top">&bull; <a href="#Getting-support">Getting support</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Contributing-to-Dragora">Contributing to Dragora</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><th colspan="3" align="left" valign="top"><pre class="menu-comment">
-
-</pre></th></tr><tr><td align="left" valign="top">&bull; <a href="#GNU-Free-Documentation-License">GNU Free Documentation License</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Index" rel="index">Index</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
-</td></tr>
-</table>
 
 
 <br>
-<p>Copyright &copy; 2020-2023 The Dragora Team.
+<p>Copyright &copy; 2020-2024 The Dragora Team.
 </p>
 <p>Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
@@ -303,25 +232,61 @@ any later version published by the Free Software Foundation; with no
 Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
 </p>
 
+<ul class="section-toc">
+<li><a href="#About-this-handbook" accesskey="1">About this handbook</a></li>
+<li><a href="#Revision-history-_0028ChangeLog_0029" accesskey="2">Revision history (ChangeLog)</a></li>
+<li><a href="#What-is-Dragora_003f" accesskey="3">What is Dragora?</a></li>
+<li><a href="#Why-should-I-use-Dragora_003f" accesskey="4">Why should I use Dragora?</a></li>
+<li><a href="#History" accesskey="5">History</a></li>
+<li><a href="#Maintainers" accesskey="6">Maintainers</a></li>
+<li><a href="#A-quick-glance-at-Dragora" accesskey="7">A quick glance at Dragora</a></li>
+<li><a href="#Boot-options-from-live-medium" accesskey="8">Boot options from live medium</a></li>
+<li><a href="#Using-dragora_002dinstaller" accesskey="9">Using dragora-installer</a></li>
+<li><a href="#Installing-the-system-manually-_0028as-an-alternative_0029">Installing the system manually (as an alternative)</a></li>
+<li><a href="#Introduction-to-package-management-in-Dragora">Introduction to package management in Dragora</a></li>
+<li><a href="#Package-management-in-a-nutshell">Package management in a nutshell</a></li>
+<li><a href="#Using-third_002dparty-free-software">Using third-party free software</a></li>
+<li><a href="#Introduction-to-Qi">Introduction to Qi</a></li>
+<li><a href="#Invoking-qi">Invoking qi</a></li>
+<li><a href="#The-qirc-file">The qirc file</a></li>
+<li><a href="#Packages">Packages</a></li>
+<li><a href="#Recipes">Recipes</a></li>
+<li><a href="#Order-files">Order files</a></li>
+<li><a href="#Creating-packages">Creating packages</a></li>
+<li><a href="#Examining-packages">Examining packages</a></li>
+<li><a href="#Qi-exit-status">Qi exit status</a></li>
+<li><a href="#Getting-support">Getting support</a></li>
+<li><a href="#Contributing-to-Dragora">Contributing to Dragora</a></li>
+<li><a href="#GNU-Free-Documentation-License">GNU Free Documentation License</a></li>
+<li><a href="#Index">Index</a></li>
+</ul>
 <hr>
-<span id="About-this-handbook"></span><div class="header">
+<div class="chapter" id="About-this-handbook">
+<div class="header">
 <p>
-Next: <a href="#Revision-history-_0028ChangeLog_0029" accesskey="n" rel="next">Revision history (ChangeLog)</a>, Previous: <a href="#Top" accesskey="p" rel="prev">Top</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Revision-history-_0028ChangeLog_0029" accesskey="n" rel="next">Revision history (ChangeLog)</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="About-this-handbook-1"></span><h2 class="chapter">1 About this handbook</h2>
 <span id="index-about-this-handbook"></span>
 
 <p>TODO (Add intro + versioning scheme paragraph).
 </p>
-<span id="Typographic-conventions"></span><h3 class="section">1.1 Typographic conventions</h3>
+<ul class="section-toc">
+<li><a href="#Typographic-conventions" accesskey="1">Typographic conventions</a></li>
+</ul>
+<div class="section" id="Typographic-conventions">
+<h3 class="section">1.1 Typographic conventions</h3>
 <span id="index-typographic-conventions"></span>
 
 <p>TODO (appendix).
 </p>
 <hr>
-<span id="Revision-history-_0028ChangeLog_0029"></span><div class="header">
+</div>
+</div>
+<div class="unnumbered" id="Revision-history-_0028ChangeLog_0029">
+<div class="header">
 <p>
-Next: <a href="#What-is-Dragora_003f" accesskey="n" rel="next">What is Dragora?</a>, Previous: <a href="#About-this-handbook" accesskey="p" rel="prev">About this handbook</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#What-is-Dragora_003f" accesskey="n" rel="next">What is Dragora?</a>, Previous: <a href="#About-this-handbook" accesskey="p" rel="prev">About this handbook</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Revision-history-_0028ChangeLog_0029-1"></span><h2 class="unnumbered">Revision history (ChangeLog)</h2>
 <span id="index-revision-history-_0028changelog_0029"></span>
@@ -329,9 +294,11 @@ Next: <a href="#What-is-Dragora_003f" accesskey="n" rel="next">What is Dragora?<
 <p>TODO (appendix).
 </p>
 <hr>
-<span id="What-is-Dragora_003f"></span><div class="header">
+</div>
+<div class="chapter" id="What-is-Dragora_003f">
+<div class="header">
 <p>
-Next: <a href="#Why-should-I-use-Dragora_003f" accesskey="n" rel="next">Why should I use Dragora?</a>, Previous: <a href="#Revision-history-_0028ChangeLog_0029" accesskey="p" rel="prev">Revision history (ChangeLog)</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Why-should-I-use-Dragora_003f" accesskey="n" rel="next">Why should I use Dragora?</a>, Previous: <a href="#Revision-history-_0028ChangeLog_0029" accesskey="p" rel="prev">Revision history (ChangeLog)</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="What-is-Dragora_003f-1"></span><h2 class="chapter">2 What is Dragora?</h2>
 <span id="index-what-is-dragora_003f"></span>
@@ -366,25 +333,38 @@ emphasis on stability and security for long-term durability.
       install, remove and upgrade software packages.
 </li></ul>
 
-<span id="Free-software"></span><h3 class="section">2.1 Free software</h3>
+<ul class="section-toc">
+<li><a href="#Free-software" accesskey="1">Free software</a></li>
+<li><a href="#GNU" accesskey="2">GNU</a></li>
+<li><a href="#Linux-and-Linux_002dlibre" accesskey="3">Linux and Linux-libre</a></li>
+</ul>
+<div class="section" id="Free-software">
+<h3 class="section">2.1 Free software</h3>
 <span id="index-free-software"></span>
 
 <p>TODO.
 </p>
-<span id="GNU"></span><h3 class="section">2.2 GNU</h3>
+</div>
+<div class="section" id="GNU">
+<h3 class="section">2.2 GNU</h3>
 <span id="index-gnu"></span>
 
 <p>TODO.
 </p>
-<span id="Linux-and-Linux_002dlibre"></span><h3 class="section">2.3 Linux and Linux-libre</h3>
+</div>
+<div class="section" id="Linux-and-Linux_002dlibre">
+<h3 class="section">2.3 Linux and Linux-libre</h3>
 <span id="index-linux-or-linux_002dlibre"></span>
 
 <p>TODO.
 </p>
 <hr>
-<span id="Why-should-I-use-Dragora_003f"></span><div class="header">
+</div>
+</div>
+<div class="chapter" id="Why-should-I-use-Dragora_003f">
+<div class="header">
 <p>
-Next: <a href="#History" accesskey="n" rel="next">History</a>, Previous: <a href="#What-is-Dragora_003f" accesskey="p" rel="prev">What is Dragora?</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#History" accesskey="n" rel="next">History</a>, Previous: <a href="#What-is-Dragora_003f" accesskey="p" rel="prev">What is Dragora?</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Why-should-I-use-Dragora_003f-1"></span><h2 class="chapter">3 Why should I use Dragora?</h2>
 <span id="index-why-should-I-use-dragora_003f"></span>
@@ -421,9 +401,11 @@ person with good intentions is welcome - and encouraged! - to join and help.
 </li></ul>
 
 <hr>
-<span id="History"></span><div class="header">
+</div>
+<div class="chapter" id="History">
+<div class="header">
 <p>
-Next: <a href="#Maintainers" accesskey="n" rel="next">Maintainers</a>, Previous: <a href="#Why-should-I-use-Dragora_003f" accesskey="p" rel="prev">Why should I use Dragora?</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Maintainers" accesskey="n" rel="next">Maintainers</a>, Previous: <a href="#Why-should-I-use-Dragora_003f" accesskey="p" rel="prev">Why should I use Dragora?</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="History-1"></span><h2 class="chapter">4 History</h2>
 <span id="index-history"></span>
@@ -457,7 +439,11 @@ several languages (translations produced by the community) to choose
 between English, Galician, Italian, and Spanish.  A second CD included the
 packages for the K Desktop Environment (KDE) 3 series.
 </p>
-<span id="Releases"></span><h3 class="section">4.1 Releases</h3>
+<ul class="section-toc">
+<li><a href="#Releases" accesskey="1">Releases</a></li>
+</ul>
+<div class="section" id="Releases">
+<h3 class="section">4.1 Releases</h3>
 <span id="index-releases"></span>
 
 <p>Below are the dates and code names used for all the Dragora releases:
@@ -479,12 +465,16 @@ packages for the K Desktop Environment (KDE) 3 series.
 </li><li> <em><strong>Dragora 3.0 Alpha 1:</strong> December 31st, 2017.</em>
 </li><li> <em><strong>Dragora 3.0 Alpha 2:</strong> September 28th, 2018.</em>
 </li><li> <em><strong>Dragora 3.0 Beta 1:</strong> October 16th, 2019.</em>
+</li><li> <em><strong>Dragora 3.0 Beta 2:</strong> April 26th, 2023.</em>
 </li></ul>
 
 <hr>
-<span id="Maintainers"></span><div class="header">
+</div>
+</div>
+<div class="chapter" id="Maintainers">
+<div class="header">
 <p>
-Next: <a href="#A-quick-glance-at-Dragora" accesskey="n" rel="next">A quick glance at Dragora</a>, Previous: <a href="#History" accesskey="p" rel="prev">History</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#A-quick-glance-at-Dragora" accesskey="n" rel="next">A quick glance at Dragora</a>, Previous: <a href="#History" accesskey="p" rel="prev">History</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Maintainers-1"></span><h2 class="chapter">5 Maintainers</h2>
 <span id="index-maintainers"></span>
@@ -492,9 +482,11 @@ Next: <a href="#A-quick-glance-at-Dragora" accesskey="n" rel="next">A quick glan
 <p>TODO.
 </p>
 <hr>
-<span id="A-quick-glance-at-Dragora"></span><div class="header">
+</div>
+<div class="chapter" id="A-quick-glance-at-Dragora">
+<div class="header">
 <p>
-Next: <a href="#Boot-options-from-live-medium" accesskey="n" rel="next">Boot options from live medium</a>, Previous: <a href="#Maintainers" accesskey="p" rel="prev">Maintainers</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Boot-options-from-live-medium" accesskey="n" rel="next">Boot options from live medium</a>, Previous: <a href="#Maintainers" accesskey="p" rel="prev">Maintainers</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="A-quick-glance-at-Dragora-1"></span><h2 class="chapter">6 A quick glance at Dragora</h2>
 <span id="index-a-quick-glance-at-dragora"></span>
@@ -502,9 +494,11 @@ Next: <a href="#Boot-options-from-live-medium" accesskey="n" rel="next">Boot opt
 <p>TODO.
 </p>
 <hr>
-<span id="Boot-options-from-live-medium"></span><div class="header">
+</div>
+<div class="chapter" id="Boot-options-from-live-medium">
+<div class="header">
 <p>
-Next: <a href="#Using-dragora_002dinstaller" accesskey="n" rel="next">Using dragora-installer</a>, Previous: <a href="#A-quick-glance-at-Dragora" accesskey="p" rel="prev">A quick glance at Dragora</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Using-dragora_002dinstaller" accesskey="n" rel="next">Using dragora-installer</a>, Previous: <a href="#A-quick-glance-at-Dragora" accesskey="p" rel="prev">A quick glance at Dragora</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Boot-options-from-live-medium-1"></span><h2 class="chapter">7 Boot options from live medium</h2>
 <span id="index-boot-options-from-live-medium"></span>
@@ -512,9 +506,11 @@ Next: <a href="#Using-dragora_002dinstaller" accesskey="n" rel="next">Using drag
 <p>TODO.
 </p>
 <hr>
-<span id="Using-dragora_002dinstaller"></span><div class="header">
+</div>
+<div class="chapter" id="Using-dragora_002dinstaller">
+<div class="header">
 <p>
-Next: <a href="#Installing-the-system-manually-_0028as-an-alternative_0029" accesskey="n" rel="next">Installing the system manually (as an alternative)</a>, Previous: <a href="#Boot-options-from-live-medium" accesskey="p" rel="prev">Boot options from live medium</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Installing-the-system-manually-_0028as-an-alternative_0029" accesskey="n" rel="next">Installing the system manually (as an alternative)</a>, Previous: <a href="#Boot-options-from-live-medium" accesskey="p" rel="prev">Boot options from live medium</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Using-dragora_002dinstaller-1"></span><h2 class="chapter">8 Using dragora-installer</h2>
 <span id="index-using-dragora_002dinstaller"></span>
@@ -522,9 +518,11 @@ Next: <a href="#Installing-the-system-manually-_0028as-an-alternative_0029" acce
 <p>TODO.
 </p>
 <hr>
-<span id="Installing-the-system-manually-_0028as-an-alternative_0029"></span><div class="header">
+</div>
+<div class="chapter" id="Installing-the-system-manually-_0028as-an-alternative_0029">
+<div class="header">
 <p>
-Next: <a href="#Introduction-to-package-management-in-Dragora" accesskey="n" rel="next">Introduction to package management in Dragora</a>, Previous: <a href="#Using-dragora_002dinstaller" accesskey="p" rel="prev">Using dragora-installer</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Introduction-to-package-management-in-Dragora" accesskey="n" rel="next">Introduction to package management in Dragora</a>, Previous: <a href="#Using-dragora_002dinstaller" accesskey="p" rel="prev">Using dragora-installer</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Installing-the-system-manually-_0028as-an-alternative_0029-1"></span><h2 class="chapter">9 Installing the system manually (as an alternative)</h2>
 <span id="index-installing-the-system-manually-_0028as-an-alternative_0029"></span>
@@ -532,9 +530,11 @@ Next: <a href="#Introduction-to-package-management-in-Dragora" accesskey="n" rel
 <p>TODO.
 </p>
 <hr>
-<span id="Introduction-to-package-management-in-Dragora"></span><div class="header">
+</div>
+<div class="chapter" id="Introduction-to-package-management-in-Dragora">
+<div class="header">
 <p>
-Next: <a href="#Package-management-in-a-nutshell" accesskey="n" rel="next">Package management in a nutshell</a>, Previous: <a href="#Installing-the-system-manually-_0028as-an-alternative_0029" accesskey="p" rel="prev">Installing the system manually (as an alternative)</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Package-management-in-a-nutshell" accesskey="n" rel="next">Package management in a nutshell</a>, Previous: <a href="#Installing-the-system-manually-_0028as-an-alternative_0029" accesskey="p" rel="prev">Installing the system manually (as an alternative)</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Introduction-to-package-management-in-Dragora-1"></span><h2 class="chapter">10 Introduction to package management in Dragora</h2>
 <span id="index-package-management-in-dragora"></span>
@@ -542,9 +542,11 @@ Next: <a href="#Package-management-in-a-nutshell" accesskey="n" rel="next">Packa
 <p>TODO.
 </p>
 <hr>
-<span id="Package-management-in-a-nutshell"></span><div class="header">
+</div>
+<div class="chapter" id="Package-management-in-a-nutshell">
+<div class="header">
 <p>
-Next: <a href="#Using-third_002dparty-free-software" accesskey="n" rel="next">Using third-party free software</a>, Previous: <a href="#Introduction-to-package-management-in-Dragora" accesskey="p" rel="prev">Introduction to package management in Dragora</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Using-third_002dparty-free-software" accesskey="n" rel="next">Using third-party free software</a>, Previous: <a href="#Introduction-to-package-management-in-Dragora" accesskey="p" rel="prev">Introduction to package management in Dragora</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Package-management-in-a-nutshell-1"></span><h2 class="chapter">11 Package management in a nutshell</h2>
 <span id="index-package-management-in-a-nutshell"></span>
@@ -552,9 +554,11 @@ Next: <a href="#Using-third_002dparty-free-software" accesskey="n" rel="next">Us
 <p>TODO.
 </p>
 <hr>
-<span id="Using-third_002dparty-free-software"></span><div class="header">
+</div>
+<div class="unnumbered" id="Using-third_002dparty-free-software">
+<div class="header">
 <p>
-Next: <a href="#Introduction-to-Qi" accesskey="n" rel="next">Introduction to Qi</a>, Previous: <a href="#Package-management-in-a-nutshell" accesskey="p" rel="prev">Package management in a nutshell</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Introduction-to-Qi" accesskey="n" rel="next">Introduction to Qi</a>, Previous: <a href="#Package-management-in-a-nutshell" accesskey="p" rel="prev">Package management in a nutshell</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Using-third_002dparty-free-software-1"></span><h2 class="unnumbered">Using third-party free software</h2>
 <span id="index-using-third_002dparty-free-software"></span>
@@ -563,9 +567,11 @@ Next: <a href="#Introduction-to-Qi" accesskey="n" rel="next">Introduction to Qi<
 </p>
 
 <hr>
-<span id="Introduction-to-Qi"></span><div class="header">
+</div>
+<div class="chapter" id="Introduction-to-Qi">
+<div class="header">
 <p>
-Next: <a href="#Invoking-qi" accesskey="n" rel="next">Invoking qi</a>, Previous: <a href="#Using-third_002dparty-free-software" accesskey="p" rel="prev">Using third-party free software</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Invoking-qi" accesskey="n" rel="next">Invoking qi</a>, Previous: <a href="#Using-third_002dparty-free-software" accesskey="p" rel="prev">Using third-party free software</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Introduction-to-Qi-1"></span><h2 class="chapter">12 Introduction to Qi</h2>
 <span id="index-introduction-to-qi"></span>
@@ -590,9 +596,11 @@ dependencies for the magic: graft(1) and tarlz(1), the rest is expected
 to be found in any Unix-like system.
 </p>
 <hr>
-<span id="Invoking-qi"></span><div class="header">
+</div>
+<div class="chapter" id="Invoking-qi">
+<div class="header">
 <p>
-Next: <a href="#The-qirc-file" accesskey="n" rel="next">The qirc file</a>, Previous: <a href="#Introduction-to-Qi" accesskey="p" rel="prev">Introduction to Qi</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#The-qirc-file" accesskey="n" rel="next">The qirc file</a>, Previous: <a href="#Introduction-to-Qi" accesskey="p" rel="prev">Introduction to Qi</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Invoking-qi-1"></span><h2 class="chapter">13 Invoking qi</h2>
 <span id="index-invocation"></span>
@@ -610,35 +618,35 @@ performed during or after the process.
 <p>Qi supports the following commands:
 </p>
 <dl compact="compact">
-<dt><code>warn</code></dt>
+<dt><span><code>warn</code></span></dt>
 <dd><p>Warn about files that will be installed.
 </p>
 </dd>
-<dt><code>install</code></dt>
+<dt><span><code>install</code></span></dt>
 <dd><p>Install packages.
 </p>
 </dd>
-<dt><code>remove</code></dt>
+<dt><span><code>remove</code></span></dt>
 <dd><p>Remove packages.
 </p>
 </dd>
-<dt><code>upgrade</code></dt>
+<dt><span><code>upgrade</code></span></dt>
 <dd><p>Upgrade packages.
 </p>
 </dd>
-<dt><code>extract</code></dt>
+<dt><span><code>extract</code></span></dt>
 <dd><p>Extract packages for debugging purposes.
 </p>
 </dd>
-<dt><code>create</code></dt>
+<dt><span><code>create</code></span></dt>
 <dd><p>Create a .tlz package from directory.
 </p>
 </dd>
-<dt><code>build</code></dt>
+<dt><span><code>build</code></span></dt>
 <dd><p>Build packages using recipe names.
 </p>
 </dd>
-<dt><code>order</code></dt>
+<dt><span><code>order</code></span></dt>
 <dd><p>Resolve build order through .order files
 </p></dd>
 </dl>
@@ -646,13 +654,13 @@ performed during or after the process.
 <p>Options when installing, removing, or upgrading software packages:
 </p>
 <dl compact="compact">
-<dt><code>-f</code></dt>
-<dt><code>--force</code></dt>
+<dt><span><code>-f</code></span></dt>
+<dt><span><code>--force</code></span></dt>
 <dd><p>Force upgrade of pre-existing packages.
 </p>
 </dd>
-<dt><code>-k</code></dt>
-<dt><code>--keep</code></dt>
+<dt><span><code>-k</code></span></dt>
+<dt><span><code>--keep</code></span></dt>
 <dd><p>Keep directories when build/remove/upgrade.
 </p>
 <p>Keep (don&rsquo;t delete) the package directory when using remove/upgrade command.
@@ -663,23 +671,23 @@ recipes as &lsquo;<samp>${keep_srcdir}</samp>&rsquo; and &lsquo;<samp>${keep_des
 <a href="#Recipes">Special variables</a> for details.
 </p>
 </dd>
-<dt><code>-p</code></dt>
-<dt><code>--prune</code></dt>
+<dt><span><code>-p</code></span></dt>
+<dt><span><code>--prune</code></span></dt>
 <dd><p>Prune conflicts.
 </p>
 </dd>
-<dt><code>-P</code></dt>
-<dt><code>--packagedir=&lt;dir&gt;</code></dt>
+<dt><span><code>-P</code></span></dt>
+<dt><span><code>--packagedir=&lt;dir&gt;</code></span></dt>
 <dd><p>Set directory for package installations.
 </p>
 </dd>
-<dt><code>-t</code></dt>
-<dt><code>--targetdir=&lt;dir&gt;</code></dt>
+<dt><span><code>-t</code></span></dt>
+<dt><span><code>--targetdir=&lt;dir&gt;</code></span></dt>
 <dd><p>Set target directory for symbolic links.
 </p>
 </dd>
-<dt><code>-r</code></dt>
-<dt><code>--rootdir=&lt;dir&gt;</code></dt>
+<dt><span><code>-r</code></span></dt>
+<dt><span><code>--rootdir=&lt;dir&gt;</code></span></dt>
 <dd><p>Use the fully qualified named directory as the root directory for all qi
 operations.
 </p>
@@ -691,62 +699,62 @@ relative to the specified directory, excepting the graft log file.
 <p>Options when building software packages using recipes:
 </p>
 <dl compact="compact">
-<dt><code>-a</code></dt>
-<dt><code>--architecture</code></dt>
+<dt><span><code>-a</code></span></dt>
+<dt><span><code>--architecture</code></span></dt>
 <dd><p>Set architecture name for the package.
 </p>
 </dd>
-<dt><code>-j</code></dt>
-<dt><code>--jobs</code></dt>
+<dt><span><code>-j</code></span></dt>
+<dt><span><code>--jobs</code></span></dt>
 <dd><p>Parallel jobs for the compiler.
 </p>
 <p>This option sets the variable &lsquo;<samp>${jobs}</samp>&rsquo;.  If not specified, default
 sets to 1.
 </p>
 </dd>
-<dt><code>-S</code></dt>
-<dt><code>--skip-questions</code></dt>
+<dt><span><code>-S</code></span></dt>
+<dt><span><code>--skip-questions</code></span></dt>
 <dd><p>Skip questions on completed recipes.
 </p>
 </dd>
-<dt><code>-1</code></dt>
-<dt><code>--increment</code></dt>
+<dt><span><code>-1</code></span></dt>
+<dt><span><code>--increment</code></span></dt>
 <dd><p>Increment release number (&lsquo;<samp>${release}</samp>&rsquo; + 1).
 </p>
 <p>The effect of this option will be omitted if &ndash;no-package is being used.
 </p>
 </dd>
-<dt><code>-n</code></dt>
-<dt><code>--no-package</code></dt>
+<dt><span><code>-n</code></span></dt>
+<dt><span><code>--no-package</code></span></dt>
 <dd><p>Do not create a .tlz package.
 </p>
 </dd>
-<dt><code>-i</code></dt>
-<dt><code>--install</code></dt>
+<dt><span><code>-i</code></span></dt>
+<dt><span><code>--install</code></span></dt>
 <dd><p>Install package after the build.
 </p>
 </dd>
-<dt><code>-u</code></dt>
-<dt><code>--upgrade</code></dt>
+<dt><span><code>-u</code></span></dt>
+<dt><span><code>--upgrade</code></span></dt>
 <dd><p>Upgrade package after the build.
 </p>
 </dd>
-<dt><code>-o</code></dt>
-<dt><code>--outdir=&lt;dir&gt;</code></dt>
+<dt><span><code>-o</code></span></dt>
+<dt><span><code>--outdir=&lt;dir&gt;</code></span></dt>
 <dd><p>Where the packages produced will be written.
 </p>
 <p>This option sets the variable &lsquo;<samp>${outdir}</samp>&rsquo;.
 </p>
 </dd>
-<dt><code>-w</code></dt>
-<dt><code>--worktree=&lt;dir&gt;</code></dt>
+<dt><span><code>-w</code></span></dt>
+<dt><span><code>--worktree=&lt;dir&gt;</code></span></dt>
 <dd><p>Where archives, patches, recipes are expected.
 </p>
 <p>This option sets the variable &lsquo;<samp>${worktree}</samp>&rsquo;.
 </p>
 </dd>
-<dt><code>-s</code></dt>
-<dt><code>--sourcedir=&lt;dir&gt;</code></dt>
+<dt><span><code>-s</code></span></dt>
+<dt><span><code>--sourcedir=&lt;dir&gt;</code></span></dt>
 <dd><p>Where compressed sources will be found.
 </p>
 <p>This option sets the variable &lsquo;<samp>${tardir}</samp>&rsquo;.
@@ -756,8 +764,8 @@ sets to 1.
 <p>Other options:
 </p>
 <dl compact="compact">
-<dt><code>-v</code></dt>
-<dt><code>--verbose</code></dt>
+<dt><span><code>-v</code></span></dt>
+<dt><span><code>--verbose</code></span></dt>
 <dd><p>Be verbose (an extra -v gives more).
 </p>
 <p>It sets the verbosity level, default sets to 0.
@@ -766,15 +774,15 @@ sets to 1.
 Although at the moment it is limited to graft(1) verbosity.
 </p>
 </dd>
-<dt><code>-N</code></dt>
-<dt><code>--no-rc</code></dt>
+<dt><span><code>-N</code></span></dt>
+<dt><span><code>--no-rc</code></span></dt>
 <dd><p>Do not read the configuration file.
 </p>
 <p>This will ignore reading the qirc file.
 </p>
 </dd>
-<dt><code>-L</code></dt>
-<dt><code>--show-location</code></dt>
+<dt><span><code>-L</code></span></dt>
+<dt><span><code>--show-location</code></span></dt>
 <dd><p>Print default directory locations and exit.
 </p>
 <p>This will print the target directory, package directory, working tree,
@@ -804,13 +812,13 @@ configuration file by setting the option &lsquo;<samp>-N</samp>&rsquo;.
 <p><code>eval &quot;$(qi -N --targetdir=/directory -L)&quot;</code>
 </p>
 </dd>
-<dt><code>-h</code></dt>
-<dt><code>--help</code></dt>
+<dt><span><code>-h</code></span></dt>
+<dt><span><code>--help</code></span></dt>
 <dd><p>Display the usage and exit.
 </p>
 </dd>
-<dt><code>-V</code></dt>
-<dt><code>--version</code></dt>
+<dt><span><code>-V</code></span></dt>
+<dt><span><code>--version</code></span></dt>
 <dd>
 <p>This will print the (short) version information and then exit.
 </p>
@@ -830,9 +838,11 @@ For more details, see the <a href="#Qi-exit-status">Qi exit status</a> section.
 </p>
 
 <hr>
-<span id="The-qirc-file"></span><div class="header">
+</div>
+<div class="chapter" id="The-qirc-file">
+<div class="header">
 <p>
-Next: <a href="#Packages" accesskey="n" rel="next">Packages</a>, Previous: <a href="#Invoking-qi" accesskey="p" rel="prev">Invoking qi</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Packages" accesskey="n" rel="next">Packages</a>, Previous: <a href="#Invoking-qi" accesskey="p" rel="prev">Invoking qi</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="The-qirc-file-1"></span><h2 class="chapter">14 The qirc file</h2>
 <span id="index-configuration-file"></span>
@@ -866,9 +876,11 @@ according to the <code>$HOME</code>.
 </p>
 
 <hr>
-<span id="Packages"></span><div class="header">
+</div>
+<div class="chapter" id="Packages">
+<div class="header">
 <p>
-Next: <a href="#Recipes" accesskey="n" rel="next">Recipes</a>, Previous: <a href="#The-qirc-file" accesskey="p" rel="prev">The qirc file</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Recipes" accesskey="n" rel="next">Recipes</a>, Previous: <a href="#The-qirc-file" accesskey="p" rel="prev">The qirc file</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Packages-1"></span><h2 class="chapter">15 Packages</h2>
 <span id="index-managing-packages"></span>
@@ -896,7 +908,14 @@ made by graft(1) taking &lsquo;<samp>${packagedir}/package_name</samp>&rsquo; in
 links from a common area are made to the package files.  This allows
 multiple versions of the same package to coexist on the same system.
 </p>
-<span id="Package-conflicts"></span><h3 class="section">15.1 Package conflicts</h3>
+<ul class="section-toc">
+<li><a href="#Package-conflicts" accesskey="1">Package conflicts</a></li>
+<li><a href="#Installing-packages" accesskey="2">Installing packages</a></li>
+<li><a href="#Removing-packages" accesskey="3">Removing packages</a></li>
+<li><a href="#Upgrading-packages" accesskey="4">Upgrading packages</a></li>
+</ul>
+<div class="section" id="Package-conflicts">
+<h3 class="section">15.1 Package conflicts</h3>
 <span id="index-package-conflicts"></span>
 
 <p>All the links to install or remove a package are handled by graft(1).
@@ -923,7 +942,9 @@ graft(1) to remove those parts that are not in conflict, leaving the
 links to the belonging package.  This behavior can be forced if the
 &ndash;prune option is given.
 </p>
-<span id="Installing-packages"></span><h3 class="section">15.2 Installing packages</h3>
+</div>
+<div class="section" id="Installing-packages">
+<h3 class="section">15.2 Installing packages</h3>
 <span id="index-package-installation"></span>
 
 <p>To install a single package, simply type:
@@ -997,7 +1018,9 @@ produced is captured by Qi to install each package.
 /var/cache/qi/packages/amd64/vala_0.42.3_amd64-1@devel.tlz
 </pre></div>
 
-<span id="Removing-packages"></span><h3 class="section">15.3 Removing packages</h3>
+</div>
+<div class="section" id="Removing-packages">
+<h3 class="section">15.3 Removing packages</h3>
 <span id="index-package-de_002dinstallation"></span>
 
 <p>To remove a package, simply type:
@@ -1050,7 +1073,9 @@ changed if the &ndash;keep option is passed:
 
 <p>This will match with the package directory.
 </p>
-<span id="Upgrading-packages"></span><h3 class="section">15.4 Upgrading packages</h3>
+</div>
+<div class="section" id="Upgrading-packages">
+<h3 class="section">15.4 Upgrading packages</h3>
 <span id="index-package-upgrade"></span>
 
 <p>The upgrade command inherits the properties of the installation and removal
@@ -1096,7 +1121,11 @@ upgrade process, just pass:
 <pre class="example">qi upgrade --force gcc_9.0.1_i586-1@devel.tlz
 </pre></div>
 
-<span id="Package-blacklist"></span><h4 class="subsection">15.4.1 Package blacklist</h4>
+<ul class="section-toc">
+<li><a href="#Package-blacklist" accesskey="1">Package blacklist</a></li>
+</ul>
+<div class="subsection" id="Package-blacklist">
+<h4 class="subsection">15.4.1 Package blacklist</h4>
 <span id="index-package-blacklist"></span>
 
 <p>To implement general package facilities, either to install, remove or
@@ -1129,9 +1158,13 @@ the package category is avoided for common matching.  See
 <a href="#Recipes">Special variables</a> for a description of these variables.
 </p>
 <hr>
-<span id="Recipes"></span><div class="header">
+</div>
+</div>
+</div>
+<div class="chapter" id="Recipes">
+<div class="header">
 <p>
-Next: <a href="#Order-files" accesskey="n" rel="next">Order files</a>, Previous: <a href="#Packages" accesskey="p" rel="prev">Packages</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Order-files" accesskey="n" rel="next">Order files</a>, Previous: <a href="#Packages" accesskey="p" rel="prev">Packages</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Recipes-1"></span><h2 class="chapter">16 Recipes</h2>
 <span id="index-recipes"></span>
@@ -1161,7 +1194,16 @@ from source.
 <p>If there are other functions defined by the packager, Qi detects them
 for later execution.
 </p>
-<span id="Variables"></span><h3 class="section">16.1 Variables</h3>
+<ul class="section-toc">
+<li><a href="#Variables" accesskey="1">Variables</a></li>
+<li><a href="#Special-variables" accesskey="2">Special variables</a></li>
+<li><a href="#Writing-recipes" accesskey="3">Writing recipes</a></li>
+<li><a href="#Building-packages" accesskey="4">Building packages</a></li>
+<li><a href="#Variables-from-the-environment" accesskey="5">Variables from the environment</a></li>
+<li><a href="#The-meta-file" accesskey="6">The meta file</a></li>
+</ul>
+<div class="section" id="Variables">
+<h3 class="section">16.1 Variables</h3>
 <span id="index-variables"></span>
 
 <p>A &quot;variable&quot; is a <strong>shell variable</strong> defined either in <samp>qirc</samp>
@@ -1190,7 +1232,9 @@ previously defined in <samp>qirc</samp> and variables with default values.
 set by the command-line, variables previously defined in the recipe,
 variables defined in <samp>qirc</samp>, and variables with default values.
 </p>
-<span id="Special-variables"></span><h3 class="section">16.2 Special variables</h3>
+</div>
+<div class="section" id="Special-variables">
+<h3 class="section">16.2 Special variables</h3>
 <span id="index-special-variables"></span>
 
 <p>There are variables which can only be set using the command line options or
@@ -1389,7 +1433,9 @@ licensing.  Comma would have lower precedence, plus added special terms.
 <pre class="example">license=&quot;LGPL, GPL | Artistic - added permission&quot;
 </pre></div>
 
-<span id="Writing-recipes"></span><h3 class="section">16.3 Writing recipes</h3>
+</div>
+<div class="section" id="Writing-recipes">
+<h3 class="section">16.3 Writing recipes</h3>
 <span id="index-writing-recipes"></span>
 
 <p>Originally, Qi was designed for the series of Dragora GNU/Linux-Libre 3;
@@ -1404,7 +1450,9 @@ are some references to well-written recipes:
 </li><li> <a href="https://git.savannah.nongnu.org/cgit/dragora/dragora-extras.git/tree/recipes">https://git.savannah.nongnu.org/cgit/dragora/dragora-extras.git/tree/recipes</a>
 </li></ul>
 
-<span id="Building-packages"></span><h3 class="section">16.4 Building packages</h3>
+</div>
+<div class="section" id="Building-packages">
+<h3 class="section">16.4 Building packages</h3>
 <span id="index-package-build"></span>
 
 <p>A recipe is any valid regular file.  Qi sets priorities for reading a
@@ -1457,7 +1505,9 @@ is given.
 directory for later inspection.  A log file of the build process will be
 created redirecting both, standard error and standard output to tee(1).
 </p>
-<span id="Variables-from-the-environment"></span><h3 class="section">16.5 Variables from the environment</h3>
+</div>
+<div class="section" id="Variables-from-the-environment">
+<h3 class="section">16.5 Variables from the environment</h3>
 <span id="index-environment-variables"></span>
 
 <p>Qi has environment variables which can be used at build time:
@@ -1522,7 +1572,9 @@ timestamps on the package contents (when it is created).  More information
 about this can be found at
 <a href="https://reproducible-builds.org/specs/source-date-epoch/">https://reproducible-builds.org/specs/source-date-epoch/</a>.
 </p>
-<span id="The-meta-file"></span><h3 class="section">16.6 The meta file</h3>
+</div>
+<div class="section" id="The-meta-file">
+<h3 class="section">16.6 The meta file</h3>
 <span id="index-the-meta-file"></span>
 
 <p>The &quot;meta file&quot; is a regular file created during the build process, it
@@ -1582,9 +1634,12 @@ line of &lsquo;<samp>description</samp>&rsquo;, mentioned as the &quot;brief des
 if the declared variable &lsquo;<samp>arch</samp>&rsquo; is not equal to the &quot;noarch&quot; value.
 </p>
 <hr>
-<span id="Order-files"></span><div class="header">
+</div>
+</div>
+<div class="chapter" id="Order-files">
+<div class="header">
 <p>
-Next: <a href="#Creating-packages" accesskey="n" rel="next">Creating packages</a>, Previous: <a href="#Recipes" accesskey="p" rel="prev">Recipes</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Creating-packages" accesskey="n" rel="next">Creating packages</a>, Previous: <a href="#Recipes" accesskey="p" rel="prev">Recipes</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Order-files-1"></span><h2 class="chapter">17 Order files</h2>
 <span id="index-handling-build-order"></span>
@@ -1646,9 +1701,11 @@ libs/tiff
 
 
 <hr>
-<span id="Creating-packages"></span><div class="header">
+</div>
+<div class="chapter" id="Creating-packages">
+<div class="header">
 <p>
-Next: <a href="#Examining-packages" accesskey="n" rel="next">Examining packages</a>, Previous: <a href="#Order-files" accesskey="p" rel="prev">Order files</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Examining-packages" accesskey="n" rel="next">Examining packages</a>, Previous: <a href="#Order-files" accesskey="p" rel="prev">Order files</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Creating-packages-1"></span><h2 class="chapter">18 Creating packages</h2>
 <span id="index-package-creation"></span>
@@ -1681,9 +1738,11 @@ written into &lsquo;<samp>/var/cache/qi/packages/</samp>&rsquo;.
 </p>
 
 <hr>
-<span id="Examining-packages"></span><div class="header">
+</div>
+<div class="chapter" id="Examining-packages">
+<div class="header">
 <p>
-Next: <a href="#Qi-exit-status" accesskey="n" rel="next">Qi exit status</a>, Previous: <a href="#Creating-packages" accesskey="p" rel="prev">Creating packages</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Qi-exit-status" accesskey="n" rel="next">Qi exit status</a>, Previous: <a href="#Creating-packages" accesskey="p" rel="prev">Creating packages</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Examining-packages-1"></span><h2 class="chapter">19 Examining packages</h2>
 <span id="index-package-examination"></span>
@@ -1713,9 +1772,11 @@ of the <code>TMPDIR</code> variable.
 </p>
 
 <hr>
-<span id="Qi-exit-status"></span><div class="header">
+</div>
+<div class="chapter" id="Qi-exit-status">
+<div class="header">
 <p>
-Next: <a href="#Getting-support" accesskey="n" rel="next">Getting support</a>, Previous: <a href="#Examining-packages" accesskey="p" rel="prev">Examining packages</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Getting-support" accesskey="n" rel="next">Getting support</a>, Previous: <a href="#Examining-packages" accesskey="p" rel="prev">Examining packages</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Qi-exit-status-1"></span><h2 class="chapter">20 Qi exit status</h2>
 <span id="index-exit-codes"></span>
@@ -1723,11 +1784,11 @@ Next: <a href="#Getting-support" accesskey="n" rel="next">Getting support</a>, P
 <p>All the exit codes are described in this chapter.
 </p>
 <dl compact="compact">
-<dt>&lsquo;<samp>0</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>0</samp>&rsquo;</span></dt>
 <dd><p>Successful completion (no errors).
 </p>
 </dd>
-<dt>&lsquo;<samp>1</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>1</samp>&rsquo;</span></dt>
 <dd><p>Minor common errors:
 </p>
 <ul>
@@ -1737,14 +1798,14 @@ Next: <a href="#Getting-support" accesskey="n" rel="next">Getting support</a>, P
 </li></ul>
 
 </dd>
-<dt>&lsquo;<samp>2</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>2</samp>&rsquo;</span></dt>
 <dd><p>Command execution error:
 </p>
 <p>This code is used to return the evaluation of an external command or shell
 arguments in case of failure.
 </p>
 </dd>
-<dt>&lsquo;<samp>3</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>3</samp>&rsquo;</span></dt>
 <dd><p>Integrity check error for compressed files.
 </p>
 <p>Compressed files means:
@@ -1777,7 +1838,7 @@ Supported extension: .zst
 </li></ul>
 
 </dd>
-<dt>&lsquo;<samp>4</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>4</samp>&rsquo;</span></dt>
 <dd><p>File empty, not regular, or expected.
 </p>
 <p>It&rsquo;s commonly expected:
@@ -1793,20 +1854,20 @@ Supported extension: .zst
 </li></ul>
 
 </dd>
-<dt>&lsquo;<samp>5</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>5</samp>&rsquo;</span></dt>
 <dd><p>Empty or not defined variable:
 </p>
 <p>This code is used to report empty or undefined variables (usually
 variables coming from a recipe or assigned arrays that are tested).
 </p>
 </dd>
-<dt>&lsquo;<samp>6</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>6</samp>&rsquo;</span></dt>
 <dd><p>Package already installed:
 </p>
 <p>The package directory for an incoming .tlz package already exists.
 </p>
 </dd>
-<dt>&lsquo;<samp>10</samp>&rsquo;</dt>
+<dt><span>&lsquo;<samp>10</samp>&rsquo;</span></dt>
 <dd><p>Network manager error:
 </p>
 <p>This code is used if the network downloader tool fails for some reason.
@@ -1815,9 +1876,11 @@ variables coming from a recipe or assigned arrays that are tested).
 
 
 <hr>
-<span id="Getting-support"></span><div class="header">
+</div>
+<div class="chapter" id="Getting-support">
+<div class="header">
 <p>
-Next: <a href="#Contributing-to-Dragora" accesskey="n" rel="next">Contributing to Dragora</a>, Previous: <a href="#Qi-exit-status" accesskey="p" rel="prev">Qi exit status</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Contributing-to-Dragora" accesskey="n" rel="next">Contributing to Dragora</a>, Previous: <a href="#Qi-exit-status" accesskey="p" rel="prev">Qi exit status</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Getting-support-1"></span><h2 class="chapter">21 Getting support</h2>
 <span id="index-getting-support"></span>
@@ -1826,16 +1889,22 @@ Next: <a href="#Contributing-to-Dragora" accesskey="n" rel="next">Contributing t
 &nbsp;Bug reports or suggestions can be sent to <a href="mailto:dragora-users@nongnu.org">dragora-users@nongnu.org</a>.
 </p>
 <hr>
-<span id="Contributing-to-Dragora"></span><div class="header">
+</div>
+<div class="chapter" id="Contributing-to-Dragora">
+<div class="header">
 <p>
-Next: <a href="#GNU-Free-Documentation-License" accesskey="n" rel="next">GNU Free Documentation License</a>, Previous: <a href="#Getting-support" accesskey="p" rel="prev">Getting support</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#GNU-Free-Documentation-License" accesskey="n" rel="next">GNU Free Documentation License</a>, Previous: <a href="#Getting-support" accesskey="p" rel="prev">Getting support</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Contributing-to-Dragora-1"></span><h2 class="chapter">22 Contributing to Dragora</h2>
 <span id="index-contributing-to-dragora"></span>
 
 <p>TODO (introductory text here).
 </p>
-<span id="How-to-place-a-mirror"></span><h3 class="section">22.1 How to place a mirror</h3>
+<ul class="section-toc">
+<li><a href="#How-to-place-a-mirror" accesskey="1">How to place a mirror</a></li>
+</ul>
+<div class="section" id="How-to-place-a-mirror">
+<h3 class="section">22.1 How to place a mirror</h3>
 <span id="index-how-to-place-a-mirror"></span>
 
 <p>If there&rsquo;s no Dragora mirror near you, you&rsquo;re welcome to contribute one.
@@ -1864,9 +1933,12 @@ then continue with the full synchronization.
 </p>
 
 <hr>
-<span id="GNU-Free-Documentation-License"></span><div class="header">
+</div>
+</div>
+<div class="appendix" id="GNU-Free-Documentation-License">
+<div class="header">
 <p>
-Next: <a href="#Index" accesskey="n" rel="next">Index</a>, Previous: <a href="#Contributing-to-Dragora" accesskey="p" rel="prev">Contributing to Dragora</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Index" accesskey="n" rel="next">Index</a>, Previous: <a href="#Contributing-to-Dragora" accesskey="p" rel="prev">Contributing to Dragora</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="GNU-Free-Documentation-License-1"></span><h2 class="appendix">Appendix A GNU Free Documentation License</h2>
 
@@ -2339,9 +2411,11 @@ to permit their use in free software.
 </p>
 
 <hr>
-<span id="Index"></span><div class="header">
+</div>
+<div class="unnumbered" id="Index">
+<div class="header">
 <p>
-Previous: <a href="#GNU-Free-Documentation-License" accesskey="p" rel="prev">GNU Free Documentation License</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
+Previous: <a href="#GNU-Free-Documentation-License" accesskey="p" rel="prev">GNU Free Documentation License</a> &nbsp; [<a href="#Index" title="Index" rel="index">Index</a>]</p>
 </div>
 <span id="Index-1"></span><h2 class="unnumbered">Index</h2>
 
@@ -2495,24 +2569,25 @@ Previous: <a href="#GNU-Free-Documentation-License" accesskey="p" rel="prev">GNU
  &nbsp; 
 </td></tr></table>
 
+</div>
+</div>
 <div class="footnote">
 <hr>
 <h4 class="footnotes-heading">Footnotes</h4>
 
-<h5><a id="FOOT1" href="#DOCF1">(1)</a></h3>
+<h5><a id="FOOT1" href="#DOCF1">(1)</a></h5>
 <p>For more details about tarlz and the
 lzip format, visit <a href="https://lzip.nongnu.org/tarlz.html">https://lzip.nongnu.org/tarlz.html</a>.</p>
-<h5><a id="FOOT2" href="#DOCF2">(2)</a></h3>
+<h5><a id="FOOT2" href="#DOCF2">(2)</a></h5>
 <p>The official guide for Graft can be found at
 <a href="https://peters.gormand.com.au/Home/tools/graft/graft.html">https://peters.gormand.com.au/Home/tools/graft/graft.html</a>.</p>
-<h5><a id="FOOT3" href="#DOCF3">(3)</a></h3>
+<h5><a id="FOOT3" href="#DOCF3">(3)</a></h5>
 <p>About the &lsquo;<samp>--bsolid</samp>&rsquo; granularity option of tarlz(1),
 <a href="https://www.nongnu.org/lzip/manual/tarlz_manual.html#g_t_002d_002dbsolid">https://www.nongnu.org/lzip/manual/tarlz_manual.html#g_t_002d_002dbsolid</a>.</p>
-<h5><a id="FOOT4" href="#DOCF4">(4)</a></h3>
+<h5><a id="FOOT4" href="#DOCF4">(4)</a></h5>
 <p>The proposal for &lsquo;<samp>license</samp>&rsquo; was made by Richard M. Stallman at
 <a href="https://lists.gnu.org/archive/html/gnu-linux-libre/2016-05/msg00003.html">https://lists.gnu.org/archive/html/gnu-linux-libre/2016-05/msg00003.html</a>.</p>
 </div>
-<hr>
 
 
 

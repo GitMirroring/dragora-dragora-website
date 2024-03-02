@@ -16,7 +16,7 @@
 <title></title>
 
 <para>This Handbook is for Dragora
-(version 3.0, initial revision, 26 Apr 2023).
+(version 3.0, initial revision, 02 Mar 2024).
 </para>
 <!-- -*-texinfo-*- -->
 <!-- dragora-handbook-menu.texi -->
@@ -26,13 +26,13 @@
 
 
 
-<bookinfo><legalnotice><para>Copyright &#169; 2020-2023 The Dragora Team.
+<bookinfo><legalnotice><para>Copyright &#169; 2020-2024 The Dragora Team.
 </para>
 <para>Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
 any later version published by the Free Software Foundation; with no
 Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
-</para></legalnotice></bookinfo><para>Copyright &#169; 2020-2023 The Dragora Team.
+</para></legalnotice></bookinfo><para>Copyright &#169; 2020-2024 The Dragora Team.
 </para>
 <para>Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
@@ -42,7 +42,7 @@ Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
 <!-- -*-texinfo-*- -->
 <!-- dragora-handbook-content.texi -->
 <!-- This is part of the Dragora Handbook. -->
-<!-- Copyright (C) 2020-2023 The Dragora Team. -->
+<!-- Copyright (C) 2020-2024 The Dragora Team. -->
 <!-- See the file dragora-handbook-header.texi for copying conditions. -->
 
 </chapter>
@@ -208,6 +208,7 @@ packages for the K Desktop Environment (KDE) 3 series.
 </para></listitem><listitem><para><emphasis><emphasis role="bold">Dragora 3.0 Alpha 1:</emphasis> December 31st, 2017.</emphasis>
 </para></listitem><listitem><para><emphasis><emphasis role="bold">Dragora 3.0 Alpha 2:</emphasis> September 28th, 2018.</emphasis>
 </para></listitem><listitem><para><emphasis><emphasis role="bold">Dragora 3.0 Beta 1:</emphasis> October 16th, 2019.</emphasis>
+</para></listitem><listitem><para><emphasis><emphasis role="bold">Dragora 3.0 Beta 2:</emphasis> April 26th, 2023.</emphasis>
 </para></listitem></itemizedlist>
 </sect1>
 </chapter>
