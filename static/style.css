@@ -1,0 +1,29 @@
+main p {
+    color: var(--bs-black);
+}
+
+main ul,
+main ol {
+    color: var(--bs-dark);
+    list-style-type: square;
+}
+
+.navbar .navbar-brand {
+    color: var(--bs-black) !important;
+}
+
+.navbar .nav-link {
+    color: var(--bs-light) !important;
+}
+
+.navbar .nav-link.active {
+    text-decoration: underline;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .navbar-brand:hover,
+.navbar .navbar-brand:focus {
+    color: var(--bs-dark) !important;
+    text-decoration: underline;
+}
