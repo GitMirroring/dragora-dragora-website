@@ -3,13 +3,14 @@
 <link rel="stylesheet" href="../static/bootstrap.min.css">
 <link rel="stylesheet" href="../static/style.css">
 <link rel="icon" type="image/gif" href="../static/favicon.gif">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="An independent GNU/Linux-Libre distribution">
 <title>Donate — Dragora.org</title>
 <body>
   <header>
     <nav class="navbar navbar-expand-lg bg-primary bg-gradient shadow-sm user-select-none" data-bs-theme="dark">
     <div class="container-fluid">
-        <a class="small navbar-brand" href="/">
+        <a class="navbar-brand small fw-bold" href="/">
             Dragora OS
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -27,13 +28,19 @@
                 
                 <li class="nav-item">
                     
-                    <a class="nav-link" href="../projects/">Preview</a>
+                    <a class="nav-link" href="../preview/">Preview</a>
                     
                 </li>
                 
                 <li class="nav-item">
                     
                     <a class="nav-link active" href="./">Donate</a>
+                    
+                </li>
+                
+                <li class="nav-item">
+                    
+                    <a class="nav-link" href="../news/">News</a>
                     
                 </li>
                 
@@ -56,42 +63,46 @@
   <p>A big project like Dragora requires a lot of time and effort.<br>
 Some of the tasks are: codify, document, translate, maintain, spread the word.</p>
 <p>Here is a list of people who have already donated to the project:</p>
-<div class="hstack">
-<ul>
-    <li>Marta Rosatti
-    <li>Emilio Fonzo
-    <li>Mariana Gerez
-    <li>Alec Thompson
-    <li>Samuel De La Torre
-    <li>Lubos Rendek
-    <li>Lucas Skoldqvist
-    <li>Nicolas Dato
+<div class="container">
+<div class="row">
+<ul class="list-inline col-12 col-sm-auto">
+    <li class="list-inline-item">Marta Rosatti</li>
+    <li class="list-inline-item">Emilio Fonzo</li>
+    <li class="list-inline-item">Mariana Gerez</li>
+    <li class="list-inline-item">Alec Thompson</li>
+    <li class="list-inline-item">Samuel De La Torre</li>
+    <li class="list-inline-item">Lubos Rendek</li>
+    <li class="list-inline-item">Lucas Skoldqvist</li>
+    <li class="list-inline-item">Nicolas Dato</li>
 </ul>
-<ul>
-    <li>Oswald Kelso
-    <li>Paul Cambria
-    <li>Chris Key
-    <li><a href="https://tehnoetic.com">Tehnoetic.com</a>
-    <li>Tom Lukeywood
-    <li>Carl Roberts
-    <li>Andreas Moe
-    <li>Sergey Tsynov
+<ul class="list-inline col-12 col-sm-auto">
+    <li class="list-inline-item">Oswald Kelso</li>
+    <li class="list-inline-item">Paul Cambria</li>
+    <li class="list-inline-item">Chris Key</li>
+    <li class="list-inline-item"><a href="https://tehnoetic.com">Tehnoetic.com</a></li>
+    <li class="list-inline-item">Tom Lukeywood</li>
+    <li class="list-inline-item">Carl Roberts</li>
+    <li class="list-inline-item">Andreas Moe</li>
+    <li class="list-inline-item">Sergey Tsynov</li>
 </ul>
-<ul>
-    <li>Алексей Андреев
-    <li>David Friedman
-    <li>Niles Corder
-    <li>Kevin Bloom
-    <li>Ralph Carlucci
-    <li>Gregory Tomko
-    <li>Charles Eric Edwards
-    <li>(and anonymous donors)
+<ul class="list-inline col-12 col-sm-auto">
+    <li class="list-inline-item">Алексей Андреев</li>
+    <li class="list-inline-item">David Friedman</li>
+    <li class="list-inline-item">Niles Corder</li>
+    <li class="list-inline-item">Kevin Bloom</li>
+    <li class="list-inline-item">Ralph Carlucci</li>
+    <li class="list-inline-item">Gregory Tomko</li>
+    <li class="list-inline-item">Charles Eric Edwards</li>
+    <li class="list-inline-item">(and anonymous donors)</li>
 </ul>
+</div>
 </div><p><strong>Please consider making a donation today!</strong></p>
 <h2>Online donations</h2>
-<h3>Paypal</h3>
-<p>We accept one-time and recurring donations via PayPal.</p>
+<h3>PayPal</h3>
+<p>We accept one-time and recurring donations via PayPal.<br>
+PayPal will ask if you want to transform the one-time donation into a periodic one.</p>
 <p>You can enter the amount to donate after pressing the Donate button:</p>
+<p><img class="float-start me-2" src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_37x23.jpg" border="0" alt="PayPal Logo"></p>
 <form action="https://www.paypal.com/cgi-bin/webscr" method="post">
   <p>
   <input type="hidden" name="business" value="dragora@dragora.org">
@@ -135,7 +146,7 @@ Some of the tasks are: codify, document, translate, maintain, spread the word.</
 &nbsp;<strong>City</strong>: Santiago del Estero (Capital)<br>
 &nbsp;<strong>ZIP Code</strong>: 4200<br>
 &nbsp;<strong>Country</strong>: Argentina</p>
-<h2>Information (only) for residents in Argentina</h2>
+<h3>Information (only) for residents in Argentina</h3>
 <p>Giro de dinero por medio de Western Union Nacional</p>
 <p>Puede realizar un giro de dinero llendo al Correo Argentino en el cual deberá de completar un formulario que consiste en tres partes: monto a enviar, datos del beneficiario, y datos del remitente.</p>
 <p><strong>Beneficiario</strong>:</p>
@@ -151,10 +162,16 @@ Some of the tasks are: codify, document, translate, maintain, spread the word.</
 
     </main>
     <footer class="small text-muted mt-5">
-      <p xmlns:cc="http://creativecommons.org/ns#">
-        Except where stated otherwise, text and images on this website are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a><br>
-        Test version - website still in development
-      </p>
+      <a class="btn btn-sm btn-outline-primary float-end" href="#"><span class="visually-hidden">TOP</span><img src="../static/top.svg" alt="" title="Go to top" height="24"></a>
+      <div class="hstack">
+        <img class="me-2" src="../static/logo/dragora-logo-modern.svg" height="64">
+        <p class="vstack small">
+          <span xmlns:cc="http://creativecommons.org/ns#">Except where stated otherwise, text and images on this website are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;" alt="CC BY-SA 4.0" title="CC BY-SA 4.0"><span class="visually-hidden">CC BY-SA 4.0</span><img style="height:16px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:16px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:16px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></span>
+          <span>Do not make public mirrors/clones of this webpage without prior permission.</span>
+          <span>Dragora is made available for free to everyone at no additional costs.</span>
+          <span>Test version - website still in development</span>
+        </p>
+      </div>
     </footer>
   </div>
   <script src="../static/bootstrap.min.js"></script>
