@@ -40,3 +40,7 @@ main a:active img {
     color: var(--bs-dark) !important;
     text-decoration: underline;
 }
+
+.pp {
+    border: 1px;
+}
