@@ -15,9 +15,9 @@ main ol {
     list-style-type: square;
 }
 
-main a:hover img,
-main a:focus img,
-main a:active img {
+main a:hover img:not(.nb),
+main a:focus img:not(.nb),
+main a:active img:not(.nb) {
     outline: 2px dotted var(--bs-primary);
 }
 
