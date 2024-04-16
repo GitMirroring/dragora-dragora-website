@@ -41,6 +41,26 @@ main a:active img:not(.nb) {
     text-decoration: underline;
 }
 
+.nav-tabs .nav-link:not(.active) {
+    background: url(/static/void.webp) repeat, linear-gradient(var(--bs-white) 90%, var(--bs-gray)) no-repeat;
+}
+.nav-tabs a:not(.active) img {
+    opacity: 0.7;
+}
+.nav-tabs a:hover img,
+.nav-tabs a:focus img {
+    opacity: 1.0;
+}
+
+figcaption img {
+    opacity: 0.5;
+}
+
 .pp {
     border: 1px;
+}
+
+a:hover .hl,
+a:focus .hl {
+    filter: brightness(1.1);
 }
